@@ -18,7 +18,8 @@ import {
   Building2,
   ListFilter,
   QrCode,
-  FileSpreadsheet
+  FileSpreadsheet,
+  FolderArchive
 } from 'lucide-react';
 import clsx from 'clsx';
 import { createClient } from '@/lib/supabase';
@@ -41,12 +42,13 @@ export default function Sidebar({ userPermissions = [], roleName = '', isCollaps
   const parts = pathname.split('/');
   const division = parts[1] && (parts[1] === 'water' || parts[1] === 'electricity' || parts[1] === 'electricity-ecs1100' || parts[1] === 'petty-cash' || parts[1] === 'visits' || parts[1] === 'visitor' || parts[1] === 'library') ? parts[1] : 'electricity'; 
 
-  const hasPermission = (key?: string) => {
+  const hasPermission = (key?: string | string[]) => {
     if (!key) return true;
     if (roleName === 'Admin') return true;
-    if (userPermissions.includes('visitor_admin') && key.startsWith('visitor_')) return true;
-    if (userPermissions.includes('library_admin') && key.startsWith('library_')) return true;
-    return userPermissions.includes(key);
+    const keys = Array.isArray(key) ? key : [key];
+    if (userPermissions.includes('visitor_admin') && keys.some(k => k.startsWith('visitor_'))) return true;
+    if (userPermissions.includes('library_admin') && keys.some(k => k.startsWith('library_'))) return true;
+    return keys.some(k => userPermissions.includes(k));
   };
 
   const isHome = pathname === '/home' || pathname === '/coming-soon';
@@ -64,9 +66,10 @@ export default function Sidebar({ userPermissions = [], roleName = '', isCollaps
   } else if (division === 'library') {
     navItems = [
       { name: t('Home', 'الرئيسية'), href: '/home', icon: Home, showAlways: true },
-      { name: t('Library Dashboard', 'لوحة تحكم المكتبة'), href: '/library/dashboard', icon: LayoutDashboard, permission: 'library_dashboard' },
-      { name: t('Document Registry', 'سجل الوثائق'), href: '/library/registry', icon: FileText, permission: 'library_registry' },
-      { name: t('Add Document', 'إضافة وثيقة'), href: '/library/new', icon: UploadCloud, permission: 'library_create' },
+      { name: t('Documents Dashboard', 'لوحة الوثائق'), href: '/library/dashboard', icon: LayoutDashboard, permission: 'library_dashboard' },
+      { name: t('Add Document', 'إضافة مستند'), href: '/library/new', icon: UploadCloud, permission: ['library_create', 'library_import'] },
+      { name: t('Data Management', 'إدارة البيانات'), href: '/library/manage', icon: FileSpreadsheet, permission: 'library_registry' },
+      { name: t('Document Archive', 'أرشيف الوثائق'), href: '/library/archive', icon: FolderArchive, permission: 'library_archive_view' },
     ];
   } else if (division === 'visits' || division === 'visitor') {
     navItems = [
@@ -107,7 +110,7 @@ export default function Sidebar({ userPermissions = [], roleName = '', isCollaps
 
   return (
     <aside className={clsx(
-      "h-screen bg-card border-r border-border flex flex-col glass fixed left-0 top-0 z-40 print:hidden transition-all duration-300",
+      "h-screen bg-[var(--sidebar)] dark:bg-card border-r border-border flex flex-col glass fixed left-0 top-0 z-40 print:hidden transition-all duration-300",
       isCollapsed ? "w-20" : "w-64"
     )}>
       <div className={clsx("h-16 flex items-center border-b border-border relative transition-all duration-300", isCollapsed ? "justify-center px-0" : "px-6")}>
@@ -121,7 +124,7 @@ export default function Sidebar({ userPermissions = [], roleName = '', isCollaps
               />
             </Link>
             {!isHome && !pathname.startsWith('/admin') && (
-              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#CCFBF1] text-[#0F766E] border border-[#14B8A6]/30 dark:bg-[#00a99d]/15 dark:text-[#00a99d] dark:border-[#00a99d]/30 capitalize shrink-0">
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#D3EFE4] text-[#07565B] border border-[#D4E8E7] dark:bg-[#00a99d]/15 dark:text-[#00a99d] dark:border-[#00a99d]/30 capitalize shrink-0">
                 {division === 'water' ? 'Siconia' : division === 'electricity-ecs1100' ? 'ECS1100' : division === 'petty-cash' ? 'Petty Cash' : (division === 'visits' || division === 'visitor') ? 'Visitor Mgmt' : division === 'library' ? 'EDCS Library' : 'M212'}
               </span>
             )}
@@ -138,7 +141,7 @@ export default function Sidebar({ userPermissions = [], roleName = '', isCollaps
         )}
         <button 
           onClick={() => setIsCollapsed?.(!isCollapsed)}
-          className="absolute -right-3 top-5 bg-white dark:bg-zinc-800 border border-[#E2E8F0] dark:border-zinc-700 rounded-full p-1 text-[#475569] dark:text-zinc-400 hover:text-[#0F766E] dark:hover:text-white hover:bg-[#F0FDFA] dark:hover:bg-zinc-700 z-50 transition-colors shadow-sm"
+          className="absolute -right-3 top-5 bg-white dark:bg-zinc-800 border border-[#D4E8E7] dark:border-zinc-700 rounded-full p-1 text-[#426068] dark:text-zinc-400 hover:text-[#07565B] dark:hover:text-white hover:bg-[#F0FAF9] dark:hover:bg-zinc-700 z-50 transition-colors shadow-sm"
         >
           {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
         </button>
@@ -158,6 +161,8 @@ export default function Sidebar({ userPermissions = [], roleName = '', isCollaps
             isActive = pathname === itemPath && currentType === targetType;
           } else if (itemPath === '/visitor/new') {
             isActive = pathname === itemPath;
+          } else if (itemPath === '/library/manage') {
+            isActive = pathname === '/library/manage' || pathname === '/library/registry';
           } else {
             isActive = pathname === href || (href !== '/' && pathname.startsWith(href));
           }
@@ -165,22 +170,32 @@ export default function Sidebar({ userPermissions = [], roleName = '', isCollaps
           
           return (
             <Link
-              key={item.name}
+              key={item.href}
               href={href}
               title={isCollapsed ? item.name : undefined}
               className={clsx(
                 'relative flex items-center rounded-xl text-sm font-medium transition-all duration-200',
                 isCollapsed ? 'justify-center w-12 h-12 mx-auto px-0' : 'gap-3 px-3.5 py-2.5',
                 isActive 
-                  ? 'bg-gradient-to-r from-[#173B63] to-[#0F766E] text-white border border-[#14B8A6]/40 dark:from-[#1b497f]/15 dark:to-[#00a99d]/15 dark:text-[#00a99d] dark:border-[#00a99d]/30 font-semibold shadow-sm' 
-                  : 'bg-[#F0F6FA] dark:bg-transparent border border-[#D2E3F0] dark:border-transparent text-[#173B63] dark:text-zinc-400 hover:text-[#0F766E] dark:hover:text-zinc-100 hover:bg-[#CCFBF1]/60 hover:border-[#14B8A6] dark:hover:bg-zinc-800/50'
+                  ? 'visitor-nav-active bg-[#D3EFE4] text-[#07565B] border border-[#B8E3D2] dark:bg-gradient-to-r dark:from-[#1b497f]/15 dark:to-[#00a99d]/15 dark:text-[#00a99d] dark:border-[#00a99d]/30 font-semibold shadow-2xs' 
+                  : 'bg-transparent border border-transparent text-[#14323A] dark:text-zinc-400 hover:text-[#07565B] dark:hover:text-zinc-100 hover:bg-[#F0FAF9] hover:border-[#D4E8E7] dark:hover:bg-zinc-800/50'
               )}
             >
               {isActive && (
-                <span className="dark:hidden absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#2DD4BF]" />
+                <span className="dark:hidden absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#07565B]" />
               )}
-              <Icon className={clsx("w-5 h-5 flex-shrink-0", isActive ? "text-[#2DD4BF] dark:text-[#00a99d]" : "text-[#0F766E] dark:text-zinc-400")} />
-              {!isCollapsed && <span className={clsx("truncate", isActive && "text-white dark:text-[#00a99d]")}>{item.name}</span>}
+              <Icon className={clsx(
+                "w-5 h-5 flex-shrink-0",
+                isActive ? "text-[#07565B] dark:text-[#00a99d]" : "text-[#426068] dark:text-zinc-400"
+              )} />
+              {!isCollapsed && (
+                <span className={clsx(
+                  "truncate",
+                  isActive && "text-[#07565B] dark:text-[#00a99d]"
+                )}>
+                  {item.name}
+                </span>
+              )}
             </Link>
           );
         })}
@@ -190,7 +205,7 @@ export default function Sidebar({ userPermissions = [], roleName = '', isCollaps
         <button 
           title={isCollapsed ? "Settings" : undefined}
           className={clsx(
-            "flex items-center rounded-lg text-sm font-medium text-[#475569] dark:text-zinc-400 hover:text-[#0F766E] dark:hover:text-zinc-100 hover:bg-[#F0FDFA] dark:hover:bg-zinc-800/50 transition-all duration-200",
+            "flex items-center rounded-lg text-sm font-medium text-[#426068] dark:text-zinc-400 hover:text-[#07565B] dark:hover:text-zinc-100 hover:bg-[#F0FAF9] dark:hover:bg-zinc-800/50 transition-all duration-200",
             isCollapsed ? "justify-center w-12 h-12 px-0" : "gap-3 px-3 py-2.5 w-full"
           )}
         >
@@ -201,7 +216,7 @@ export default function Sidebar({ userPermissions = [], roleName = '', isCollaps
           onClick={handleLogout}
           title={isCollapsed ? "Logout" : undefined}
           className={clsx(
-            "flex items-center rounded-lg text-sm font-medium text-[#475569] dark:text-zinc-400 hover:text-danger hover:bg-danger/10 transition-all duration-200",
+            "flex items-center rounded-lg text-sm font-medium text-[#426068] dark:text-zinc-400 hover:text-danger hover:bg-danger/10 transition-all duration-200",
             isCollapsed ? "justify-center w-12 h-12 px-0" : "gap-3 px-3 py-2.5 w-full"
           )}
         >

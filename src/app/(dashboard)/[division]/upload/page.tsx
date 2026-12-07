@@ -241,7 +241,7 @@ export default function UploadPage() {
             onClick={() => setUploadMode('daily')}
             className={clsx(
               "px-6 py-2 rounded-lg text-sm font-medium transition-all cursor-pointer",
-              uploadMode === 'daily' ? "btn-primary-gradient bg-blue-600 text-white shadow-lg" : "text-[#475569] dark:text-zinc-400 hover:text-[#0F766E] hover:bg-[#F0FDFA] dark:hover:text-zinc-200 dark:hover:bg-transparent"
+              uploadMode === 'daily' ? "btn-primary-gradient bg-[#173B63] text-white shadow-lg" : "text-[#475569] dark:text-zinc-400 hover:text-[#0F766E] hover:bg-[#F0FDFA] dark:hover:text-zinc-200 dark:hover:bg-transparent"
             )}
           >
             {t('Daily Shifts Report', 'تقرير شفتات')}
@@ -250,7 +250,7 @@ export default function UploadPage() {
             onClick={() => setUploadMode('yearly')}
             className={clsx(
               "px-6 py-2 rounded-lg text-sm font-medium transition-all cursor-pointer",
-              uploadMode === 'yearly' ? "btn-primary-gradient bg-blue-600 text-white shadow-lg" : "text-[#475569] dark:text-zinc-400 hover:text-[#0F766E] hover:bg-[#F0FDFA] dark:hover:text-zinc-200 dark:hover:bg-transparent"
+              uploadMode === 'yearly' ? "btn-primary-gradient bg-[#173B63] text-white shadow-lg" : "text-[#475569] dark:text-zinc-400 hover:text-[#0F766E] hover:bg-[#F0FDFA] dark:hover:text-zinc-200 dark:hover:bg-transparent"
             )}
           >
             {t('Yearly / Cumulative Report', 'تقرير تراكمي/سنوي')}
@@ -279,7 +279,7 @@ export default function UploadPage() {
                   }
                 }}
                 className={clsx(
-                  "w-full bg-[#F8FAFC] dark:bg-zinc-900/50 border border-border dark:border-zinc-800 text-[#173B63] dark:text-zinc-200 rounded-xl p-4 focus:outline-none focus:border-[#14B8A6] dark:focus:border-blue-500/50 transition-colors",
+                  "w-full bg-[#F8FAFC] dark:bg-zinc-900/50 border border-border dark:border-zinc-800 text-[#173B63] dark:text-zinc-200 rounded-xl p-4 focus:outline-none focus:border-[#14B8A6] dark:focus:border-[#14B8A6] transition-colors",
                   !allowDateTyping && "cursor-pointer"
                 )}
               />
@@ -293,7 +293,7 @@ export default function UploadPage() {
                     className={clsx(
                       "flex items-center justify-center gap-3 p-4 rounded-xl border cursor-pointer transition-all",
                       shiftType === 'shift' 
-                        ? "bg-[#CCFBF1] dark:bg-blue-600/10 border-[#14B8A6] dark:border-blue-500 text-[#0F766E] dark:text-blue-400 font-medium" 
+                        ? "bg-[#CCFBF1] dark:bg-[#0F766E]/20 border-[#14B8A6] dark:border-[#14B8A6] text-[#0F766E] dark:text-[#2DD4BF] font-medium" 
                         : "bg-[#F8FAFC] dark:bg-zinc-900/50 border-border dark:border-zinc-800 text-[#475569] dark:text-zinc-400 hover:bg-[#F0FDFA] hover:border-[#14B8A6]/50 dark:hover:bg-zinc-800"
                     )}
                     onClick={() => setShiftType('shift')}
@@ -304,7 +304,7 @@ export default function UploadPage() {
                     className={clsx(
                       "flex items-center justify-center gap-3 p-4 rounded-xl border cursor-pointer transition-all",
                       shiftType === 'official' 
-                        ? "bg-[#CCFBF1] dark:bg-blue-600/10 border-[#14B8A6] dark:border-blue-500 text-[#0F766E] dark:text-blue-400 font-medium" 
+                        ? "bg-[#CCFBF1] dark:bg-[#0F766E]/20 border-[#14B8A6] dark:border-[#14B8A6] text-[#0F766E] dark:text-[#2DD4BF] font-medium" 
                         : "bg-[#F8FAFC] dark:bg-zinc-900/50 border-border dark:border-zinc-800 text-[#475569] dark:text-zinc-400 hover:bg-[#F0FDFA] hover:border-[#14B8A6]/50 dark:hover:bg-zinc-800"
                     )}
                     onClick={() => setShiftType('official')}
@@ -326,16 +326,16 @@ export default function UploadPage() {
                       className={clsx(
                         "flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition-all",
                         shift === s.id 
-                          ? "bg-[#CCFBF1] dark:bg-blue-600/10 border-[#14B8A6] dark:border-blue-500 text-[#0F766E] dark:text-blue-400 font-medium" 
+                          ? "bg-[#CCFBF1] dark:bg-[#0F766E]/20 border-[#14B8A6] dark:border-[#14B8A6] text-[#0F766E] dark:text-[#2DD4BF] font-medium" 
                           : "bg-[#F8FAFC] dark:bg-zinc-900/50 border-border dark:border-zinc-800 text-[#475569] dark:text-zinc-400 hover:bg-[#F0FDFA] hover:border-[#14B8A6]/50 dark:hover:bg-zinc-800"
                       )}
                       onClick={() => setShift(s.id)}
                     >
                       <div className={clsx(
                         "w-4 h-4 rounded-full border flex items-center justify-center",
-                        shift === s.id ? "border-[#0F766E] dark:border-blue-400" : "border-[#94A3B8] dark:border-zinc-600"
+                        shift === s.id ? "border-[#0F766E] dark:border-[#2DD4BF]" : "border-[#94A3B8] dark:border-zinc-600"
                       )}>
-                        {shift === s.id && <div className="w-2 h-2 rounded-full bg-[#0F766E] dark:bg-blue-400" />}
+                        {shift === s.id && <div className="w-2 h-2 rounded-full bg-[#0F766E] dark:bg-[#2DD4BF]" />}
                       </div>
                       <span className="text-sm">{s.label}</span>
                     </label>
@@ -362,7 +362,7 @@ export default function UploadPage() {
               placeholder="e.g. 640"
               value={dailyTarget}
               onChange={(e) => setDailyTarget(e.target.value)}
-              className="w-full bg-[#F8FAFC] dark:bg-zinc-900/50 border border-border dark:border-zinc-800 text-[#173B63] dark:text-zinc-200 rounded-xl p-4 focus:outline-none focus:border-[#14B8A6] dark:focus:border-blue-500/50 transition-colors"
+              className="w-full bg-[#F8FAFC] dark:bg-zinc-900/50 border border-border dark:border-zinc-800 text-[#173B63] dark:text-zinc-200 rounded-xl p-4 focus:outline-none focus:border-[#14B8A6] dark:focus:border-[#14B8A6] transition-colors"
             />
           </div>
         </div>
@@ -375,7 +375,7 @@ export default function UploadPage() {
               placeholder={t('Enter any notes or remarks for this day...', 'أدخل أي ملاحظات لهذا اليوم...')}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full bg-[#F8FAFC] dark:bg-zinc-900/50 border border-border dark:border-zinc-800 text-[#173B63] dark:text-zinc-200 rounded-xl p-4 focus:outline-none focus:border-[#14B8A6] dark:focus:border-blue-500/50 transition-colors min-h-[100px] resize-y"
+              className="w-full bg-[#F8FAFC] dark:bg-zinc-900/50 border border-border dark:border-zinc-800 text-[#173B63] dark:text-zinc-200 rounded-xl p-4 focus:outline-none focus:border-[#14B8A6] dark:focus:border-[#14B8A6] transition-colors min-h-[100px] resize-y"
             />
           </div>
         )}
@@ -388,7 +388,7 @@ export default function UploadPage() {
           onDrop={handleDrop}
           className={clsx(
             "relative flex flex-col items-center justify-center p-12 border-2 border-dashed rounded-2xl transition-colors text-center",
-            dragActive ? "border-[#14B8A6] dark:border-blue-500 bg-[#F0FDFA] dark:bg-blue-500/5" : "border-[#CBD5E1] dark:border-zinc-700 bg-[#F8FAFC] dark:bg-zinc-900/30 hover:bg-[#F0FDFA]/60 dark:hover:bg-zinc-900/60 hover:border-[#14B8A6] dark:hover:border-zinc-600",
+            dragActive ? "border-[#14B8A6] dark:border-[#14B8A6] bg-[#F0FDFA] dark:bg-[#0F766E]/10" : "border-[#CBD5E1] dark:border-zinc-700 bg-[#F8FAFC] dark:bg-zinc-900/30 hover:bg-[#F0FDFA]/60 dark:hover:bg-zinc-900/60 hover:border-[#14B8A6] dark:hover:border-zinc-600",
             status === 'success' && "border-emerald-500/50 bg-emerald-500/5",
             status === 'error' && "border-danger/50 bg-danger/5"
           )}
@@ -413,7 +413,7 @@ export default function UploadPage() {
               <p className="text-sm opacity-80">There was an error parsing the file. Please try again.</p>
             </div>
           ) : file ? (
-            <div className="flex flex-col items-center text-[#0F766E] dark:text-blue-400">
+            <div className="flex flex-col items-center text-[#0F766E] dark:text-[#2DD4BF]">
               <FileSpreadsheet className="w-16 h-16 mb-4" />
               <h3 className="text-xl font-bold mb-1">{file.name}</h3>
               <p className="text-sm opacity-80">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
@@ -436,7 +436,7 @@ export default function UploadPage() {
         <button 
           onClick={handleUpload}
           disabled={!file || status === 'uploading' || status === 'success'}
-          className="w-full py-4 rounded-xl btn-primary-gradient bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold text-lg hover:from-blue-500 hover:to-cyan-500 transition-all shadow-lg shadow-blue-900/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full py-4 rounded-xl btn-primary-gradient bg-gradient-to-r from-[#173B63] to-[#0F766E] text-white font-bold text-lg hover:opacity-95 transition-all shadow-lg shadow-[#173B63]/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
           {status === 'uploading' ? 'Processing...' : 'Upload & Process Data'}
         </button>
@@ -446,7 +446,7 @@ export default function UploadPage() {
       {/* History Section */}
       <div className="mt-8">
         <h2 className="text-xl font-bold text-[#173B63] dark:text-white mb-6 flex items-center gap-2">
-          <Download className="w-5 h-5 text-[#0F766E] dark:text-blue-400" />
+          <Download className="w-5 h-5 text-[#0F766E] dark:text-[#2DD4BF]" />
           {t('Uploaded Files History', 'سجل الملفات المرفوعة (Downloads)')}
         </h2>
         
@@ -465,7 +465,7 @@ export default function UploadPage() {
                   className="flex items-center gap-4 cursor-pointer flex-1"
                   onClick={() => setSelectedHistory(item)}
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#CCFBF1]/70 dark:bg-blue-500/10 text-[#0F766E] dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <div className="w-12 h-12 rounded-xl bg-[#CCFBF1]/70 dark:bg-[#0F766E]/20 text-[#0F766E] dark:text-[#2DD4BF] flex items-center justify-center group-hover:scale-110 transition-transform">
                     <FileSpreadsheet className="w-6 h-6" />
                   </div>
                   <div>
@@ -484,7 +484,7 @@ export default function UploadPage() {
                 <div className="flex items-center gap-4">
                   <div 
                     onClick={() => setSelectedHistory(item)}
-                    className="text-sm font-medium text-[#0F766E] dark:text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer px-3 py-1 hover:bg-[#CCFBF1]/50 dark:hover:bg-blue-500/10 rounded-lg"
+                    className="text-sm font-medium text-[#0F766E] dark:text-[#2DD4BF] opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer px-3 py-1 hover:bg-[#CCFBF1]/50 dark:hover:bg-[#0F766E]/20 rounded-lg"
                   >
                     {t('View Data', 'عرض البيانات')}
                   </div>
@@ -523,7 +523,7 @@ export default function UploadPage() {
                   setFile(null);
                   setStatus('idle');
                 }}
-                className="w-full py-2.5 rounded-xl btn-primary-gradient bg-blue-600 text-white font-medium hover:bg-blue-500 transition-colors cursor-pointer"
+                className="w-full py-2.5 rounded-xl btn-primary-gradient bg-[#173B63] text-white font-medium hover:bg-[#0F766E] transition-colors cursor-pointer"
               >
                 {t('Upload Another Report', 'رفع تقرير آخر')}
               </button>

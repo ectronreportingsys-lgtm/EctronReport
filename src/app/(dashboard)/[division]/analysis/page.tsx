@@ -32,8 +32,8 @@ export default function AnalysisPage() {
   return (
     <div className="max-w-4xl mx-auto flex flex-col gap-8 py-6">
       <div className="flex items-center gap-4">
-        <div className="w-12 h-12 rounded-xl bg-[#CCFBF1] dark:bg-purple-500/20 flex items-center justify-center border border-[#14B8A6]/30 dark:border-purple-500/30 shadow-xs">
-          <BrainCircuit className="w-6 h-6 text-[#0F766E] dark:text-purple-400" />
+        <div className="w-12 h-12 rounded-xl bg-[#CCFBF1] dark:bg-[#0F766E]/20 flex items-center justify-center border border-[#14B8A6]/30 dark:border-[#14B8A6]/30 shadow-xs">
+          <BrainCircuit className="w-6 h-6 text-[#0F766E] dark:text-[#2DD4BF]" />
         </div>
         <div>
           <h1 className="text-2xl font-bold text-[#173B63] dark:text-white">{t('AI Automated Analysis')}</h1>
@@ -42,15 +42,15 @@ export default function AnalysisPage() {
       </div>
 
       <div className="glass rounded-2xl p-8 border border-border dark:border-zinc-800/50 relative overflow-hidden">
-        <div className="hidden dark:block absolute top-0 right-0 w-64 h-64 bg-purple-600/10 rounded-full blur-[80px] pointer-events-none" />
+        <div className="hidden dark:block absolute top-0 right-0 w-64 h-64 bg-[#0F766E]/15 rounded-full blur-[80px] pointer-events-none" />
         
         <div className="relative z-10 flex flex-col gap-6 text-right" dir="rtl">
           <div className="flex items-center justify-between mb-2 border-b border-border dark:border-zinc-800/50 pb-4">
             <h2 className="text-xl font-bold text-[#173B63] dark:text-white flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#14B8A6] dark:text-purple-400" />
+              <Sparkles className="w-5 h-5 text-[#14B8A6] dark:text-[#2DD4BF]" />
               التحليل اليومي الذكي
             </h2>
-            <span className="text-xs font-semibold px-3 py-1 bg-[#CCFBF1] dark:bg-purple-500/10 text-[#0F766E] dark:text-purple-400 rounded-full border border-[#14B8A6]/30 dark:border-purple-500/20">
+            <span className="text-xs font-semibold px-3 py-1 bg-[#CCFBF1] dark:bg-[#0F766E]/15 text-[#0F766E] dark:text-[#2DD4BF] rounded-full border border-[#14B8A6]/30 dark:border-[#14B8A6]/25">
               {isGenerating ? 'جاري التوليد...' : 'تم التحديث'}
             </span>
           </div>
@@ -58,7 +58,7 @@ export default function AnalysisPage() {
           <div className="min-h-[150px]">
             <p className="text-lg leading-loose text-[#475569] dark:text-zinc-200 whitespace-pre-line font-medium">
               {text}
-              {isGenerating && <span className="inline-block w-1.5 h-5 mr-1 bg-[#14B8A6] dark:bg-purple-400 animate-pulse align-middle" />}
+              {isGenerating && <span className="inline-block w-1.5 h-5 mr-1 bg-[#14B8A6] dark:bg-[#2DD4BF] animate-pulse align-middle" />}
             </p>
           </div>
           

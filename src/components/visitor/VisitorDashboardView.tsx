@@ -56,6 +56,38 @@ interface VisitorDashboardViewProps {
   mode?: 'dashboard' | 'manage';
 }
 
+type VisitorKpiMetricKey = 'totalVisits' | 'totalVisitors' | 'totalOrganizations' | 'averageVisitors';
+
+const VISITOR_KPI_THEME: Record<
+  VisitorKpiMetricKey,
+  {
+    tone: string;
+    cardClass: string;
+    iconBoxClass: string;
+  }
+> = {
+  totalVisits: {
+    tone: 'Mint',
+    cardClass: 'bg-[#CCFBF1] border-[#BDCEE0] dark:bg-gradient-to-br dark:from-zinc-900/80 dark:to-zinc-800/60 dark:border-zinc-800',
+    iconBoxClass: 'bg-[#08776E] text-white',
+  },
+  totalVisitors: {
+    tone: 'Aqua',
+    cardClass: 'bg-[#E0EEF8] border-[#BDCEE0] dark:bg-gradient-to-br dark:from-zinc-900/80 dark:to-zinc-800/60 dark:border-zinc-800',
+    iconBoxClass: 'bg-[#007A80] text-white',
+  },
+  totalOrganizations: {
+    tone: 'Powder',
+    cardClass: 'bg-[#F0F6FA] border-[#BDCEE0] dark:bg-gradient-to-br dark:from-zinc-900/80 dark:to-zinc-800/60 dark:border-zinc-800',
+    iconBoxClass: 'bg-[#173B63] text-white',
+  },
+  averageVisitors: {
+    tone: 'Pastel Teal',
+    cardClass: 'bg-[#F0FDFA] border-[#BDCEE0] dark:bg-gradient-to-br dark:from-zinc-900/80 dark:to-zinc-800/60 dark:border-zinc-800',
+    iconBoxClass: 'bg-[#0F766E] text-white',
+  },
+};
+
 export default function VisitorDashboardView({
   initialVisits,
   initialYears,
@@ -161,7 +193,7 @@ export default function VisitorDashboardView({
     }
     if (cLower === 'nec') {
       return (
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800">
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-[#F0F6FA] text-[#173B63] border border-[#BDCEE0] dark:bg-[#173B63]/30 dark:text-[#2DD4BF] dark:border-[#14B8A6]/30">
           NEC
         </span>
       );
@@ -182,7 +214,7 @@ export default function VisitorDashboardView({
     }
     if (cLower === 'tadoomx') {
       return (
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-purple-50 text-purple-700 border border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800">
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-[#F0FDFA] text-[#0F766E] border border-[#14B8A6]/40 dark:bg-[#0F766E]/25 dark:text-[#2DD4BF] dark:border-[#14B8A6]/30">
           {t('TadoomX', 'تدوم إكس (TadoomX)')}
         </span>
       );
@@ -654,23 +686,70 @@ export default function VisitorDashboardView({
     { num: 12, name: t('December', 'ديسمبر (December)') }
   ], [t]);
 
+  const kpiCards: Array<{
+    key: VisitorKpiMetricKey;
+    title: string;
+    value: number | string;
+    unit: string;
+    footerLeft: string;
+    footerRight: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }> = [
+    {
+      key: 'totalVisits',
+      title: t('Total Visits', 'إجمالي الزيارات'),
+      value: stats.totalVisits,
+      unit: t('Recorded Visits', 'زيارة مسجلة'),
+      footerLeft: selectedYear > 0 ? t(`For Year ${selectedYear}`, `لعام ${selectedYear}`) : t('All Recorded Years', 'لكل السنوات المسجلة'),
+      footerRight: t('100% Documented', '100% موثقة'),
+      icon: Calendar,
+    },
+    {
+      key: 'totalVisitors',
+      title: t('Total Visitors', 'إجمالي الزوار'),
+      value: stats.totalVisitors,
+      unit: t('Persons / Visitors', 'شخص / زائر'),
+      footerLeft: t('Delegations & Individuals', 'شامل الوفود والأفراد'),
+      footerRight: t('+ Multiple Delegations', '+ وفود متعددة'),
+      icon: Users,
+    },
+    {
+      key: 'totalOrganizations',
+      title: t('Organizations & Companies', 'المؤسسات والشركات'),
+      value: stats.totalOrganizations,
+      unit: t('Organizations', 'مؤسسة مستقلة'),
+      footerLeft: t('Government & Private', 'جهات حكومية وخاصة'),
+      footerRight: t('Diverse Partners', 'تنوع الشركاء'),
+      icon: Building2,
+    },
+    {
+      key: 'averageVisitors',
+      title: t('Avg Visitors / Visit', 'متوسط الزوار لكل زيارة'),
+      value: stats.averageVisitors,
+      unit: t('Visitors / Visit', 'زائر / زيارة'),
+      footerLeft: t('Average Delegation Size', 'معدل حجم الوفود'),
+      footerRight: t('Key Metric', 'مؤشر دقيق'),
+      icon: Users,
+    },
+  ];
+
   return (
-    <div className="w-full space-y-6 pb-16">
+    <div dir={isAr ? 'rtl' : 'ltr'} className="w-full space-y-6 pb-16">
       
-      {/* 1. Header & Quick Actions Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-zinc-900/70 p-6 rounded-3xl border border-border shadow-sm glass">
+      {/* 1. Header & Quick Actions Banner */}
+      <div className="visitor-banner flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-gradient-to-r from-[#07343C] to-[#087C82] dark:bg-none dark:bg-zinc-900/70 p-6 rounded-3xl border border-[#D4E8E7]/20 dark:border-border shadow-sm">
         <div>
           <div className="flex items-center gap-3.5">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#173B63] to-[#0F766E] flex items-center justify-center text-white shadow-md">
+            <div className="visitor-banner-icon w-14 h-14 rounded-2xl bg-white/15 border border-white/25 dark:bg-gradient-to-tr dark:from-[#173B63] dark:to-[#0F766E] dark:border-transparent flex items-center justify-center text-white shadow-md shrink-0">
               <Users className="w-7 h-7" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#173B63] dark:text-white">
+              <h1 className="visitor-banner-title text-2xl sm:text-3xl font-extrabold text-white">
                 {isManageMode
                   ? t('Manage Visits List', 'إدارة قائمة الزيارات')
                   : t('Visitor Dashboard', 'لوحة تحكم الزوار')}
               </h1>
-              <p className="text-sm sm:text-base text-slate-500 dark:text-zinc-400 font-medium mt-0.5">
+              <p className="visitor-banner-desc text-sm sm:text-base text-[#E1F5F4] dark:text-zinc-400 font-medium mt-0.5">
                 {isManageMode
                   ? t('Manage, edit, export, and record check-outs for all registered visits', 'إدارة ومراجعة وتعديل وتصدير وتسجيل خروج الزيارات والوفود')
                   : t('Monitor and track on-site visits, self-registrations, and delegations', 'متابعة وإحصائيات الزيارات الميدانية وتسجيلات الدخول الذاتية والداخلية')}
@@ -687,9 +766,9 @@ export default function VisitorDashboardView({
             onClick={handleRefreshData}
             disabled={isRefreshing}
             title={t('Refresh Data from Database', 'تحديث البيانات من الداتابيس')}
-            className="px-4 py-3 rounded-xl bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-700 text-sm sm:text-base font-bold transition-colors flex items-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+            className="visitor-btn-outline px-4 py-3 rounded-xl bg-transparent dark:bg-zinc-800 text-white dark:text-zinc-200 border border-white dark:border-zinc-700 hover:bg-white/15 dark:hover:bg-zinc-700 text-sm sm:text-base font-bold transition-colors flex items-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
           >
-            <RefreshCw className={`w-5 h-5 text-[#0F766E] dark:text-teal-400 ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-5 h-5 text-white dark:text-teal-400 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>{isRefreshing ? t('Refreshing...', 'جاري التحديث...') : t('Refresh Data', 'تحديث البيانات')}</span>
           </button>
 
@@ -698,7 +777,7 @@ export default function VisitorDashboardView({
               <button
                 type="button"
                 onClick={() => setIsAddChoiceModalOpen(true)}
-                className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#173B63] to-[#0F766E] hover:from-[#132f4f] hover:to-[#0c5c56] text-white text-sm sm:text-base font-extrabold shadow-md transition-all flex items-center gap-2 cursor-pointer"
+                className="visitor-btn-primary px-5 py-3 rounded-xl bg-white hover:bg-[#F0FAF9] text-[#07343C] dark:bg-gradient-to-r dark:from-[#173B63] dark:to-[#0F766E] dark:hover:from-[#132f4f] dark:hover:to-[#0c5c56] dark:text-white text-sm sm:text-base font-extrabold shadow-md transition-all flex items-center gap-2 cursor-pointer"
               >
                 <Plus className="w-5 h-5" />
                 <span>{t('Add Visit / Visitor', 'إضافة زيارة / زائر')}</span>
@@ -706,7 +785,7 @@ export default function VisitorDashboardView({
 
               <Link
                 href="/visitor/qrcode"
-                className="px-4 py-3 rounded-xl bg-[#F0FDFA] dark:bg-zinc-800 text-[#0F766E] dark:text-[#00a99d] border border-[#14B8A6]/40 hover:bg-[#CCFBF1] text-sm sm:text-base font-bold transition-colors flex items-center gap-2"
+                className="visitor-btn-outline px-4 py-3 rounded-xl bg-white/10 dark:bg-zinc-800 text-white dark:text-[#00a99d] border border-white/60 dark:border-[#14B8A6]/40 hover:bg-white/20 dark:hover:bg-zinc-700 text-sm sm:text-base font-bold transition-colors flex items-center gap-2"
               >
                 <QrCode className="w-5 h-5" />
                 <span>{t('QR Code', 'رمز الاستجابة QR')}</span>
@@ -714,29 +793,29 @@ export default function VisitorDashboardView({
 
               <Link
                 href="/visitor/import"
-                className="px-4 py-3 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700 text-sm sm:text-base font-bold transition-colors flex items-center gap-2"
+                className="visitor-btn-outline px-4 py-3 rounded-xl bg-white/10 dark:bg-zinc-800 text-white dark:text-zinc-300 border border-white/60 dark:border-zinc-700 hover:bg-white/20 dark:hover:bg-zinc-700 text-sm sm:text-base font-bold transition-colors flex items-center gap-2"
               >
                 <Upload className="w-5 h-5" />
                 <span>{t('Import Excel', 'استيراد إكسل')}</span>
               </Link>
 
               {/* Export Buttons */}
-              <div className="flex items-center gap-2 border-l border-slate-200 dark:border-zinc-700 pl-3">
+              <div className="flex items-center gap-2 border-s border-white/30 dark:border-zinc-700 ps-3">
                 <button
                   onClick={() => exportDetailedVisitorsToExcel(filteredVisits)}
                   title={t('Download Visitors List', 'تنزيل قائمة الزوار')}
-                  className="px-4 py-3 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-sm sm:text-base font-bold flex items-center gap-2 transition-colors shadow-xs cursor-pointer"
+                  className="visitor-btn-outline px-4 py-3 rounded-xl border border-white/60 dark:border-emerald-800 bg-white/10 hover:bg-white/20 dark:bg-emerald-950/40 text-white dark:text-emerald-300 text-sm sm:text-base font-bold flex items-center gap-2 transition-colors shadow-xs cursor-pointer"
                 >
-                  <FileSpreadsheet className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                  <FileSpreadsheet className="w-5 h-5 text-white dark:text-emerald-400" />
                   <span>{t('Download Visitors List', 'تنزيل قائمة الزوار')}</span>
                 </button>
 
                 <button
                   onClick={() => printVisitsReport()}
                   title={t('Print Visits Report', 'طباعة تقرير الزيارات')}
-                  className="p-3 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-slate-50 text-slate-700 dark:text-zinc-200 text-sm font-bold transition-colors cursor-pointer"
+                  className="visitor-btn-outline p-3 rounded-xl border border-white/60 dark:border-zinc-700 bg-white/10 dark:bg-zinc-800 hover:bg-white/20 dark:hover:bg-zinc-700 text-white dark:text-zinc-200 text-sm font-bold transition-colors cursor-pointer"
                 >
-                  <Printer className="w-5 h-5 text-slate-600 dark:text-zinc-400" />
+                  <Printer className="w-5 h-5 text-white dark:text-zinc-400" />
                 </button>
               </div>
             </>
@@ -744,7 +823,7 @@ export default function VisitorDashboardView({
             <button
               type="button"
               onClick={() => setIsAddChoiceModalOpen(true)}
-              className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#173B63] to-[#0F766E] hover:from-[#132f4f] hover:to-[#0c5c56] text-white text-sm sm:text-base font-extrabold shadow-md transition-all flex items-center gap-2 cursor-pointer"
+              className="visitor-btn-primary px-5 py-3 rounded-xl bg-white hover:bg-[#F0FAF9] text-[#07343C] dark:bg-gradient-to-r dark:from-[#173B63] dark:to-[#0F766E] dark:hover:from-[#132f4f] dark:hover:to-[#0c5c56] dark:text-white text-sm sm:text-base font-extrabold shadow-md transition-all flex items-center gap-2 cursor-pointer"
             >
               <Plus className="w-5 h-5" />
               <span>{t('Add Visit / Visitor', 'إضافة زيارة / زائر')}</span>
@@ -754,22 +833,22 @@ export default function VisitorDashboardView({
       </div>
 
       {/* 2. Year & Month Period Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 rounded-2xl border border-border shadow-sm glass">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 rounded-2xl border border-[#D4E8E7] dark:border-border shadow-sm glass">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="text-sm font-bold text-[#173B63] dark:text-zinc-200 flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-[#0F766E] dark:text-teal-400" />
+          <span className="text-sm font-bold text-[#14323A] dark:text-zinc-200 flex items-center gap-2">
+            <Calendar className="w-5 h-5 text-[#07565B] dark:text-teal-400" />
             {t('Statistical Period:', 'الفترة الإحصائية:')}
           </span>
 
           {/* Year selector */}
-          <div className="flex items-center gap-1.5 bg-[#F0F6FA] dark:bg-zinc-800 p-1.5 rounded-xl border border-[#D2E3F0] dark:border-zinc-700">
+          <div className="flex items-center gap-1.5 bg-[#F7FBFB] dark:bg-zinc-800 p-1.5 rounded-xl border border-[#D4E8E7] dark:border-zinc-700">
             <button
               type="button"
               onClick={() => setSelectedYear(0)}
-              className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
+              className={`px-4 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer ${
                 selectedYear === 0
-                  ? 'bg-gradient-to-r from-[#173B63] to-[#0F766E] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-[#173B63] dark:hover:text-white'
+                  ? 'visitor-year-active bg-[#07565B] text-white dark:bg-gradient-to-r dark:from-[#173B63] dark:to-[#0F766E] shadow-sm'
+                  : 'text-[#426068] dark:text-zinc-400 hover:text-[#14323A] dark:hover:text-white hover:bg-white/80 dark:hover:bg-zinc-700/50'
               }`}
             >
               {t('All Years', 'كل السنوات')}
@@ -779,10 +858,10 @@ export default function VisitorDashboardView({
                 key={yr}
                 type="button"
                 onClick={() => setSelectedYear(yr)}
-                className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
+                className={`px-4 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer ${
                   selectedYear === yr
-                    ? 'bg-gradient-to-r from-[#173B63] to-[#0F766E] text-white shadow-sm'
-                    : 'text-slate-600 dark:text-zinc-400 hover:text-[#173B63] dark:hover:text-white'
+                    ? 'visitor-year-active bg-[#07565B] text-white dark:bg-gradient-to-r dark:from-[#173B63] dark:to-[#0F766E] shadow-sm'
+                    : 'text-[#426068] dark:text-zinc-400 hover:text-[#14323A] dark:hover:text-white hover:bg-white/80 dark:hover:bg-zinc-700/50'
                 }`}
               >
                 {yr}
@@ -794,7 +873,7 @@ export default function VisitorDashboardView({
           <select
             value={selectedMonth}
             onChange={e => setSelectedMonth(Number(e.target.value))}
-            className="px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-[#F8FAFC] dark:bg-zinc-800 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-[#14B8A6]"
+            className="px-4 py-2 rounded-xl border border-[#D4E8E7] dark:border-zinc-700 bg-[#F7FBFB] dark:bg-zinc-800 text-sm font-semibold text-[#14323A] dark:text-foreground focus:outline-none focus:ring-2 focus:ring-[#087C82] focus:border-[#087C82] cursor-pointer"
           >
             {months.map(m => (
               <option key={m.num} value={m.num}>{m.name}</option>
@@ -802,109 +881,57 @@ export default function VisitorDashboardView({
           </select>
         </div>
 
-        <div className="text-sm font-medium text-slate-600 dark:text-zinc-300">
-          {t('Showing', 'عرض')} <span className="font-extrabold text-[#173B63] dark:text-teal-400 text-base">{filteredVisits.length}</span> {t('of', 'من إجمالي')} <span className="font-bold">{visits.length}</span> {t('recorded visits', 'زيارة مسجلة')}
+        <div className="text-sm font-medium text-[#426068] dark:text-zinc-300">
+          {t('Showing', 'عرض')} <span className="font-extrabold text-[#07565B] dark:text-teal-400 text-base">{filteredVisits.length}</span> {t('of', 'من إجمالي')} <span className="font-bold text-[#14323A] dark:text-white">{visits.length}</span> {t('recorded visits', 'زيارة مسجلة')}
         </div>
       </div>
 
-      {/* 3. Summary Cards (Section 4 requirements) */}
+      {/* 3. Summary Cards (Color-bound by metric ID) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        
-        {/* Card 1: Total Visits */}
-        <div className="p-6 rounded-3xl bg-gradient-to-br from-white via-[#F0F7FC] to-[#E0EEF8] dark:from-zinc-900/80 dark:to-zinc-800/60 border border-[#9BB8D3] dark:border-zinc-800 shadow-sm glass transition-all hover:scale-[1.01]">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-bold text-[#475569] dark:text-zinc-300">{t('Total Visits', 'إجمالي الزيارات')}</span>
-            <div className="w-12 h-12 rounded-2xl bg-[#173B63] text-[#2DD4BF] flex items-center justify-center shadow-inner">
-              <Calendar className="w-6 h-6" />
+        {kpiCards.map((card) => {
+          const Icon = card.icon;
+          const themeTokens = VISITOR_KPI_THEME[card.key];
+          return (
+            <div
+              key={card.key}
+              data-metric={card.key}
+              data-tone={themeTokens.tone}
+              className={`visitor-kpi-card p-6 rounded-3xl border shadow-sm transition-all hover:scale-[1.01] hover:shadow-md ${themeTokens.cardClass}`}
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-sm font-bold text-[#14323A] dark:text-zinc-300">{card.title}</span>
+                <div className={`visitor-kpi-icon w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm ${themeTokens.iconBoxClass}`}>
+                  <Icon className="w-6 h-6 text-white" />
+                </div>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="visitor-kpi-value text-4xl sm:text-5xl font-black text-[#07565B] dark:text-teal-400">
+                  {card.value}
+                </span>
+                <span className="text-sm text-[#426068] dark:text-zinc-400 font-bold">{card.unit}</span>
+              </div>
+              <div className="mt-4 text-xs text-[#426068] dark:text-zinc-400 border-t border-[#14323A]/10 dark:border-zinc-700/60 pt-2.5 flex items-center justify-between gap-2 font-medium">
+                <span>{card.footerLeft}</span>
+                <span className="text-[#07565B] dark:text-teal-400 font-bold shrink-0">{card.footerRight}</span>
+              </div>
             </div>
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-4xl sm:text-5xl font-black text-[#173B63] dark:text-white">
-              {stats.totalVisits}
-            </span>
-            <span className="text-sm text-slate-500 dark:text-zinc-400 font-bold">{t('Recorded Visits', 'زيارة مسجلة')}</span>
-          </div>
-          <div className="mt-4 text-xs text-slate-600 dark:text-zinc-400 border-t border-slate-200/70 dark:border-zinc-700/60 pt-2.5 flex items-center justify-between font-medium">
-            <span>{selectedYear > 0 ? t(`For Year ${selectedYear}`, `لعام ${selectedYear}`) : t('All Recorded Years', 'لكل السنوات المسجلة')}</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('100% Documented', '100% موثقة')}</span>
-          </div>
-        </div>
-
-        {/* Card 2: Total Visitors */}
-        <div className="p-6 rounded-3xl bg-gradient-to-br from-white via-[#F0FBF9] to-[#DCF5F0] dark:from-zinc-900/80 dark:to-zinc-800/60 border border-[#8ED8CD] dark:border-zinc-800 shadow-sm glass transition-all hover:scale-[1.01]">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-bold text-[#475569] dark:text-zinc-300">{t('Total Visitors', 'إجمالي الزوار')}</span>
-            <div className="w-12 h-12 rounded-2xl bg-[#0F766E] text-white flex items-center justify-center shadow-inner">
-              <Users className="w-6 h-6" />
-            </div>
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-4xl sm:text-5xl font-black text-[#0F766E] dark:text-teal-400">
-              {stats.totalVisitors}
-            </span>
-            <span className="text-sm text-slate-500 dark:text-zinc-400 font-bold">{t('Persons / Visitors', 'شخص / زائر')}</span>
-          </div>
-          <div className="mt-4 text-xs text-slate-600 dark:text-zinc-400 border-t border-teal-200/70 dark:border-zinc-700/60 pt-2.5 flex items-center justify-between font-medium">
-            <span>{t('Delegations & Individuals', 'شامل الوفود والأفراد')}</span>
-            <span className="text-[#0F766E] dark:text-teal-400 font-bold">{t('+ Multiple Delegations', '+ وفود متعددة')}</span>
-          </div>
-        </div>
-
-        {/* Card 3: Total Organizations */}
-        <div className="p-6 rounded-3xl bg-gradient-to-br from-white via-[#F0F7FC] to-[#E0EEF8] dark:from-zinc-900/80 dark:to-zinc-800/60 border border-[#9BB8D3] dark:border-zinc-800 shadow-sm glass transition-all hover:scale-[1.01]">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-bold text-[#475569] dark:text-zinc-300">{t('Organizations & Companies', 'المؤسسات والشركات')}</span>
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#173B63] to-[#0F766E] text-white flex items-center justify-center shadow-inner">
-              <Building2 className="w-6 h-6" />
-            </div>
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-4xl sm:text-5xl font-black text-[#173B63] dark:text-white">
-              {stats.totalOrganizations}
-            </span>
-            <span className="text-sm text-slate-500 dark:text-zinc-400 font-bold">{t('Organizations', 'مؤسسة مستقلة')}</span>
-          </div>
-          <div className="mt-4 text-xs text-slate-600 dark:text-zinc-400 border-t border-slate-200/70 dark:border-zinc-700/60 pt-2.5 flex items-center justify-between font-medium">
-            <span>{t('Government & Private', 'جهات حكومية وخاصة')}</span>
-            <span className="text-blue-600 dark:text-blue-400 font-bold">{t('Diverse Partners', 'تنوع الشركاء')}</span>
-          </div>
-        </div>
-
-        {/* Card 4: Average Visitors per Visit */}
-        <div className="p-6 rounded-3xl bg-gradient-to-br from-white via-[#F0FBF9] to-[#DCF5F0] dark:from-zinc-900/80 dark:to-zinc-800/60 border border-[#8ED8CD] dark:border-zinc-800 shadow-sm glass transition-all hover:scale-[1.01]">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-bold text-[#475569] dark:text-zinc-300">{t('Avg Visitors / Visit', 'متوسط الزوار لكل زيارة')}</span>
-            <div className="w-12 h-12 rounded-2xl bg-[#14B8A6] text-white flex items-center justify-center shadow-inner">
-              <Users className="w-6 h-6" />
-            </div>
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-4xl sm:text-5xl font-black text-[#0F766E] dark:text-teal-400">
-              {stats.averageVisitors}
-            </span>
-            <span className="text-sm text-slate-500 dark:text-zinc-400 font-bold">{t('Visitors / Visit', 'زائر / زيارة')}</span>
-          </div>
-          <div className="mt-4 text-xs text-slate-600 dark:text-zinc-400 border-t border-teal-200/70 dark:border-zinc-700/60 pt-2.5 flex items-center justify-between font-medium">
-            <span>{t('Average Delegation Size', 'معدل حجم الوفود')}</span>
-            <span className="text-[#0F766E] dark:text-teal-400 font-bold">{t('Key Metric', 'مؤشر دقيق')}</span>
-          </div>
-        </div>
-
+          );
+        })}
       </div>
 
       {/* 4. Search and Filter Bar */}
-      <div className="bg-white dark:bg-zinc-900/60 p-5 rounded-3xl border border-border shadow-sm glass space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+      <div className="bg-white dark:bg-zinc-900/60 p-5 rounded-3xl border border-[#D4E8E7] dark:border-border shadow-sm glass space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
           
           {/* Search Input */}
           <div className="md:col-span-4 relative">
-            <Search className="w-5 h-5 text-slate-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-5 h-5 text-[#426068] dark:text-slate-400 absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
               placeholder={t('Search by visitor name, organization, visit #, coordination agency...', 'بحث باسم الزائر، المؤسسة، رقم الزيارة، جهة التنسيق...')}
-              className="w-full pr-12 pl-4 py-3 rounded-2xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800/80 text-foreground placeholder:text-slate-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#14B8A6]"
+              className="w-full h-12 ps-12 pe-4 rounded-2xl border border-[#D4E8E7] dark:border-zinc-700 bg-[#F7FBFB] dark:bg-zinc-800/80 text-[#14323A] dark:text-foreground placeholder:text-[#426068]/75 dark:placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#087C82] focus:border-[#087C82]"
             />
           </div>
 
@@ -913,7 +940,7 @@ export default function VisitorDashboardView({
             <select
               value={selectedCoordination}
               onChange={e => setSelectedCoordination(e.target.value)}
-              className="w-full px-3 py-3 rounded-2xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800/80 text-foreground text-sm sm:text-base font-bold focus:outline-none focus:ring-2 focus:ring-[#14B8A6]"
+              className="w-full h-12 px-3 rounded-2xl border border-[#D4E8E7] dark:border-zinc-700 bg-[#F7FBFB] dark:bg-zinc-800/80 text-[#14323A] dark:text-foreground text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#087C82] focus:border-[#087C82] cursor-pointer truncate"
             >
               <option value="all">{t('All Coordination Agencies', 'كل جهات التنسيق')}</option>
               <option value="Ectron">Ectron</option>
@@ -930,7 +957,7 @@ export default function VisitorDashboardView({
             <select
               value={selectedSource}
               onChange={e => setSelectedSource(e.target.value)}
-              className="w-full px-3 py-3 rounded-2xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800/80 text-foreground text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#14B8A6]"
+              className="w-full h-12 px-3 rounded-2xl border border-[#D4E8E7] dark:border-zinc-700 bg-[#F7FBFB] dark:bg-zinc-800/80 text-[#14323A] dark:text-foreground text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#087C82] focus:border-[#087C82] cursor-pointer truncate"
             >
               <option value="all">{t('All Sources', 'كل المصادر')}</option>
               <option value="public">{t('Public QR', 'ذاتي QR')}</option>
@@ -944,7 +971,7 @@ export default function VisitorDashboardView({
             <select
               value={selectedCountry}
               onChange={e => setSelectedCountry(e.target.value)}
-              className="w-full px-3 py-3 rounded-2xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800/80 text-foreground text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#14B8A6]"
+              className="w-full h-12 px-3 rounded-2xl border border-[#D4E8E7] dark:border-zinc-700 bg-[#F7FBFB] dark:bg-zinc-800/80 text-[#14323A] dark:text-foreground text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#087C82] focus:border-[#087C82] cursor-pointer truncate"
             >
               <option value="all">{t('All Countries', 'كل الدول')}</option>
               {availableCountries.map(c => (
@@ -966,9 +993,9 @@ export default function VisitorDashboardView({
                 setDateFrom('');
                 setDateTo('');
               }}
-              className="w-full py-3 rounded-2xl border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm font-bold text-slate-700 dark:text-zinc-200 transition-colors flex items-center justify-center gap-1.5"
+              className="w-full h-12 rounded-2xl border border-[#D4E8E7] dark:border-zinc-700 bg-[#F7FBFB] dark:bg-transparent hover:bg-[#F0FAF9] dark:hover:bg-zinc-800 text-sm font-bold text-[#14323A] dark:text-zinc-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <RefreshCw className="w-4 h-4" />
+              <RefreshCw className="w-4 h-4 text-[#07565B] dark:text-zinc-300" />
               <span>{t('Reset', 'إعادة ضبط')}</span>
             </button>
           </div>
@@ -977,28 +1004,28 @@ export default function VisitorDashboardView({
       </div>
 
       {/* 5. Visits List Section (Table / Cards) */}
-      <div className="bg-white dark:bg-zinc-900/60 rounded-3xl border border-border shadow-sm overflow-hidden glass">
+      <div className="bg-white dark:bg-zinc-900/60 rounded-3xl border border-[#D4E8E7] dark:border-border shadow-sm overflow-hidden glass">
         {/* Header Bar with View Toggle & Page Size */}
-        <div className="p-4 sm:p-5 border-b border-border flex flex-wrap items-center justify-between gap-3">
+        <div className="p-4 sm:p-5 border-b border-[#D4E8E7] dark:border-border flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#173B63] dark:text-white">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#14323A] dark:text-white">
               {t('Visits Log', 'سجل الزيارات')}
             </h2>
-            <span className="text-xs sm:text-sm px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/40 text-[#0F766E] dark:text-teal-400 font-extrabold border border-teal-200 dark:border-teal-800">
+            <span className="text-xs sm:text-sm px-2.5 py-0.5 rounded-full bg-[#D3EFE4] dark:bg-teal-950/40 text-[#07565B] dark:text-teal-400 font-extrabold border border-[#D4E8E7] dark:border-teal-800">
               {filteredVisits.length} {t('Visits', 'زيارة')}
             </span>
           </div>
 
           <div className="flex items-center flex-wrap gap-2.5">
             {/* View Mode Toggle */}
-            <div className="flex items-center bg-slate-100 dark:bg-zinc-800/80 p-1 rounded-xl border border-slate-200 dark:border-zinc-700">
+            <div className="flex items-center bg-[#F7FBFB] dark:bg-zinc-800/80 p-1 rounded-xl border border-[#D4E8E7] dark:border-zinc-700">
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   viewMode === 'table'
-                    ? 'bg-white dark:bg-zinc-700 text-[#0F766E] dark:text-teal-400 shadow-xs'
-                    : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-zinc-700 text-[#07565B] dark:text-teal-400 shadow-xs'
+                    : 'text-[#426068] dark:text-zinc-400 hover:text-[#14323A] dark:hover:text-white'
                 }`}
                 title={t('Table View', 'عرض الجدول')}
               >
@@ -1011,8 +1038,8 @@ export default function VisitorDashboardView({
                 onClick={() => setViewMode('cards')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   viewMode === 'cards'
-                    ? 'bg-white dark:bg-zinc-700 text-[#0F766E] dark:text-teal-400 shadow-xs'
-                    : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-zinc-700 text-[#07565B] dark:text-teal-400 shadow-xs'
+                    : 'text-[#426068] dark:text-zinc-400 hover:text-[#14323A] dark:hover:text-white'
                 }`}
                 title={t('Cards View', 'عرض البطاقات')}
               >
@@ -1022,7 +1049,7 @@ export default function VisitorDashboardView({
             </div>
 
             {/* Rows Per Page */}
-            <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400">
+            <div className="flex items-center gap-1.5 text-xs text-[#426068] dark:text-zinc-400">
               <span>{t('Show', 'عرض')}:</span>
               <select
                 value={pageSize}
@@ -1030,7 +1057,7 @@ export default function VisitorDashboardView({
                   setPageSize(Number(e.target.value));
                   setCurrentPage(1);
                 }}
-                className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-foreground text-xs font-bold focus:outline-none focus:ring-1 focus:ring-teal-500 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl border border-[#D4E8E7] dark:border-zinc-700 bg-[#F7FBFB] dark:bg-zinc-800 text-[#14323A] dark:text-foreground text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#087C82] focus:border-[#087C82] cursor-pointer"
               >
                 <option value={10}>10</option>
                 <option value={15}>15</option>
@@ -1044,9 +1071,9 @@ export default function VisitorDashboardView({
 
         {/* Presentation: Table View or Cards View */}
         {viewMode === 'table' ? (
-          <div className="overflow-x-auto overflow-y-auto max-h-[68vh] relative">
-            <table className="w-full text-right text-xs sm:text-sm border-collapse">
-              <thead className="sticky top-0 z-10 bg-slate-100/95 dark:bg-zinc-800/95 backdrop-blur-md border-b border-border text-slate-700 dark:text-zinc-200 font-bold">
+          <div className="overflow-x-auto overflow-y-auto max-h-[68vh] relative bg-white dark:bg-transparent">
+            <table className="w-full text-start text-xs sm:text-sm border-collapse">
+              <thead className="sticky top-0 z-10 bg-[#DCECEF] dark:bg-zinc-800/95 backdrop-blur-md border-b border-[#D4E8E7] dark:border-border text-[#14323A] dark:text-zinc-200 font-bold">
                 <tr>
                   {isManageMode && (
                     <th className="py-3 px-3 w-10 text-center">
@@ -1057,7 +1084,7 @@ export default function VisitorDashboardView({
                           if (input) input.indeterminate = isSomeCurrentSelected && !isAllCurrentSelected;
                         }}
                         onChange={handleToggleSelectAll}
-                        className="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300 dark:border-zinc-700 cursor-pointer"
+                        className="w-4 h-4 rounded text-[#087C82] focus:ring-[#087C82] border-[#D4E8E7] dark:border-zinc-700 cursor-pointer"
                         title={t('Select All on this page', 'تحديد الكل في هذه الصفحة')}
                       />
                     </th>
@@ -1075,10 +1102,10 @@ export default function VisitorDashboardView({
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="divide-y divide-[#D4E8E7] dark:divide-border">
                 {paginatedVisits.length === 0 ? (
                   <tr>
-                    <td colSpan={isManageMode ? 10 : 8} className="py-14 text-center text-slate-400 dark:text-zinc-500 text-base">
+                    <td colSpan={isManageMode ? 10 : 8} className="py-14 text-center text-[#426068] dark:text-zinc-500 text-base">
                       {t('No visits found matching the current search criteria', 'لا توجد زيارات مطابقة لمعايير البحث الحالية')}
                     </td>
                   </tr>
@@ -1098,8 +1125,8 @@ export default function VisitorDashboardView({
                         onDoubleClick={() => handleOpenVisitModal(visit, false)}
                         className={`transition-colors group cursor-pointer select-none ${
                           isSelected
-                            ? 'bg-teal-50/80 dark:bg-teal-950/30'
-                            : 'hover:bg-teal-50/50 dark:hover:bg-zinc-800/60'
+                            ? 'visitor-row-selected bg-[#D3EFE4]/55 dark:bg-teal-950/30'
+                            : 'bg-white dark:bg-transparent hover:bg-[#F0FAF9] dark:hover:bg-zinc-800/60'
                         }`}
                         title={t('Double-click to view full details', 'انقر نقراً مزدوجاً لعرض التفاصيل الكاملة')}
                       >
@@ -1110,13 +1137,13 @@ export default function VisitorDashboardView({
                               type="checkbox"
                               checked={isSelected}
                               onChange={() => handleToggleSelectOne(visit.id)}
-                              className="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300 dark:border-zinc-700 cursor-pointer"
+                              className="w-4 h-4 rounded text-[#087C82] focus:ring-[#087C82] border-[#D4E8E7] dark:border-zinc-700 cursor-pointer"
                             />
                           </td>
                         )}
 
                         {/* Visit Number */}
-                        <td className="py-3.5 px-3 font-mono font-extrabold text-xs sm:text-sm text-[#0F766E] dark:text-teal-400 whitespace-nowrap">
+                        <td className="py-3.5 px-3 font-mono font-extrabold text-xs sm:text-sm text-[#07565B] dark:text-teal-400 whitespace-nowrap">
                           <div 
                             className="flex items-center gap-1.5 cursor-pointer hover:underline"
                             onClick={() => handleOpenVisitModal(visit, false)}
@@ -1124,7 +1151,7 @@ export default function VisitorDashboardView({
                           >
                             <span>{visit.visit_number}</span>
                             {orgGroups.length > 1 && (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 font-extrabold border border-indigo-200 dark:border-indigo-800" title={t('Joint Delegation', 'وفد مشترك')}>
+                              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#F0F6FA] text-[#173B63] dark:bg-[#173B63]/30 dark:text-[#2DD4BF] font-extrabold border border-[#BDCEE0] dark:border-[#14B8A6]/30" title={t('Joint Delegation', 'وفد مشترك')}>
                                 {orgGroups.length}
                               </span>
                             )}
@@ -1132,23 +1159,23 @@ export default function VisitorDashboardView({
                         </td>
 
                         {/* Date (Clean - time is hidden from list and visible in details) */}
-                        <td className="py-3.5 px-3 font-bold text-slate-800 dark:text-zinc-100 whitespace-nowrap text-xs sm:text-sm">
+                        <td className="py-3.5 px-3 font-bold text-[#173B63] dark:text-zinc-100 whitespace-nowrap text-xs sm:text-sm">
                           {visit.visit_date}
                         </td>
 
                         {/* Organization */}
                         <td className="py-3.5 px-3 min-w-[160px] max-w-[240px]">
                           <div>
-                            <div className="font-extrabold text-slate-900 dark:text-white text-xs sm:text-sm truncate" title={visit.organization_ar || visit.organization_en || '—'}>
+                            <div className="font-extrabold text-[#173B63] dark:text-white text-xs sm:text-sm truncate" title={visit.organization_ar || visit.organization_en || '—'}>
                               {visit.organization_ar || visit.organization_en || '—'}
                             </div>
                             {orgGroups.length > 1 ? (
-                              <div className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold mt-0.5">
+                              <div className="text-[10px] text-[#0F766E] dark:text-[#2DD4BF] font-bold mt-0.5">
                                 ({orgGroups.length} {t('orgs', 'مؤسسات مشتركة')})
                               </div>
                             ) : (
                               visit.organization_ar && visit.organization_en && (
-                                <div className="text-[11px] text-slate-400 truncate mt-0.5">{visit.organization_en}</div>
+                                <div className="text-[11px] text-[#475569] dark:text-slate-400 truncate mt-0.5">{visit.organization_en}</div>
                               )
                             )}
                           </div>
@@ -1156,13 +1183,13 @@ export default function VisitorDashboardView({
 
                         {/* Visitors (Names only - without count) */}
                         <td className="py-3.5 px-3 min-w-[150px] max-w-[220px]">
-                          <div className="text-xs text-slate-800 dark:text-zinc-200 font-medium truncate" title={visitorNamesStr || '—'}>
+                          <div className="text-xs text-[#173B63] dark:text-zinc-200 font-medium truncate" title={visitorNamesStr || '—'}>
                             {visitorNamesStr || '—'}
                           </div>
                         </td>
 
                         {/* Country */}
-                        <td className="py-3.5 px-3 text-slate-700 dark:text-zinc-300 font-medium whitespace-nowrap text-xs sm:text-sm">
+                        <td className="py-3.5 px-3 text-[#475569] dark:text-zinc-300 font-medium whitespace-nowrap text-xs sm:text-sm">
                           {visit.country || 'Oman'}
                         </td>
 
@@ -1172,7 +1199,7 @@ export default function VisitorDashboardView({
                         </td>
 
                         {/* Reason */}
-                        <td className="py-3.5 px-3 max-w-[150px] truncate text-slate-700 dark:text-zinc-300 font-medium text-xs sm:text-sm" title={visit.visit_reason || '—'}>
+                        <td className="py-3.5 px-3 max-w-[150px] truncate text-[#475569] dark:text-zinc-300 font-medium text-xs sm:text-sm" title={visit.visit_reason || '—'}>
                           {visit.visit_reason || '—'}
                         </td>
 
@@ -1180,9 +1207,9 @@ export default function VisitorDashboardView({
                         <td className="py-3.5 px-3 text-center whitespace-nowrap">
                           <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
                             visit.registration_source === 'public'
-                              ? 'bg-purple-50 text-purple-700 border border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800'
+                              ? 'bg-[#F0FDFA] text-[#0F766E] border border-[#14B8A6]/40 dark:bg-[#0F766E]/25 dark:text-[#2DD4BF] dark:border-[#14B8A6]/30'
                               : visit.registration_source === 'internal'
-                              ? 'bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800'
+                              ? 'bg-[#F0F6FA] text-[#173B63] border border-[#BDCEE0] dark:bg-[#173B63]/30 dark:text-[#2DD4BF] dark:border-[#14B8A6]/30'
                               : 'bg-slate-100 text-slate-700 border border-slate-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700'
                           }`}>
                             {visit.registration_source === 'public'
@@ -1211,7 +1238,7 @@ export default function VisitorDashboardView({
                               <button
                                 type="button"
                                 onClick={() => handleOpenVisitModal(visit, true)}
-                                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 hover:text-blue-600 transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer"
                                 title={t('Edit Visit', 'تعديل الزيارة')}
                               >
                                 <Edit3 className="w-4 h-4" />
@@ -1269,12 +1296,12 @@ export default function VisitorDashboardView({
                     onDoubleClick={() => handleOpenVisitModal(visit, false)}
                     className={`rounded-2xl border p-4 sm:p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3 group ${
                       isSelected
-                        ? 'border-teal-500 bg-teal-50/40 dark:bg-teal-950/20 shadow-teal-500/10'
-                        : 'border-slate-200/90 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 hover:border-teal-400/60 dark:hover:border-teal-600/60'
+                        ? 'border-[#0F766E] bg-[#CCFBF1]/55 dark:bg-teal-950/20 shadow-[#0F766E]/10'
+                        : 'border-[#BDCEE0] dark:border-zinc-800 bg-white dark:bg-zinc-900/70 hover:border-[#0F766E]/60 dark:hover:border-teal-600/60'
                     }`}
                   >
                     {/* Top Header with Checkbox */}
-                    <div className="flex items-start justify-between gap-2 border-b border-border pb-3">
+                    <div className="flex items-start justify-between gap-2 border-b border-[#BDCEE0] dark:border-border pb-3">
                       <div className="flex items-start gap-2.5">
                         {isManageMode && (
                           <input
@@ -1284,15 +1311,15 @@ export default function VisitorDashboardView({
                               e.stopPropagation();
                               handleToggleSelectOne(visit.id);
                             }}
-                            className="w-4 h-4 mt-1 rounded text-teal-600 focus:ring-teal-500 border-slate-300 dark:border-zinc-700 cursor-pointer"
+                            className="w-4 h-4 mt-1 rounded text-[#0F766E] focus:ring-[#0F766E] border-[#BDCEE0] dark:border-zinc-700 cursor-pointer"
                           />
                         )}
                         <div>
                           <span className="font-mono text-base font-extrabold text-[#0F766E] dark:text-teal-400">
                             {visit.visit_number}
                           </span>
-                          <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400 mt-1">
-                            <Calendar className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 flex-shrink-0" />
+                          <div className="flex items-center gap-1.5 text-xs text-[#475569] dark:text-zinc-400 mt-1">
+                            <Calendar className="w-3.5 h-3.5 text-[#0F766E] dark:text-teal-400 flex-shrink-0" />
                             <span>{visit.visit_date}</span>
                           </div>
                         </div>
@@ -1301,9 +1328,9 @@ export default function VisitorDashboardView({
                         {renderCoordinationBadge(visit.coordination_by)}
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
                           visit.registration_source === 'public'
-                            ? 'bg-purple-50 text-purple-700 border border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800'
+                            ? 'bg-[#F0FDFA] text-[#0F766E] border border-[#14B8A6]/40 dark:bg-[#0F766E]/25 dark:text-[#2DD4BF] dark:border-[#14B8A6]/30'
                             : visit.registration_source === 'internal'
-                            ? 'bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800'
+                            ? 'bg-[#F0F6FA] text-[#173B63] border border-[#BDCEE0] dark:bg-[#173B63]/30 dark:text-[#2DD4BF] dark:border-[#14B8A6]/30'
                             : 'bg-slate-100 text-slate-700 border border-slate-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700'
                         }`}>
                           {visit.registration_source === 'public'
@@ -1317,16 +1344,16 @@ export default function VisitorDashboardView({
 
                     {/* Organization & Country */}
                     <div className="space-y-1">
-                      <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-sm">
-                        <Building2 className="w-4 h-4 text-slate-400 flex-shrink-0" />
+                      <div className="flex items-center gap-2 text-[#173B63] dark:text-white font-bold text-sm">
+                        <Building2 className="w-4 h-4 text-[#475569] dark:text-slate-400 flex-shrink-0" />
                         <span className="truncate">{visit.organization_ar || visit.organization_en || '—'}</span>
                         {orgGroups.length > 1 && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 font-extrabold border border-indigo-200 dark:border-indigo-800 flex-shrink-0">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#F0F6FA] text-[#173B63] dark:bg-[#173B63]/30 dark:text-[#2DD4BF] font-extrabold border border-[#BDCEE0] dark:border-[#14B8A6]/30 flex-shrink-0">
                             {orgGroups.length} {t('orgs', 'مؤسسات')}
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400 pr-6">
+                      <div className="flex items-center gap-1.5 text-xs text-[#475569] dark:text-zinc-400 ps-6">
                         <Globe2 className="w-3.5 h-3.5 flex-shrink-0" />
                         <span>{visit.country || 'Oman'}</span>
                       </div>
@@ -1334,8 +1361,8 @@ export default function VisitorDashboardView({
 
                     {/* Visitors */}
                     {visitorNames.length > 0 && (
-                      <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-zinc-300 font-medium pt-1">
-                        <Users className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 flex-shrink-0" />
+                      <div className="flex items-center gap-1.5 text-xs text-[#173B63] dark:text-zinc-300 font-medium pt-1">
+                        <Users className="w-3.5 h-3.5 text-[#0F766E] dark:text-teal-400 flex-shrink-0" />
                         <span className="truncate" title={visitorNamesStr}>
                           {visitorNamesStr}
                         </span>
@@ -1344,18 +1371,18 @@ export default function VisitorDashboardView({
 
                     {/* Visit Reason */}
                     {visit.visit_reason && (
-                      <div className="text-xs bg-slate-50/70 dark:bg-zinc-800/40 p-2.5 rounded-xl border border-slate-200/50 dark:border-zinc-800 text-slate-700 dark:text-zinc-300">
-                        <span className="font-bold text-slate-900 dark:text-zinc-200">{t('Reason', 'سبب الزيارة')}: </span>
+                      <div className="text-xs bg-[#F8FAFC] dark:bg-zinc-800/40 p-2.5 rounded-xl border border-[#BDCEE0] dark:border-zinc-800 text-[#475569] dark:text-zinc-300">
+                        <span className="font-bold text-[#173B63] dark:text-zinc-200">{t('Reason', 'سبب الزيارة')}: </span>
                         <span>{visit.visit_reason}</span>
                       </div>
                     )}
 
                     {/* Card Actions Footer */}
-                    <div className="flex items-center justify-between gap-2 pt-3 border-t border-border">
+                    <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#BDCEE0] dark:border-border">
                       <button
                         type="button"
                         onClick={() => handleOpenVisitModal(visit, false)}
-                        className="flex-1 py-2 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/40 dark:hover:bg-teal-900/40 text-[#0F766E] dark:text-teal-300 text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="flex-1 py-2 px-3 rounded-xl bg-[#CCFBF1] hover:bg-[#E0EEF8] dark:bg-teal-950/40 dark:hover:bg-teal-900/40 text-[#0F766E] dark:text-teal-300 text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>{t('View Details', 'عرض التفاصيل')}</span>
@@ -1366,7 +1393,7 @@ export default function VisitorDashboardView({
                           <button
                             type="button"
                             onClick={() => handleOpenVisitModal(visit, true)}
-                            className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:text-blue-600 transition-colors cursor-pointer"
+                            className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer"
                             title={t('Edit', 'تعديل')}
                           >
                             <Edit3 className="w-4 h-4" />
@@ -1398,15 +1425,15 @@ export default function VisitorDashboardView({
         )}
 
         {/* 5. Pagination Footer */}
-        <div className="p-4 sm:p-5 border-t border-border flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-600 dark:text-zinc-400">
+        <div className="p-4 sm:p-5 border-t border-[#BDCEE0] dark:border-border flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#475569] dark:text-zinc-400 bg-white dark:bg-transparent">
           <div className="flex items-center gap-2">
             <span>
               {t('Showing', 'عرض')}{' '}
-              <strong className="text-slate-900 dark:text-white font-bold">
+              <strong className="text-[#173B63] dark:text-white font-bold">
                 {filteredVisits.length === 0 ? 0 : (validCurrentPage - 1) * (pageSize === -1 ? filteredVisits.length : pageSize) + 1}
               </strong>{' '}
               -{' '}
-              <strong className="text-slate-900 dark:text-white font-bold">
+              <strong className="text-[#173B63] dark:text-white font-bold">
                 {pageSize === -1 ? filteredVisits.length : Math.min(validCurrentPage * pageSize, filteredVisits.length)}
               </strong>{' '}
               {t('of', 'من أصل')}{' '}
@@ -1422,7 +1449,7 @@ export default function VisitorDashboardView({
                 type="button"
                 disabled={validCurrentPage === 1}
                 onClick={() => setCurrentPage(1)}
-                className="p-2 rounded-xl border border-slate-200 dark:border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="p-2 rounded-xl border border-[#BDCEE0] dark:border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#F0FDFA] dark:hover:bg-zinc-800 text-[#173B63] dark:text-zinc-200 transition-colors cursor-pointer"
                 title={t('First Page', 'الصفحة الأولى')}
               >
                 {isAr ? <ChevronsRight className="w-4 h-4" /> : <ChevronsLeft className="w-4 h-4" />}
@@ -1433,16 +1460,16 @@ export default function VisitorDashboardView({
                 type="button"
                 disabled={validCurrentPage === 1}
                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                className="p-2 rounded-xl border border-slate-200 dark:border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="p-2 rounded-xl border border-[#BDCEE0] dark:border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#F0FDFA] dark:hover:bg-zinc-800 text-[#173B63] dark:text-zinc-200 transition-colors cursor-pointer"
                 title={t('Previous Page', 'الصفحة السابقة')}
               >
                 {isAr ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
               </button>
 
               {/* Current / Total */}
-              <div className="flex items-center gap-1 px-3 py-1 rounded-xl bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 font-mono text-xs font-bold text-slate-900 dark:text-white">
+              <div className="flex items-center gap-1 px-3 py-1 rounded-xl bg-[#F8FAFC] dark:bg-zinc-800 border border-[#BDCEE0] dark:border-zinc-700 font-mono text-xs font-bold text-[#173B63] dark:text-white">
                 <span>{validCurrentPage}</span>
-                <span className="text-slate-400">/</span>
+                <span className="text-[#475569] dark:text-slate-400">/</span>
                 <span>{totalPages}</span>
               </div>
 
@@ -1451,7 +1478,7 @@ export default function VisitorDashboardView({
                 type="button"
                 disabled={validCurrentPage === totalPages}
                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                className="p-2 rounded-xl border border-slate-200 dark:border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="p-2 rounded-xl border border-[#BDCEE0] dark:border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#F0FDFA] dark:hover:bg-zinc-800 text-[#173B63] dark:text-zinc-200 transition-colors cursor-pointer"
                 title={t('Next Page', 'الصفحة التالية')}
               >
                 {isAr ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -1462,7 +1489,7 @@ export default function VisitorDashboardView({
                 type="button"
                 disabled={validCurrentPage === totalPages}
                 onClick={() => setCurrentPage(totalPages)}
-                className="p-2 rounded-xl border border-slate-200 dark:border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="p-2 rounded-xl border border-[#BDCEE0] dark:border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#F0FDFA] dark:hover:bg-zinc-800 text-[#173B63] dark:text-zinc-200 transition-colors cursor-pointer"
                 title={t('Last Page', 'الصفحة الأخيرة')}
               >
                 {isAr ? <ChevronsLeft className="w-4 h-4" /> : <ChevronsRight className="w-4 h-4" />}
@@ -1494,7 +1521,7 @@ export default function VisitorDashboardView({
                         {selectedVisitModal.visit_number}
                       </span>
                       {detailsOrgGroups.length > 1 && (
-                        <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                        <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-[#F0F6FA] text-[#173B63] dark:bg-[#173B63]/30 dark:text-[#2DD4BF] border border-[#BDCEE0] dark:border-[#14B8A6]/30">
                           {t('Joint Delegation', 'وفد مشترك')} ({detailsOrgGroups.length} {t('orgs', 'مؤسسات')})
                         </span>
                       )}
@@ -1645,8 +1672,8 @@ export default function VisitorDashboardView({
                         </div>
 
                         {/* Visitors table for this organization */}
-                        <table className="w-full text-right text-sm">
-                          <thead className="bg-white dark:bg-zinc-800/60 text-slate-600 dark:text-zinc-300 font-bold border-b border-border">
+                        <table className="w-full text-start text-sm">
+                          <thead className="bg-[#F0F6FA] dark:bg-zinc-800/60 text-[#173B63] dark:text-zinc-300 font-bold border-b border-[#BDCEE0] dark:border-border">
                             <tr>
                               <th className="py-2.5 px-3.5 w-12 text-center">#</th>
                               <th className="py-2.5 px-3.5">{t('Name (Arabic)', 'الاسم بالعربية')}</th>
@@ -2104,23 +2131,23 @@ export default function VisitorDashboardView({
       {/* MODAL 4: Add Choice Modal (إضافة زيارة أو إضافة زائر) */}
       {isAddChoiceModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-zinc-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 dark:border-zinc-800 shadow-2xl relative">
+          <div className="bg-white dark:bg-zinc-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-[#BDCEE0] dark:border-zinc-800 shadow-2xl relative">
             <button
               type="button"
               onClick={() => setIsAddChoiceModalOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+              className="absolute top-5 end-5 p-2 rounded-xl text-[#475569] dark:text-slate-400 hover:text-[#173B63] dark:hover:text-zinc-200 hover:bg-[#F0FDFA] dark:hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="text-center mb-6">
               <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#173B63] to-[#0F766E] text-white flex items-center justify-center mx-auto mb-3 shadow-md">
-                <Users className="w-7 h-7" />
+                <Users className="w-7 h-7 text-white" />
               </div>
               <h3 className="text-xl sm:text-2xl font-extrabold text-[#173B63] dark:text-white">
                 {t('Choose Registration Type', 'اختر نوع التسجيل')}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-1">
+              <p className="text-xs sm:text-sm text-[#475569] dark:text-zinc-400 mt-1">
                 {t('Select whether you want to register a full delegation or a single visitor', 'حدد ما إذا كنت تريد تسجيل زيارة وفد/مؤسسة كاملة أو إضافة زائر فردي سريع')}
               </p>
             </div>
@@ -2130,18 +2157,18 @@ export default function VisitorDashboardView({
               <Link
                 href="/visitor/new?type=visit"
                 onClick={() => setIsAddChoiceModalOpen(false)}
-                className="group p-5 rounded-2xl border-2 border-slate-200 dark:border-zinc-800 hover:border-[#173B63] dark:hover:border-teal-500 bg-slate-50/50 dark:bg-zinc-800/40 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-all flex flex-col items-center text-center shadow-xs hover:shadow-md cursor-pointer"
+                className="group p-5 rounded-2xl border-2 border-[#BDCEE0] dark:border-zinc-800 hover:border-[#0F766E] dark:hover:border-teal-500 bg-[#F8FAFC] dark:bg-zinc-800/40 hover:bg-[#CCFBF1]/40 dark:hover:bg-zinc-800 transition-all flex flex-col items-center text-center shadow-xs hover:shadow-md cursor-pointer"
               >
-                <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-[#173B63] dark:text-blue-300 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                  <Building2 className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-xl bg-[#173B63] text-white flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                  <Building2 className="w-6 h-6 text-white" />
                 </div>
-                <h4 className="text-base font-bold text-slate-800 dark:text-white group-hover:text-[#173B63] dark:group-hover:text-teal-400">
+                <h4 className="text-base font-bold text-[#173B63] dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-teal-400">
                   {t('Add Visit', 'إضافة زيارة')}
                 </h4>
                 <span className="text-[11px] font-semibold text-[#0F766E] dark:text-teal-400 mt-0.5">
                   {t('(Delegations & Orgs)', '(وفود ومؤسسات)')}
                 </span>
-                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                <p className="text-xs text-[#475569] dark:text-zinc-400 mt-2 leading-relaxed">
                   {t('Register formal delegation visits with multiple organizations and multiple visitors.', 'تسجيل زيارة رسمية تشمل مؤسسات وجهات متعددة وزوار متعددين.')}
                 </p>
               </Link>
@@ -2150,18 +2177,18 @@ export default function VisitorDashboardView({
               <Link
                 href="/visitor/new?type=visitor"
                 onClick={() => setIsAddChoiceModalOpen(false)}
-                className="group p-5 rounded-2xl border-2 border-slate-200 dark:border-zinc-800 hover:border-[#0F766E] dark:hover:border-teal-500 bg-teal-50/30 dark:bg-zinc-800/40 hover:bg-teal-50/60 dark:hover:bg-zinc-800 transition-all flex flex-col items-center text-center shadow-xs hover:shadow-md cursor-pointer"
+                className="group p-5 rounded-2xl border-2 border-[#BDCEE0] dark:border-zinc-800 hover:border-[#0F766E] dark:hover:border-teal-500 bg-[#F8FAFC] dark:bg-zinc-800/40 hover:bg-[#E0EEF8]/40 dark:hover:bg-zinc-800 transition-all flex flex-col items-center text-center shadow-xs hover:shadow-md cursor-pointer"
               >
-                <div className="w-12 h-12 rounded-xl bg-teal-100 dark:bg-teal-950/60 text-[#0F766E] dark:text-teal-300 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                  <UserPlus className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-xl bg-[#08776E] text-white flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                  <UserPlus className="w-6 h-6 text-white" />
                 </div>
-                <h4 className="text-base font-bold text-slate-800 dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-teal-400">
+                <h4 className="text-base font-bold text-[#173B63] dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-teal-400">
                   {t('Add Visitor', 'إضافة زائر')}
                 </h4>
                 <span className="text-[11px] font-semibold text-[#0F766E] dark:text-teal-400 mt-0.5">
                   {t('(Individual Visitor)', '(زائر فردي)')}
                 </span>
-                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                <p className="text-xs text-[#475569] dark:text-zinc-400 mt-2 leading-relaxed">
                   {t('Fast single visitor entry without complexity for swift on-site registration.', 'نموذج سريع ومباشر لتسجيل بيانات زائر واحد بدون تعقيد.')}
                 </p>
               </Link>
@@ -2171,7 +2198,7 @@ export default function VisitorDashboardView({
               <button
                 type="button"
                 onClick={() => setIsAddChoiceModalOpen(false)}
-                className="px-6 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 text-xs font-bold text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-xl border border-[#BDCEE0] dark:border-zinc-700 text-xs font-bold text-[#475569] dark:text-zinc-300 hover:bg-[#F0FDFA] dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 {t('Cancel', 'إلغاء')}
               </button>
@@ -2182,8 +2209,8 @@ export default function VisitorDashboardView({
 
       {/* Floating Bulk Action Bar */}
       {isManageMode && selectedIds.size > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-[#173B63] dark:bg-zinc-800 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-teal-500/40 flex items-center gap-3.5 flex-wrap animate-in slide-in-from-bottom duration-200">
-          <div className="flex items-center gap-2 pr-2 border-r border-slate-600 dark:border-zinc-700">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-[#173B63] dark:bg-zinc-800 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-[#0F766E]/50 flex items-center gap-3.5 flex-wrap animate-in slide-in-from-bottom duration-200">
+          <div className="flex items-center gap-2 pe-2 border-e border-white/25 dark:border-zinc-700">
             <CheckCircle2 className="w-5 h-5 text-teal-400" />
             <span className="font-bold text-sm">
               {t('Selected', 'تم تحديد')}{' '}

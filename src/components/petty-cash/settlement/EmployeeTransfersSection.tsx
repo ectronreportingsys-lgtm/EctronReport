@@ -58,7 +58,7 @@ export default function EmployeeTransfersSection({
       case 'personal_reimbursement_transfer':
         return {
           label: t('Personal Reimbursement', 'استرداد شخصي (موظف لموظف)'),
-          classes: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30'
+          classes: 'bg-[#F0F6FA] dark:bg-[#173B63]/25 text-[#173B63] dark:text-[#2DD4BF] border-[#BDCEE0] dark:border-[#14B8A6]/30'
         };
       case 'company_cash_transfer':
         return {
@@ -73,12 +73,12 @@ export default function EmployeeTransfersSection({
       case 'company_reimbursement':
         return {
           label: t('Company Reimbursement', 'صرف مستحقات من الشركة'),
-          classes: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30'
+          classes: 'bg-[#F0FDFA] dark:bg-[#0F766E]/25 text-[#0F766E] dark:text-[#2DD4BF] border-[#14B8A6]/40 dark:border-[#14B8A6]/30'
         };
       case 'cash_returned_to_company':
         return {
           label: t('Cash Returned to Company', 'إرجاع عهدة للشركة'),
-          classes: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30'
+          classes: 'bg-[#CCFBF1]/60 dark:bg-[#14B8A6]/15 text-[#0F766E] dark:text-[#5EEAD4] border-[#14B8A6]/40 dark:border-[#14B8A6]/30'
         };
       default:
         return {

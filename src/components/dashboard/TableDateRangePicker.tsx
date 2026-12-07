@@ -89,7 +89,7 @@ export default function TableDateRangePicker() {
       <select 
         value={dateFilter}
         onChange={e => handleFilterChange(e.target.value)}
-        className="bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-blue-500/50"
+        className="bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#14B8A6]"
       >
         <option value="today">{t('Today', 'اليوم')}</option>
         <option value="yesterday">{t('Yesterday', 'أمس')}</option>
@@ -115,7 +115,7 @@ export default function TableDateRangePicker() {
               e.preventDefault();
             }
           }}
-          className={`bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-blue-500/50 ${!allowStartDateTyping ? 'cursor-pointer' : ''}`}
+          className={`bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#14B8A6] ${!allowStartDateTyping ? 'cursor-pointer' : ''}`}
         />
         <span className="text-zinc-500">-</span>
         <input 
@@ -134,7 +134,7 @@ export default function TableDateRangePicker() {
               e.preventDefault();
             }
           }}
-          className={`bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-blue-500/50 ${!allowEndDateTyping ? 'cursor-pointer' : ''}`}
+          className={`bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#14B8A6] ${!allowEndDateTyping ? 'cursor-pointer' : ''}`}
         />
       </div>
     </div>

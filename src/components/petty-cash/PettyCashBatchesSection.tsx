@@ -35,6 +35,7 @@ import {
 import clsx from 'clsx';
 import {
   PettyCashBatch,
+  PettyCashBatchStatus,
   createBatch,
   updateBatchMeta,
   deleteBatch,
@@ -72,35 +73,42 @@ const formatOMR = (val: number) => {
   });
 };
 
-const ALL_STATUS_KEYS: Array<'In Progress' | 'Ready' | 'Submitted'> = ['In Progress', 'Ready', 'Submitted'];
+const ALL_STATUS_KEYS: PettyCashBatchStatus[] = ['Open', 'In Progress', 'Ready', 'Submitted'];
 
 const STATUS_ITEMS: Array<{
-  key: 'In Progress' | 'Ready' | 'Submitted';
+  key: PettyCashBatchStatus;
   en: string;
   ar: string;
   dotClass: string;
   activeClass: string;
 }> = [
   {
+    key: 'Open',
+    en: 'Open',
+    ar: 'مفتوح',
+    dotClass: 'bg-blue-500',
+    activeClass: 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/50 shadow-xs'
+  },
+  {
     key: 'In Progress',
     en: 'In Progress',
     ar: 'قيد العمل',
-    dotClass: 'bg-amber-500',
-    activeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/50 shadow-xs'
+    dotClass: 'bg-orange-500',
+    activeClass: 'bg-orange-500/15 text-orange-700 dark:text-orange-400 border-orange-500/50 shadow-xs'
   },
   {
     key: 'Ready',
     en: 'Ready',
     ar: 'جاهز للرفع',
     dotClass: 'bg-emerald-500',
-    activeClass: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-400 border-emerald-500/50 shadow-xs'
+    activeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/50 shadow-xs'
   },
   {
     key: 'Submitted',
     en: 'Submitted',
     ar: 'تم الرفع',
-    dotClass: 'bg-blue-500',
-    activeClass: 'bg-blue-500/15 text-blue-800 dark:text-blue-400 border-blue-500/50 shadow-xs'
+    dotClass: 'bg-zinc-500',
+    activeClass: 'bg-zinc-500/15 text-zinc-700 dark:text-zinc-300 border-zinc-500/50 shadow-xs'
   }
 ];
 
@@ -192,10 +200,12 @@ export default function PettyCashBatchesSection({
     });
   };
 
-  // Filter state - Default to all months & all statuses
+  // Filter state - Dashboard defaults to 'In Progress' only; Full Page shows all statuses
   const [filterMonth, setFilterMonth] = useState<number | 'all'>('all');
   const [filterYear, setFilterYear] = useState<number>(today.getFullYear());
-  const [selectedStatuses, setSelectedStatuses] = useState<Array<'In Progress' | 'Ready' | 'Submitted'>>(ALL_STATUS_KEYS);
+  const [selectedStatuses, setSelectedStatuses] = useState<PettyCashBatchStatus[]>(
+    isFullPage ? ALL_STATUS_KEYS : ['In Progress']
+  );
 
   const isAllStatusesSelected = selectedStatuses.length === ALL_STATUS_KEYS.length;
 
@@ -203,7 +213,7 @@ export default function PettyCashBatchesSection({
     setSelectedStatuses(ALL_STATUS_KEYS);
   };
 
-  const handleToggleStatus = (status: 'In Progress' | 'Ready' | 'Submitted') => {
+  const handleToggleStatus = (status: PettyCashBatchStatus) => {
     setSelectedStatuses(prev => {
       // If currently all are selected, clicking one isolates that single status
       if (prev.length === ALL_STATUS_KEYS.length) {
@@ -231,7 +241,7 @@ export default function PettyCashBatchesSection({
   const [newBatchYear, setNewBatchYear] = useState<number>(today.getFullYear());
   const [newBatchPcvNo, setNewBatchPcvNo] = useState('');
   const [newBatchAdvance, setNewBatchAdvance] = useState('1000');
-  const [newBatchStatus, setNewBatchStatus] = useState<'In Progress' | 'Ready' | 'Submitted'>('In Progress');
+  const [newBatchStatus, setNewBatchStatus] = useState<PettyCashBatchStatus>('In Progress');
 
   // Edit Batch Meta / Edit Batch Modal
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -242,7 +252,7 @@ export default function PettyCashBatchesSection({
   const [editYear, setEditYear] = useState<number>(today.getFullYear());
   const [editPcvNo, setEditPcvNo] = useState('');
   const [editAdvance, setEditAdvance] = useState('1000');
-  const [editStatus, setEditStatus] = useState<'In Progress' | 'Ready' | 'Submitted'>('In Progress');
+  const [editStatus, setEditStatus] = useState<PettyCashBatchStatus>('In Progress');
 
   const openEditBatchModal = (batch: PettyCashBatch) => {
     setEditingBatch(batch);
@@ -296,6 +306,7 @@ export default function PettyCashBatchesSection({
   // Status counts based on the current month/year
   const statusCounts = useMemo(() => {
     const counts: Record<string, number> = {
+      'Open': 0,
       'In Progress': 0,
       'Ready': 0,
       'Submitted': 0,
@@ -354,7 +365,7 @@ export default function PettyCashBatchesSection({
     return displayedBatches;
   }, [displayedBatches, maxBatches]);
 
-  const hasMoreBatches = batches.length > 4 || displayedBatches.length > 4;
+  const hasMoreBatches = batches.length > 0;
 
   const activeBatch = useMemo(
     () => batches.find(b => b.id === activeBatchId) || null,
@@ -415,7 +426,7 @@ export default function PettyCashBatchesSection({
     }
   };
 
-  const handleStatusChange = async (batch: PettyCashBatch, newStatus: 'In Progress' | 'Ready' | 'Submitted') => {
+  const handleStatusChange = async (batch: PettyCashBatch, newStatus: PettyCashBatchStatus) => {
     const oldStatus = batch.status;
     if (oldStatus === newStatus) return;
 
@@ -921,11 +932,11 @@ export default function PettyCashBatchesSection({
                 {!isCollapsed && hasMoreBatches && (
                   <Link
                     href="/petty-cash/batches"
-                    className="text-white hover:underline font-bold text-sm flex items-center gap-1.5 transition-colors cursor-pointer group"
-                    title={t('View all batches', 'عرض كافة الباتشات')}
+                    className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm shadow-blue-600/25 border border-blue-500/40 transition-all cursor-pointer group"
+                    title={t('View all batches', 'مشاهدة كافة الباتشات')}
                   >
-                    <span>{t('View All', 'عرض الكل')}</span>
-                    <span className="text-xs text-zinc-400 font-medium group-hover:text-zinc-200">({batches.length})</span>
+                    <span>{t('View All', 'مشاهدة الكل')}</span>
+                    <span className="text-xs text-blue-100 font-semibold">({batches.length})</span>
                     <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </Link>
                 )}
@@ -1071,7 +1082,7 @@ export default function PettyCashBatchesSection({
           </div>
           <button
             onClick={openCreateBatchModal}
-            className="mt-1 flex items-center gap-2 px-5 py-2 rounded-xl btn-primary-gradient bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-all cursor-pointer"
+            className="mt-1 flex items-center gap-2 px-5 py-2 rounded-xl btn-primary-gradient bg-[#173B63] hover:bg-[#0F766E] text-white text-sm font-semibold transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>{t('Create First Batch', 'إنشاء أول مجموعة')} ({MONTH_NAMES.find(m => m.value === (filterMonth === 'all' ? today.getMonth() + 1 : filterMonth))?.en} 1)</span>
@@ -1117,24 +1128,29 @@ export default function PettyCashBatchesSection({
                     <select
                       value={batch.status}
                       onChange={e =>
-                        handleStatusChange(batch, e.target.value as 'In Progress' | 'Ready' | 'Submitted')
+                        handleStatusChange(batch, e.target.value as PettyCashBatchStatus)
                       }
                       className={clsx(
                         'text-xs font-bold px-3 py-1 rounded-full border cursor-pointer focus:outline-none transition-colors shrink-0',
-                        batch.status === 'Ready'
-                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/40'
-                          : batch.status === 'Submitted'
+                        batch.status === 'Open'
                           ? 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/40'
-                          : 'bg-[#173B63]/10 dark:bg-zinc-800 text-[#173B63] dark:text-zinc-300 border-[#173B63]/30 dark:border-zinc-700'
+                          : batch.status === 'In Progress'
+                          ? 'bg-orange-500/15 text-orange-700 dark:text-orange-400 border-orange-500/40'
+                          : batch.status === 'Ready'
+                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/40'
+                          : 'bg-zinc-500/15 text-zinc-700 dark:text-zinc-300 border-zinc-500/40'
                       )}
                     >
-                      <option value="In Progress" className="bg-zinc-900 text-zinc-200">
+                      <option value="Open" className="bg-zinc-900 text-blue-400">
+                        Open
+                      </option>
+                      <option value="In Progress" className="bg-zinc-900 text-orange-400">
                         In Progress
                       </option>
                       <option value="Ready" className="bg-zinc-900 text-emerald-400">
                         Ready
                       </option>
-                      <option value="Submitted" className="bg-zinc-900 text-blue-400">
+                      <option value="Submitted" className="bg-zinc-900 text-zinc-400">
                         Submitted
                       </option>
                     </select>
@@ -1394,6 +1410,22 @@ export default function PettyCashBatchesSection({
                 </div>
               </div>
 
+              <div>
+                <label className="block text-xs font-medium text-zinc-400 mb-1">
+                  {t('Batch Status', 'حالة الباتش')}
+                </label>
+                <select
+                  value={newBatchStatus}
+                  onChange={e => setNewBatchStatus(e.target.value as PettyCashBatchStatus)}
+                  className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-[#14B8A6] cursor-pointer"
+                >
+                  <option value="Open">Open (مفتوح)</option>
+                  <option value="In Progress">In Progress (قيد العمل)</option>
+                  <option value="Ready">Ready (جاهز للرفع)</option>
+                  <option value="Submitted">Submitted (تم الرفع)</option>
+                </select>
+              </div>
+
               <div className="flex justify-end gap-2.5 pt-3 border-t border-zinc-800">
                 <button
                   type="button"
@@ -1405,7 +1437,7 @@ export default function PettyCashBatchesSection({
                 <button
                   type="submit"
                   disabled={busyAction === 'create'}
-                  className="flex items-center gap-2 btn-primary-gradient bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer"
+                  className="flex items-center gap-2 btn-primary-gradient bg-[#173B63] hover:bg-[#0F766E] text-white px-5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer"
                 >
                   {busyAction === 'create' && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>Create & Assign Invoices</span>
@@ -1544,10 +1576,11 @@ export default function PettyCashBatchesSection({
                 <select
                   value={editStatus}
                   onChange={e =>
-                    setEditStatus(e.target.value as 'In Progress' | 'Ready' | 'Submitted')
+                    setEditStatus(e.target.value as PettyCashBatchStatus)
                   }
                   className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#14B8A6] cursor-pointer"
                 >
+                  <option value="Open">Open (مفتوح)</option>
                   <option value="In Progress">In Progress (قيد العمل)</option>
                   <option value="Ready">Ready (جاهز للرفع)</option>
                   <option value="Submitted">Submitted (تم الرفع)</option>
@@ -1718,7 +1751,7 @@ export default function PettyCashBatchesSection({
                 </button>
                 <button
                   onClick={() => handleExportPdf(activeBatch)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border border-blue-500/30 text-xs font-semibold cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F0F6FA] hover:bg-[#E0EEF8] dark:bg-[#173B63]/25 dark:hover:bg-[#173B63]/40 text-[#173B63] dark:text-[#2DD4BF] border border-[#BDCEE0] dark:border-[#14B8A6]/30 text-xs font-semibold cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Merged PDF</span>
@@ -1826,7 +1859,7 @@ export default function PettyCashBatchesSection({
                                   selectedInBatch
                                 )
                               }
-                              className="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:opacity-40 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                              className="px-3 py-1 rounded-lg bg-[#0F766E] hover:bg-[#14B8A6] disabled:opacity-40 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
                             >
                               <ArrowRightLeft className="w-3 h-3" />
                               <span>{t('Transfer', 'نقل')}</span>
@@ -1852,7 +1885,7 @@ export default function PettyCashBatchesSection({
                       </p>
                       <button
                         onClick={() => setWorkspaceTab('assign')}
-                        className="px-4 py-2 rounded-xl btn-primary-gradient bg-blue-600 text-white text-xs font-semibold cursor-pointer"
+                        className="px-4 py-2 rounded-xl btn-primary-gradient bg-[#173B63] hover:bg-[#0F766E] text-white text-xs font-semibold cursor-pointer"
                       >
                         {t('+ Select Invoices to Add to Batch', '+ اختيار فواتير لإضافتها للمجموعة')}
                       </button>
@@ -1935,7 +1968,7 @@ export default function PettyCashBatchesSection({
                                   </div>
                                 </div>
                               </td>
-                              <td className="p-3 font-semibold text-blue-400 whitespace-nowrap">
+                              <td className="p-3 font-semibold text-[#173B63] dark:text-[#2DD4BF] whitespace-nowrap">
                                 {exp.expense_no}
                               </td>
                               <td className="p-3 text-zinc-300 whitespace-nowrap">
@@ -2096,7 +2129,7 @@ export default function PettyCashBatchesSection({
                                 <td className="p-3 text-zinc-400 whitespace-nowrap">
                                   {exp.expense_date}
                                 </td>
-                                <td className="p-3 font-semibold text-blue-400 whitespace-nowrap">
+                                <td className="p-3 font-semibold text-[#173B63] dark:text-[#2DD4BF] whitespace-nowrap">
                                   {exp.expense_no}
                                 </td>
                                 <td
@@ -2120,7 +2153,7 @@ export default function PettyCashBatchesSection({
                                             [exp.id]
                                           )
                                         }
-                                        className="text-[11px] text-purple-400 hover:underline font-semibold cursor-pointer"
+                                        className="text-[11px] text-[#0F766E] dark:text-[#2DD4BF] hover:underline font-semibold cursor-pointer"
                                         title={t('Transfer this invoice to this batch', 'نقل هذه الفاتورة إلى هذه المجموعة')}
                                       >
                                         {t('Transfer Here', 'نقل لهنا')}

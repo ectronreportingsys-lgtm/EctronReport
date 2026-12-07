@@ -54,7 +54,7 @@ export default function YearlyTable({ data, division }: { data: DailyData[], div
           placeholder="Filter by date (YYYY-MM-DD)..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="bg-zinc-900/50 border border-zinc-800 text-white print:text-black font-medium rounded-xl p-3 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50"
+          className="bg-zinc-900/50 border border-zinc-800 text-white print:text-black font-medium rounded-xl p-3 focus:outline-none focus:border-[#14B8A6] focus:ring-1 focus:ring-[#14B8A6]/50"
         />
 
         <div className="flex gap-3">
@@ -67,7 +67,7 @@ export default function YearlyTable({ data, division }: { data: DailyData[], div
           </button>
           <button 
             onClick={exportToCSV}
-            className="px-4 py-2 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 hover:bg-blue-600/30 font-medium flex items-center gap-2 transition-colors"
+            className="px-4 py-2 rounded-xl bg-[#F0F6FA] dark:bg-[#173B63]/25 text-[#173B63] dark:text-[#2DD4BF] border border-[#BDCEE0] dark:border-[#14B8A6]/30 hover:bg-[#E0EEF8] dark:hover:bg-[#173B63]/40 font-medium flex items-center gap-2 transition-colors"
           >
             <Download className="w-4 h-4" />
             CSV

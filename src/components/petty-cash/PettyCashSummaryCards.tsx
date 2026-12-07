@@ -43,46 +43,46 @@ export default function PettyCashSummaryCards({ summary }: PettyCashSummaryCards
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       {/* Monthly Budget */}
-      <div className="p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#EDF5FC] dark:bg-none border border-[#B5CDE2] border-l-4 border-l-[#173B63] dark:border-l dark:border-zinc-800/50 hover:border-[#14B8A6] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
-        <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#173B63] dark:bg-[#3B82F6]/10 border border-[#173B63]/20 dark:border-[#3B82F6]/20 shrink-0 shadow-xs">
-          <Target className="w-6 h-6 text-white dark:text-blue-400" />
+      <div data-tone="Mint" className="visitor-kpi-card p-5 rounded-2xl bg-[#D3EFE4] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800/50 hover:border-[#087C82] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
+        <div className="visitor-kpi-icon w-12 h-12 rounded-xl flex items-center justify-center bg-[#08776E] dark:bg-[#3B82F6]/10 dark:border dark:border-[#3B82F6]/20 shrink-0 shadow-xs">
+          <Target className="w-6 h-6 text-white dark:text-[#2DD4BF]" />
         </div>
         <div>
-          <p className="text-[#2B4C6F] dark:text-zinc-400 text-sm font-semibold">{t('Monthly Budget', 'الميزانية الشهرية')}</p>
-          <h3 className="text-2xl font-bold text-[#173B63] dark:text-white mt-0.5">OMR {formatOMR(summary.budget)}</h3>
+          <p className="text-[#426068] dark:text-zinc-400 text-sm font-semibold">{t('Monthly Budget', 'الميزانية الشهرية')}</p>
+          <h3 className="visitor-kpi-value text-2xl font-bold text-[#07565B] dark:text-white mt-0.5">OMR {formatOMR(summary.budget)}</h3>
         </div>
       </div>
 
       {/* Spent Last Month */}
-      <div className="p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#EBF9F6] dark:bg-none border border-[#B5CDE2] border-l-4 border-l-[#14B8A6] dark:border-l dark:border-zinc-800/50 hover:border-[#14B8A6] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
-        <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${statusBg}`}>
-          <TrendingUp className={`w-6 h-6 ${statusColor}`} />
+      <div data-tone="Aqua" className="visitor-kpi-card p-5 rounded-2xl bg-[#C4E9EC] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800/50 hover:border-[#087C82] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
+        <div className={`visitor-kpi-icon w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-[#007A80] dark:bg-transparent ${statusBg}`}>
+          <TrendingUp className={`w-6 h-6 text-white dark:text-current ${statusColor}`} />
         </div>
         <div>
-          <p className="text-[#2B4C6F] dark:text-zinc-400 text-sm font-semibold">{t('Spent Last Month', 'المصروف الشهر الماضي')}</p>
-          <h3 className={`text-2xl font-bold mt-0.5 ${statusColor}`}>OMR {formatOMR(summary.spent)}</h3>
+          <p className="text-[#426068] dark:text-zinc-400 text-sm font-semibold">{t('Spent Last Month', 'المصروف الشهر الماضي')}</p>
+          <h3 className={`visitor-kpi-value text-2xl font-bold mt-0.5 text-[#07565B] dark:text-current ${statusColor}`}>OMR {formatOMR(summary.spent)}</h3>
         </div>
       </div>
 
       {/* Remaining Budget */}
-      <div className="p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#EBF9F6] dark:bg-none border border-[#B5CDE2] border-l-4 border-l-[#0F766E] dark:border-l dark:border-zinc-800/50 hover:border-[#14B8A6] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
-        <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${isOverBudget ? 'bg-danger/10 border border-danger/20' : 'bg-[#0F766E] dark:bg-emerald-400/10 border border-[#0F766E]/20 dark:border-emerald-400/20 shadow-xs'}`}>
-          <CheckCircle2 className={`w-6 h-6 ${isOverBudget ? 'text-danger' : 'text-white dark:text-emerald-400'}`} />
+      <div data-tone="Powder" className="visitor-kpi-card p-5 rounded-2xl bg-[#DCECEF] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800/50 hover:border-[#087C82] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
+        <div className={`visitor-kpi-icon w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${isOverBudget ? 'bg-red-600 dark:bg-danger/10 dark:border dark:border-danger/20' : 'bg-[#006B73] dark:bg-emerald-400/10 dark:border dark:border-emerald-400/20 shadow-xs'}`}>
+          <CheckCircle2 className={`w-6 h-6 ${isOverBudget ? 'text-white dark:text-danger' : 'text-white dark:text-emerald-400'}`} />
         </div>
         <div>
-          <p className="text-[#2B4C6F] dark:text-zinc-400 text-sm font-semibold">{t('Remaining Budget', 'المتبقي من الميزانية')}</p>
-          <h3 className={`text-2xl font-bold mt-0.5 ${isOverBudget ? 'text-danger' : 'text-[#173B63] dark:text-white'}`}>OMR {formatOMR(summary.remaining)}</h3>
+          <p className="text-[#426068] dark:text-zinc-400 text-sm font-semibold">{t('Remaining Budget', 'المتبقي من الميزانية')}</p>
+          <h3 className={`visitor-kpi-value text-2xl font-bold mt-0.5 ${isOverBudget ? 'text-danger' : 'text-[#07565B] dark:text-white'}`}>OMR {formatOMR(summary.remaining)}</h3>
         </div>
       </div>
 
       {/* Number of Expenses */}
-      <div className="p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#EDF5FC] dark:bg-none border border-[#B5CDE2] border-l-4 border-l-[#1E4B7A] dark:border-l dark:border-zinc-800/50 hover:border-[#14B8A6] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
-        <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#1E4B7A] dark:bg-purple-400/10 border border-[#1E4B7A]/20 dark:border-purple-400/20 shrink-0 shadow-xs">
-          <AlertCircle className="w-6 h-6 text-white dark:text-purple-400" />
+      <div data-tone="Pastel Teal" className="visitor-kpi-card p-5 rounded-2xl bg-[#E7F5F1] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800/50 hover:border-[#087C82] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
+        <div className="visitor-kpi-icon w-12 h-12 rounded-xl flex items-center justify-center bg-[#087C82] dark:bg-[#0F766E]/20 dark:border dark:border-[#14B8A6]/30 shrink-0 shadow-xs">
+          <AlertCircle className="w-6 h-6 text-white dark:text-[#2DD4BF]" />
         </div>
         <div>
-          <p className="text-[#2B4C6F] dark:text-zinc-400 text-sm font-semibold">{t('Number of Expenses', 'عدد المصروفات')}</p>
-          <h3 className="text-2xl font-bold text-[#173B63] dark:text-white mt-0.5">{summary.expenseCount}</h3>
+          <p className="text-[#426068] dark:text-zinc-400 text-sm font-semibold">{t('Number of Expenses', 'عدد المصروفات')}</p>
+          <h3 className="visitor-kpi-value text-2xl font-bold text-[#07565B] dark:text-white mt-0.5">{summary.expenseCount}</h3>
         </div>
       </div>
     </div>

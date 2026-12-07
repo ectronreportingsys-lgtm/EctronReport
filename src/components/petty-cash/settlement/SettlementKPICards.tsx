@@ -61,72 +61,72 @@ export default function SettlementKPICards({ kpis, onOpenReconciliation }: Settl
       {/* 4 KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* CARD 1: Total Personal Expenses */}
-        <div className="p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#EDF5FC] dark:bg-none border border-[#B5CDE2] border-l-4 border-l-[#173B63] dark:border-l dark:border-zinc-800/50 hover:border-[#14B8A6] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#173B63] dark:bg-blue-600/20 text-white dark:text-blue-400 border border-[#173B63]/20 shrink-0 shadow-xs">
+        <div data-tone="Mint" className="visitor-kpi-card p-5 rounded-2xl bg-[#D3EFE4] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800/50 hover:border-[#087C82] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
+          <div className="visitor-kpi-icon w-12 h-12 rounded-xl flex items-center justify-center bg-[#08776E] dark:bg-[#173B63]/30 text-white dark:text-[#2DD4BF] dark:border dark:border-[#14B8A6]/30 shrink-0 shadow-xs">
             <Wallet className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-[#2B4C6F] dark:text-zinc-400 text-xs font-semibold">
+            <p className="text-[#14323A] dark:text-zinc-400 text-xs font-semibold">
               {t('Total Personal Expenses', 'إجمالي المصروفات الشخصية')}
             </p>
-            <h3 className="text-2xl font-bold text-[#173B63] dark:text-white mt-0.5">
+            <h3 className="visitor-kpi-value text-2xl font-bold text-[#07565B] dark:text-white mt-0.5">
               OMR {formatOMR(kpis.totalPersonalExpenses)}
             </h3>
-            <span className="text-[11px] text-[#0F766E] dark:text-teal-400 font-medium">
+            <span className="text-[11px] text-[#426068] dark:text-teal-400 font-medium">
               {t('Out-of-pocket verified', 'مدفوعة من أموال الموظفين')}
             </span>
           </div>
         </div>
 
         {/* CARD 2: Outstanding Personal Reimbursements */}
-        <div className="p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#EBF9F6] dark:bg-none border border-[#B5CDE2] border-l-4 border-l-[#0F766E] dark:border-l dark:border-zinc-800/50 hover:border-[#14B8A6] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#0F766E] dark:bg-emerald-500/20 text-white dark:text-emerald-400 border border-[#0F766E]/20 shrink-0 shadow-xs">
+        <div data-tone="Aqua" className="visitor-kpi-card p-5 rounded-2xl bg-[#C4E9EC] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800/50 hover:border-[#087C82] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
+          <div className="visitor-kpi-icon w-12 h-12 rounded-xl flex items-center justify-center bg-[#007A80] dark:bg-emerald-500/20 text-white dark:text-emerald-400 shrink-0 shadow-xs">
             <HandCoins className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-[#2B4C6F] dark:text-zinc-400 text-xs font-semibold">
+            <p className="text-[#14323A] dark:text-zinc-400 text-xs font-semibold">
               {t('Outstanding Personal Reimbursements', 'مستحقات الاسترداد الشخصي')}
             </p>
-            <h3 className="text-2xl font-bold text-[#0F766E] dark:text-emerald-400 mt-0.5">
+            <h3 className="visitor-kpi-value text-2xl font-bold text-[#07565B] dark:text-emerald-400 mt-0.5">
               OMR {formatOMR(kpis.outstandingPersonalReimbursements)}
             </h3>
-            <span className="text-[11px] text-[#475569] dark:text-zinc-400 font-medium">
+            <span className="text-[11px] text-[#426068] dark:text-zinc-400 font-medium">
               {t('Net payable by company', 'صافي مستحقات الموظفين')}
             </span>
           </div>
         </div>
 
         {/* CARD 3: Company Cash Held */}
-        <div className="p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#EBF9F6] dark:bg-none border border-[#B5CDE2] border-l-4 border-l-[#14B8A6] dark:border-l dark:border-zinc-800/50 hover:border-[#14B8A6] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#14B8A6] dark:bg-teal-500/20 text-white dark:text-teal-400 border border-[#14B8A6]/20 shrink-0 shadow-xs">
+        <div data-tone="Powder" className="visitor-kpi-card p-5 rounded-2xl bg-[#DCECEF] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800/50 hover:border-[#087C82] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
+          <div className="visitor-kpi-icon w-12 h-12 rounded-xl flex items-center justify-center bg-[#006B73] dark:bg-teal-500/20 text-white dark:text-teal-400 shrink-0 shadow-xs">
             <Vault className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-[#2B4C6F] dark:text-zinc-400 text-xs font-semibold">
+            <p className="text-[#14323A] dark:text-zinc-400 text-xs font-semibold">
               {t('Company Cash Held', 'النقدية في عهدة الموظفين')}
             </p>
-            <h3 className="text-2xl font-bold text-[#173B63] dark:text-white mt-0.5">
+            <h3 className="visitor-kpi-value text-2xl font-bold text-[#07565B] dark:text-white mt-0.5">
               OMR {formatOMR(kpis.totalCompanyCashHeld)}
             </h3>
-            <span className="text-[11px] text-[#0F766E] dark:text-teal-400 font-medium">
+            <span className="text-[11px] text-[#426068] dark:text-teal-400 font-medium">
               {t('Active petty cash custody', 'عهدة نقدية نشطة')}
             </span>
           </div>
         </div>
 
         {/* CARD 4: Total Internal Transfers */}
-        <div className="p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#F5F3FF] dark:bg-none border border-[#B5CDE2] border-l-4 border-l-[#8B5CF6] dark:border-l dark:border-zinc-800/50 hover:border-[#8B5CF6] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#8B5CF6] dark:bg-purple-500/20 text-white dark:text-purple-400 border border-[#8B5CF6]/20 shrink-0 shadow-xs">
+        <div data-tone="Pastel Teal" className="visitor-kpi-card p-5 rounded-2xl bg-[#E7F5F1] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800/50 hover:border-[#087C82] dark:hover:border-zinc-700/50 flex items-center gap-4 transition-all">
+          <div className="visitor-kpi-icon w-12 h-12 rounded-xl flex items-center justify-center bg-[#087C82] dark:bg-[#0F766E]/25 text-white dark:text-[#2DD4BF] dark:border dark:border-[#14B8A6]/30 shrink-0 shadow-xs">
             <ArrowLeftRight className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-[#2B4C6F] dark:text-zinc-400 text-xs font-semibold">
+            <p className="text-[#14323A] dark:text-zinc-400 text-xs font-semibold">
               {t('Total Internal Transfers', 'إجمالي التحويلات الداخلية')}
             </p>
-            <h3 className="text-2xl font-bold text-[#6D28D9] dark:text-purple-300 mt-0.5">
+            <h3 className="visitor-kpi-value text-2xl font-bold text-[#07565B] dark:text-[#2DD4BF] mt-0.5">
               OMR {formatOMR(kpis.totalInternalTransferVolume)}
             </h3>
-            <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium block">
+            <span className="text-[10px] text-[#426068] dark:text-zinc-400 font-medium block">
               {t('Transfer volume only — not an expense', 'حجم التحويلات فقط — ليس مصروفاً إضافياً')}
             </span>
           </div>

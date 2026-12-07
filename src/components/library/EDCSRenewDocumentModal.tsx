@@ -1,23 +1,26 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  X, 
-  RotateCw, 
-  Calendar, 
-  User, 
-  FileText, 
-  UploadCloud, 
-  History, 
-  CheckCircle2, 
-  AlertTriangle, 
+import {
+  X,
+  RotateCw,
+  History,
+  AlertTriangle,
   Loader2,
   Paperclip,
-  Check
+  Trash2,
 } from 'lucide-react';
-import clsx from 'clsx';
-import { EDCSDocument, renewEDCSDocument } from '@/app/(dashboard)/library/actions/edcsActions';
+import {
+  EDCSAvailability,
+  EDCSDocument,
+  computeValidityStatus,
+  formatFileSize,
+  getDocumentDisplayTitle,
+  getMuscatTodayISO,
+} from '@/lib/edcsTypes';
+import { renewEDCSDocument } from '@/app/(dashboard)/library/actions/edcsActions';
 import { useLanguage } from '@/components/layout/LanguageProvider';
+import { EDCSValidityBadge } from '@/components/library/EDCSBadges';
 
 interface EDCSRenewDocumentModalProps {
   isOpen: boolean;
@@ -30,218 +33,356 @@ export default function EDCSRenewDocumentModal({
   isOpen,
   document,
   onClose,
-  onSuccess
+  onSuccess,
 }: EDCSRenewDocumentModalProps) {
-  const { t } = useLanguage();
+  if (!isOpen || !document) return null;
 
-  const [newExpiryDate, setNewExpiryDate] = useState('');
-  const [newIssueDate, setNewIssueDate] = useState(new Date().toISOString().split('T')[0]);
-  const [renewedBy, setRenewedBy] = useState(document?.responsiblePerson || '');
-  const [renewalNotes, setRenewalNotes] = useState('');
+  return (
+    <EDCSRenewDocumentModalBody
+      key={`${document.id}-${document.currentVersionNumber}`}
+      document={document}
+      onClose={onClose}
+      onSuccess={onSuccess}
+    />
+  );
+}
 
-  const [file, setFile] = useState<File | null>(null);
+function EDCSRenewDocumentModalBody({
+  document,
+  onClose,
+  onSuccess,
+}: {
+  document: EDCSDocument;
+  onClose: () => void;
+  onSuccess: (updatedDoc: EDCSDocument) => void;
+}) {
+  const { t, lang } = useLanguage();
+
+  const [issueDate, setIssueDate] = useState(getMuscatTodayISO());
+  const [validUntil, setValidUntil] = useState('');
+  const [reference, setReference] = useState(document.reference || '');
+  const [issuedBy, setIssuedBy] = useState(document.issuedBy || '');
+  const [subject, setSubject] = useState(document.subject || '');
+  const [availability, setAvailability] = useState<EDCSAvailability>('Available');
+  const [revision, setRevision] = useState(
+    document.revision !== null && document.revision !== undefined
+      ? String(document.revision + 1)
+      : '1'
+  );
+  const [notes, setNotes] = useState('');
+  const [files, setFiles] = useState<File[]>([]);
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (!isOpen || !document) return null;
+  const nextVerLabel = `v${(document.currentVersionNumber || document.versions?.length || 1) + 1}`;
+  const liveValidity = computeValidityStatus(validUntil || null);
 
-  // Calculate next version e.g. v1.2 -> v2.0
-  const currentVer = parseFloat(document.currentVersion.replace('v', '')) || 1.0;
-  const nextVer = `v${(Math.floor(currentVer) + 1).toFixed(1)}`;
+  const handleFilesSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const picked = Array.from(e.target.files || []);
+    if (picked.length > 0) {
+      setFiles((prev) => [...prev, ...picked]);
+    }
+    e.target.value = '';
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
-    if (!newExpiryDate) {
-      setError(t('Please select the new expiration date.', 'يرجى تحديد تاريخ الانتهاء الجديد.'));
-      return;
-    }
-    if (!renewedBy.trim()) {
-      setError(t('Please provide the name of the person renewing the document.', 'يرجى كتابة اسم القائم بالتجديد.'));
+    if (!validUntil) {
+      setError(
+        t('New Valid Till date is required for renewal.', 'تاريخ الانتهاء الجديد مطلوب للتجديد.')
+      );
       return;
     }
 
     setLoading(true);
-
     try {
-      const res = await renewEDCSDocument(document.id, {
-        newExpiryDate,
-        newIssueDate,
-        renewedBy,
-        fileName: file ? file.name : undefined,
-        fileSize: file ? `${(file.size / (1024 * 1024)).toFixed(1)} MB` : '2.1 MB',
-        fileType: file ? file.type : 'application/pdf',
-        notes: renewalNotes
-      });
+      const fd = new FormData();
+      fd.append('docId', document.id);
+      fd.append('issueDate', issueDate);
+      fd.append('validUntil', validUntil);
+      fd.append('reference', reference);
+      fd.append('issuedBy', issuedBy);
+      fd.append('subject', subject);
+      fd.append('availability', availability);
+      fd.append('revision', revision);
+      fd.append('remarks', document.remarks || '');
+      fd.append('notes', notes);
+      files.forEach((f) => fd.append('files', f));
 
+      const res = await renewEDCSDocument(fd);
       if (res.success && res.document) {
         onSuccess(res.document);
         onClose();
       } else {
-        setError(res.error || t('Renewal failed.', 'فشل التجديد.'));
+        setError(res.error || t('Renewal failed.', 'فشل تجديد الوثيقة.'));
       }
-    } catch (err: any) {
-      setError(err.message || 'Error occurred during renewal.');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Renewal error.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-xl rounded-2xl border border-zinc-800 bg-[#121820] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/50">
+    <div
+      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+    >
+      <div className="relative w-full max-w-2xl rounded-2xl border border-[#BDCEE0] dark:border-zinc-800 bg-white dark:bg-[#121820] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#D2E3F0] dark:border-zinc-800 bg-[#F0F6FA] dark:bg-zinc-900/60">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-400">
+            <div className="p-2 rounded-xl bg-teal-500/15 border border-teal-500/30 text-[#0F766E] dark:text-teal-400">
               <RotateCw className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">
-                {t('Renew Factory Document', 'تجديد وثيقة المصنع')}
+              <h3 className="text-base font-extrabold text-[#173B63] dark:text-white">
+                {t('Renew Document', 'تجديد الوثيقة')}
               </h3>
-              <p className="text-xs text-zinc-400 mt-0.5">
-                {document.name} ({document.referenceNo})
+              <p className="text-xs text-[#475569] dark:text-zinc-400">
+                {document.classificationCode} — {getDocumentDisplayTitle(document)}
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-zinc-500 hover:text-[#173B63] dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-zinc-800 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Version Bump Banner */}
-        <div className="p-4 bg-teal-500/10 border-b border-teal-500/20 flex items-center justify-between text-xs text-teal-300">
-          <div className="flex items-center gap-2">
-            <History className="w-4 h-4 text-teal-400 shrink-0" />
+        <div className="px-6 py-3 bg-teal-500/10 border-b border-teal-500/20 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-[#0F766E] dark:text-teal-300 font-bold">
+            <History className="w-4 h-4" />
             <span>
-              {t('Version Transition:', 'ترقية الإصدار:')}{' '}
-              <strong className="text-white font-mono">{document.currentVersion}</strong> &rarr;{' '}
-              <strong className="text-teal-300 font-mono font-bold">{nextVer}</strong>
+              {t('New Version:', 'الإصدار الجديد:')}{' '}
+              <span className="font-mono">{document.currentVersionLabel}</span> &rarr;{' '}
+              <span className="font-mono text-[#173B63] dark:text-white">{nextVerLabel}</span>
             </span>
           </div>
-          <span className="text-[11px] text-teal-400/80 bg-teal-500/15 px-2 py-0.5 rounded-full border border-teal-500/30">
-            {t('Audit Log Preserved', 'الأرشيف السابق محفوظ')}
+          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-[#0F766E] dark:text-teal-300 border border-teal-500/30">
+            {t(
+              'Previous version, dates & attachments preserved',
+              'يتم الاحتفاظ بالإصدار السابق وتواريخه ومرفقاته'
+            )}
           </span>
         </div>
 
-        {/* Form Body */}
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-4 text-xs custom-scrollbar">
           {error && (
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
-          {/* Current Expiration reference */}
-          <div className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between text-zinc-300">
-            <span>{t('Previous Expiration Date:', 'تاريخ الانتهاء السابق:')}</span>
-            <span className="font-mono font-bold text-rose-400">{document.expiryDate || t('None', 'لا يوجد')}</span>
+          <div className="p-3 rounded-xl bg-[#F0F6FA] dark:bg-zinc-900 border border-[#D2E3F0] dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[#475569] dark:text-zinc-400">
+              {t('Previous Valid Till:', 'تاريخ الانتهاء السابق:')}{' '}
+              <strong className="font-mono text-[#173B63] dark:text-white">
+                {document.validUntil || t('None', 'بدون')}
+              </strong>
+            </span>
+            <span className="text-[#475569] dark:text-zinc-400">
+              {t('Previous Attachments:', 'مرفقات الإصدار السابق:')}{' '}
+              <strong className="font-mono">
+                {document.versions?.[0]?.attachments?.length || 0}
+              </strong>
+            </span>
           </div>
 
-          {/* New Expiry Date & Issue Date */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-zinc-300 font-bold mb-1">
-                {t('New Expiry Date', 'تاريخ الانتهاء الجديد')} <span className="text-rose-400">*</span>
+              <label className="block font-bold text-[#173B63] dark:text-zinc-300 mb-1">
+                {t('New Date of Issue', 'تاريخ الإصدار الجديد')}
+              </label>
+              <input
+                type="date"
+                value={issueDate}
+                onChange={(e) => setIssueDate(e.target.value)}
+                className="w-full rounded-xl border border-[#BDCEE0] dark:border-zinc-700 bg-[#F0F6FA] dark:bg-zinc-900 px-3 py-2 font-mono text-[#173B63] dark:text-white"
+              />
+            </div>
+
+            <div>
+              <label className="block font-bold text-[#173B63] dark:text-zinc-300 mb-1">
+                {t('New Valid Till', 'تاريخ الانتهاء الجديد')} <span className="text-rose-500">*</span>
               </label>
               <input
                 type="date"
                 required
-                value={newExpiryDate}
-                onChange={e => setNewExpiryDate(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-zinc-200 focus:outline-none focus:border-teal-500 font-mono"
+                value={validUntil}
+                onChange={(e) => setValidUntil(e.target.value)}
+                className="w-full rounded-xl border border-[#BDCEE0] dark:border-zinc-700 bg-[#F0F6FA] dark:bg-zinc-900 px-3 py-2 font-mono text-[#173B63] dark:text-white"
               />
             </div>
 
             <div>
-              <label className="block text-zinc-300 font-bold mb-1">
-                {t('Renewal / Issue Date', 'تاريخ التجديد / الإصدار')}
+              <label className="block font-bold text-[#173B63] dark:text-zinc-300 mb-1">
+                {t('New Revision', 'رقم المراجعة الجديد')}
               </label>
               <input
-                type="date"
-                value={newIssueDate}
-                onChange={e => setNewIssueDate(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-zinc-200 focus:outline-none focus:border-teal-500 font-mono"
+                type="number"
+                min={0}
+                step={1}
+                value={revision}
+                onChange={(e) => setRevision(e.target.value)}
+                className="w-full rounded-xl border border-[#BDCEE0] dark:border-zinc-700 bg-[#F0F6FA] dark:bg-zinc-900 px-3 py-2 font-mono text-[#173B63] dark:text-white"
               />
             </div>
           </div>
 
-          {/* Renewed By */}
-          <div>
-            <label className="block text-zinc-300 font-bold mb-1">
-              {t('Renewed By (Authorized Person)', 'القائم بالتجديد (المفوض)')} <span className="text-rose-400">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              value={renewedBy}
-              onChange={e => setRenewedBy(e.target.value)}
-              placeholder="e.g. Eng. Tariq Al-Balushi"
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-zinc-200 focus:outline-none focus:border-teal-500 font-medium"
-            />
+          {validUntil && (
+            <div className="p-3 rounded-xl bg-[#F0F6FA] dark:bg-zinc-900/70 border border-[#D2E3F0] dark:border-zinc-800 flex items-center justify-between">
+              <span className="text-[#475569] dark:text-zinc-400 font-semibold">
+                {t('New Computed Expiry Status:', 'حالة الصلاحية الجديدة:')}
+              </span>
+              <EDCSValidityBadge
+                status={liveValidity.status}
+                daysUntilExpiry={liveValidity.daysUntilExpiry}
+              />
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block font-bold text-[#173B63] dark:text-zinc-300 mb-1">
+                {t('Reference', 'المرجع')}
+              </label>
+              <input
+                type="text"
+                value={reference}
+                onChange={(e) => setReference(e.target.value)}
+                className="w-full rounded-xl border border-[#BDCEE0] dark:border-zinc-700 bg-[#F0F6FA] dark:bg-zinc-900 px-3 py-2 font-mono text-[#173B63] dark:text-white"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-[#173B63] dark:text-zinc-300 mb-1">
+                {t('Availability', 'توفر النسخة المحدثة')}
+              </label>
+              <select
+                value={availability}
+                onChange={(e) => setAvailability(e.target.value as EDCSAvailability)}
+                className="w-full rounded-xl border border-[#BDCEE0] dark:border-zinc-700 bg-[#F0F6FA] dark:bg-zinc-900 px-3 py-2 text-[#173B63] dark:text-white"
+              >
+                <option value="Available">{t('Available', 'متوفر')}</option>
+                <option value="Unavailable">{t('Unavailable', 'غير متوفر')}</option>
+                <option value="Unspecified">{t('Unspecified', 'غير محدد')}</option>
+              </select>
+            </div>
           </div>
 
-          {/* New Document File */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block font-bold text-[#173B63] dark:text-zinc-300 mb-1">
+                {t('Issued By', 'جهة الإصدار')}
+              </label>
+              <input
+                type="text"
+                value={issuedBy}
+                onChange={(e) => setIssuedBy(e.target.value)}
+                className="w-full rounded-xl border border-[#BDCEE0] dark:border-zinc-700 bg-[#F0F6FA] dark:bg-zinc-900 px-3 py-2 text-[#173B63] dark:text-white"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-[#173B63] dark:text-zinc-300 mb-1">
+                {t('Subject', 'الموضوع')}
+              </label>
+              <input
+                type="text"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                className="w-full rounded-xl border border-[#BDCEE0] dark:border-zinc-700 bg-[#F0F6FA] dark:bg-zinc-900 px-3 py-2 text-[#173B63] dark:text-white"
+              />
+            </div>
+          </div>
+
           <div>
-            <label className="block text-zinc-300 font-bold mb-1">
-              {t('New Document File (Optional if retaining current file)', 'ملف الوثيقة المجددة (اختياري في حال استبقاء الملف)')}
+            <label className="block font-bold text-[#173B63] dark:text-zinc-300 mb-1">
+              {t(
+                'Renewed Version Attachments (Multiple Files Allowed)',
+                'مرفقات الإصدار المجدد (يمكن اختيار عدة ملفات)'
+              )}
             </label>
-            <div className="border border-dashed border-zinc-800 rounded-xl p-4 text-center hover:border-teal-500/50 transition-colors bg-zinc-900/40 relative">
+            <div className="border-2 border-dashed border-[#BDCEE0] dark:border-zinc-700 rounded-xl p-4 text-center hover:border-[#14B8A6] bg-[#F8FAFC] dark:bg-zinc-900/40 relative">
               <input
                 type="file"
-                onChange={e => setFile(e.target.files?.[0] || null)}
-                accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
+                multiple
+                onChange={handleFilesSelected}
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.webp"
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
-              <div className="flex flex-col items-center gap-1.5 pointer-events-none">
-                <Paperclip className="w-5 h-5 text-teal-400" />
-                {file ? (
-                  <span className="text-teal-300 font-bold">{file.name} ({(file.size / (1024 * 1024)).toFixed(2)} MB)</span>
-                ) : (
-                  <span className="text-zinc-400">{t('Attach renewed certificate or permit scan', 'إرفاق نسخة الشهادة أو التصريح المجدد')}</span>
-                )}
+              <div className="flex flex-col items-center gap-1 pointer-events-none">
+                <Paperclip className="w-5 h-5 text-[#0F766E] dark:text-teal-400" />
+                <span className="font-semibold text-[#173B63] dark:text-zinc-300">
+                  {t(
+                    'Click or drop files to attach to',
+                    'اضغط أو اسحب الملفات لإرفاقها بالإصدار'
+                  )}{' '}
+                  {nextVerLabel}
+                </span>
               </div>
             </div>
+
+            {files.length > 0 && (
+              <div className="mt-2 space-y-1.5">
+                {files.map((f, i) => (
+                  <div
+                    key={`${f.name}-${i}`}
+                    className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#F0F6FA] dark:bg-zinc-900 border border-[#D2E3F0] dark:border-zinc-800"
+                  >
+                    <span className="truncate font-medium text-[#173B63] dark:text-zinc-200">
+                      {f.name} ({formatFileSize(f.size)})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setFiles((prev) => prev.filter((_, idx) => idx !== i))}
+                      className="text-rose-500 hover:text-rose-400 cursor-pointer p-1"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Notes */}
           <div>
-            <label className="block text-zinc-300 font-bold mb-1">
-              {t('Renewal Notes & Audit Trail Reference', 'ملاحظات التجديد ومرجع الاعتماد')}
+            <label className="block font-bold text-[#173B63] dark:text-zinc-300 mb-1">
+              {t('Renewal Notes', 'ملاحظات التجديد')}
             </label>
             <textarea
               rows={2}
-              value={renewalNotes}
-              onChange={e => setRenewalNotes(e.target.value)}
-              placeholder="e.g. Approved by ROP Civil Defense after inspection pass #9021..."
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2 text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-teal-500 text-xs"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder={t(
+                'e.g. Renewed after annual compliance inspection...',
+                'مثال: تم التجديد بعد الفحص السنوي...'
+              )}
+              className="w-full rounded-xl border border-[#BDCEE0] dark:border-zinc-700 bg-[#F0F6FA] dark:bg-zinc-900 px-3 py-2 text-[#173B63] dark:text-white"
             />
           </div>
 
-          {/* Footer Submit */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#D2E3F0] dark:border-zinc-800">
             <button
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="px-4 py-2 rounded-xl border border-zinc-700 text-zinc-300 hover:bg-zinc-800 font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-[#BDCEE0] dark:border-zinc-700 text-[#173B63] dark:text-zinc-300 font-bold cursor-pointer"
             >
               {t('Cancel', 'إلغاء')}
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center gap-2 px-5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-zinc-950 font-bold shadow-md shadow-teal-900/30 cursor-pointer transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#14B8A6] text-white font-bold cursor-pointer disabled:opacity-50"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />}
-              <span>{t('Confirm Renewal & Bump Version', 'تأكيد التجديد وترقية الإصدار')}</span>
+              <span>{t('Confirm Renewal', 'تأكيد التجديد')}</span>
             </button>
           </div>
         </form>

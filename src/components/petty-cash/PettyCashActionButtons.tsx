@@ -33,7 +33,7 @@ export default function PettyCashActionButtons({ batches = [], options }: PettyC
         {/* New Expense Button */}
         <button 
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 btn-primary-gradient bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-semibold transition-all shadow-md cursor-pointer"
+          className="flex items-center gap-2 btn-primary-gradient bg-[#173B63] hover:bg-[#0F766E] text-white px-5 py-2.5 rounded-xl font-semibold transition-all shadow-md cursor-pointer"
         >
           <Plus className="w-5 h-5" />
           {t('New Expense', 'مصروف جديد')}
@@ -44,7 +44,7 @@ export default function PettyCashActionButtons({ batches = [], options }: PettyC
           href="/petty-cash/settlement" 
           className="flex items-center gap-2 bg-[#173B63] hover:bg-[#1E4B7A] dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white px-5 py-2.5 rounded-xl font-semibold transition-colors border border-[#173B63] dark:border-zinc-700 shadow-sm"
         >
-          <Users className="w-5 h-5 text-[#2DD4BF] dark:text-blue-400" />
+          <Users className="w-5 h-5 text-[#2DD4BF]" />
           {t('Employee Settlement', 'تسوية الموظفين')}
         </Link>
 
@@ -62,7 +62,7 @@ export default function PettyCashActionButtons({ batches = [], options }: PettyC
           href="/petty-cash/analytics" 
           className="flex items-center gap-2 bg-[#0F766E] hover:bg-[#0D9488] dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white px-5 py-2.5 rounded-xl font-semibold transition-colors border border-[#0F766E] dark:border-zinc-700 shadow-sm"
         >
-          <BarChart3 className="w-5 h-5 text-[#CCFBF1] dark:text-purple-400" />
+          <BarChart3 className="w-5 h-5 text-[#CCFBF1] dark:text-[#2DD4BF]" />
           {t('Analytics', 'التحليلات')}
         </Link>
       </div>
@@ -70,7 +70,9 @@ export default function PettyCashActionButtons({ batches = [], options }: PettyC
       {/* New Expense Modal */}
       <NewExpenseModal 
         isOpen={isModalOpen} 
+        batches={batches}
         onClose={() => setIsModalOpen(false)} 
+        onSaved={() => router.refresh()}
         onSuccess={() => {
           setIsModalOpen(false);
           router.refresh();

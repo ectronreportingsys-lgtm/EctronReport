@@ -65,7 +65,7 @@ export default function LoginForm() {
           type="text"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
-          className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/40 dark:focus:ring-blue-500/50 focus:border-[#14B8A6] dark:focus:border-blue-500/50 transition-colors"
+          className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/40 dark:focus:ring-[#14B8A6]/40 focus:border-[#14B8A6] dark:focus:border-[#14B8A6] transition-colors"
           placeholder="1234"
           required
         />
@@ -79,7 +79,7 @@ export default function LoginForm() {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/40 dark:focus:ring-blue-500/50 focus:border-[#14B8A6] dark:focus:border-blue-500/50 transition-colors"
+          className="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/40 dark:focus:ring-[#14B8A6]/40 focus:border-[#14B8A6] dark:focus:border-[#14B8A6] transition-colors"
           placeholder="••••••••"
           required
         />
@@ -88,7 +88,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full btn-primary-gradient dark:bg-none dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
+        className="w-full btn-primary-gradient bg-[#173B63] hover:bg-[#0F766E] dark:bg-gradient-to-r dark:from-[#173B63] dark:to-[#0F766E] dark:hover:opacity-95 text-white font-medium py-3 px-4 rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
       >
         {isLoading ? (
           <>

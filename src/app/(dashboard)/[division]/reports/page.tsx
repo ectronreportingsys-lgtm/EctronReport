@@ -214,7 +214,7 @@ export default function ReportsPage() {
           <button onClick={handlePrint} className="flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-800 text-zinc-200 text-sm font-medium hover:bg-zinc-700 transition-colors border border-zinc-700">
             <Printer className="w-4 h-4" /> {t('Print Report')}
           </button>
-          <button onClick={handlePrint} className="flex items-center gap-2 px-4 py-2 rounded-lg btn-primary-gradient bg-blue-600 text-white text-sm font-medium hover:bg-blue-500 transition-colors shadow-lg shadow-blue-900/20">
+          <button onClick={handlePrint} className="flex items-center gap-2 px-4 py-2 rounded-lg btn-primary-gradient bg-[#173B63] text-white text-sm font-medium hover:bg-[#0F766E] transition-colors shadow-lg shadow-[#173B63]/20">
             <Download className="w-4 h-4" /> {t('Export PDF')}
           </button>
           <button onClick={exportToExcel} className="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-500 transition-colors shadow-lg shadow-emerald-900/20">
@@ -232,7 +232,7 @@ export default function ReportsPage() {
               className={clsx(
                 "px-6 py-2 rounded-lg text-sm font-medium transition-all",
                 activeTab === tab 
-                  ? "btn-primary-gradient bg-blue-600 text-white shadow-lg" 
+                  ? "btn-primary-gradient bg-[#173B63] text-white shadow-lg" 
                   : "text-zinc-400 hover:text-zinc-200"
               )}
             >
@@ -246,7 +246,7 @@ export default function ReportsPage() {
             <select 
               value={dateFilter}
               onChange={e => setDateFilter(e.target.value)}
-              className="bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-blue-500/50"
+              className="bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#14B8A6]"
             >
               <option value="today">اليوم (Today)</option>
               <option value="yesterday">أمس (Yesterday)</option>
@@ -275,7 +275,7 @@ export default function ReportsPage() {
                     e.preventDefault();
                   }
                 }}
-                className={`bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-blue-500/50 ${!allowStartDateTyping ? 'cursor-pointer' : ''}`}
+                className={`bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#14B8A6] ${!allowStartDateTyping ? 'cursor-pointer' : ''}`}
               />
               <span className="text-zinc-500">-</span>
               <input 
@@ -297,7 +297,7 @@ export default function ReportsPage() {
                     e.preventDefault();
                   }
                 }}
-                className={`bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-blue-500/50 ${!allowEndDateTyping ? 'cursor-pointer' : ''}`}
+                className={`bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#14B8A6] ${!allowEndDateTyping ? 'cursor-pointer' : ''}`}
               />
             </div>
           </div>
@@ -308,7 +308,7 @@ export default function ReportsPage() {
             <select 
               value={selectedYear}
               onChange={e => setSelectedYear(e.target.value)}
-              className="bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-blue-500/50"
+              className="bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#14B8A6]"
             >
               {years.map(y => <option key={y} value={y}>{y}</option>)}
             </select>
@@ -317,7 +317,7 @@ export default function ReportsPage() {
               <select 
                 value={selectedMonth}
                 onChange={e => setSelectedMonth(e.target.value)}
-                className="bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-blue-500/50"
+                className="bg-zinc-800/50 border border-zinc-700 text-zinc-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#14B8A6]"
               >
                 {months.map((m, i) => <option key={i} value={i.toString()}>{m}</option>)}
               </select>

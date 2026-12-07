@@ -1,16 +1,41 @@
 import React from 'react';
+import { requireEDCSPermission } from '@/lib/edcsAuth';
+import { EDCS_PERMISSIONS, hasEDCSPermission } from '@/lib/edcsPermissions';
 import { getEDCSDocuments } from '@/app/(dashboard)/library/actions/edcsActions';
-import EDCSDashboardView from '@/components/library/EDCSDashboardView';
+import EDCSDashboardClient from '@/components/library/EDCSDashboardClient';
+import EDCSAccessDenied from '@/components/library/EDCSAccessDenied';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Library & Document Control (EDCS) | ECTRON',
-  description: 'Factory document control system, expiration monitoring, and automated alerts'
+  title: 'Documents Dashboard | EDCS | ECTRON',
+  description: 'Read-only certificate & permit expiration monitoring dashboard',
 };
 
 export default async function LibraryDashboardPage() {
-  const documents = await getEDCSDocuments();
+  const auth = await requireEDCSPermission(EDCS_PERMISSIONS.DASHBOARD);
+  if (!auth.authorized || !auth.context) {
+    return (
+      <EDCSAccessDenied
+        pageTitleEn="Documents Dashboard"
+        pageTitleAr="لوحة الوثائق"
+        requiredPermissionEn="library_dashboard"
+        requiredPermissionAr="عرض لوحة الوثائق"
+      />
+    );
+  }
+
+  const docsRes = await getEDCSDocuments();
+  const canResetPreview = hasEDCSPermission(auth.context.permissions, auth.context.roleName, [
+    EDCS_PERMISSIONS.ADMIN,
+    EDCS_PERMISSIONS.IMPORT_BULK,
+  ]);
 
   return (
-    <EDCSDashboardView initialDocuments={documents} />
+    <EDCSDashboardClient
+      initialDocuments={docsRes.documents || []}
+      canResetPreview={canResetPreview}
+      schemaMissing={Boolean(docsRes.schemaMissing)}
+    />
   );
 }

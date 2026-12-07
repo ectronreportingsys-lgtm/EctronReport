@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useSyncExternalStore } from 'react';
 import clsx from 'clsx';
 import { arabicTranslations } from '@/lib/translations';
 
@@ -13,76 +13,94 @@ interface LanguageContextType {
   t: (en: string, ar?: string) => string;
 }
 
-const LanguageContext = createContext<LanguageContextType>({
-  lang: 'en',
-  toggleLang: () => {},
-  setLang: () => {},
-  t: (en: string, ar?: string) => en,
-});
+const LANG_STORAGE_KEY = 'ectron-lang';
+const langListeners = new Set<() => void>();
+
+function subscribeLang(listener: () => void) {
+  langListeners.add(listener);
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', listener);
+  }
+  return () => {
+    langListeners.delete(listener);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('storage', listener);
+    }
+  };
+}
+
+function getClientLangSnapshot(): Language {
+  if (typeof window === 'undefined') return 'en';
+  try {
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === 'en' || saved === 'ar') {
+      return saved;
+    }
+  } catch {}
+  return 'en';
+}
+
+function getServerLangSnapshot(): Language {
+  return 'en';
+}
+
+function setLangStore(newLang: Language) {
+  try {
+    localStorage.setItem(LANG_STORAGE_KEY, newLang);
+    document.documentElement.lang = newLang;
+  } catch {}
+  langListeners.forEach((listener) => listener());
+}
+
+function translate(lang: Language, en: string, ar?: string): string {
+  if (lang === 'ar') {
+    const trimmed = typeof en === 'string' ? en.trim() : en;
+    const dictVal = arabicTranslations[en] ?? arabicTranslations[trimmed];
+
+    // 1. إذا كانت القيمة في القاموس مترجمة ومختلفة عن الإنجليزية
+    if (dictVal !== undefined && dictVal.trim() !== '' && dictVal !== en && dictVal !== trimmed) {
+      return dictVal;
+    }
+
+    // 2. إذا توفرت ترجمة عربية ممررة محلياً
+    if (ar && ar.trim() !== '') {
+      return ar;
+    }
+
+    // 3. إذا كانت القيمة في القاموس حتى لو مطابقة للإنجليزية
+    if (dictVal !== undefined && dictVal.trim() !== '') {
+      return dictVal;
+    }
+  }
+  return en;
+}
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>('en');
+  const lang = useSyncExternalStore(subscribeLang, getClientLangSnapshot, getServerLangSnapshot);
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('ectron-lang') as Language | null;
-      if (saved === 'en' || saved === 'ar') {
-        setLangState(saved);
-        document.documentElement.lang = saved;
-      } else {
-        setLangState('en');
-        document.documentElement.lang = 'en';
-      }
-    } catch {
-      setLangState('en');
-    }
-  }, []);
-
-  const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    try {
-      localStorage.setItem('ectron-lang', newLang);
-      document.documentElement.lang = newLang;
+      document.documentElement.lang = lang;
     } catch {}
-  };
+  }, [lang]);
 
-  const toggleLang = () => {
-    const next = lang === 'en' ? 'ar' : 'en';
-    setLang(next);
-  };
-
-  const t = (en: string, ar?: string): string => {
-    if (lang === 'ar') {
-      const trimmed = typeof en === 'string' ? en.trim() : en;
-      const dictVal = arabicTranslations[en] ?? arabicTranslations[trimmed];
-
-      // 1. إذا كانت القيمة في القاموس مترجمة ومختلفة عن الإنجليزية
-      if (dictVal !== undefined && dictVal.trim() !== '' && dictVal !== en && dictVal !== trimmed) {
-        return dictVal;
-      }
-
-      // 2. إذا توفرت ترجمة عربية ممررة محلياً
-      if (ar && ar.trim() !== '') {
-        return ar;
-      }
-
-      // 3. إذا كانت القيمة في القاموس حتى لو مطابقة للإنجليزية
-      if (dictVal !== undefined && dictVal.trim() !== '') {
-        return dictVal;
-      }
-    }
-    return en;
-  };
-
-  return (
-    <LanguageContext.Provider value={{ lang, toggleLang, setLang, t }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <>{children}</>;
 }
 
-export function useLanguage() {
-  return useContext(LanguageContext);
+export function useLanguage(): LanguageContextType {
+  const lang = useSyncExternalStore(subscribeLang, getClientLangSnapshot, getServerLangSnapshot);
+
+  const toggleLang = useCallback(() => {
+    const next = getClientLangSnapshot() === 'en' ? 'ar' : 'en';
+    setLangStore(next);
+  }, []);
+
+  const t = useCallback(
+    (en: string, ar?: string) => translate(lang, en, ar),
+    [lang]
+  );
+
+  return { lang, toggleLang, setLang: setLangStore, t };
 }
 
 export function LanguageToggleSwitch() {

@@ -62,9 +62,9 @@ export default function ProductionTable({
   const renderLastUploadedHeader = () => {
     if (!latestFileName) return null;
     return (
-      <div className="mb-4 p-3 rounded-lg bg-[#F0FDFA] dark:bg-blue-500/10 border border-[#CCFBF1] dark:border-blue-500/20 flex items-center justify-between text-sm">
-        <div className="flex items-center gap-2 text-[#0F766E] dark:text-blue-400">
-          <span className="w-2 h-2 rounded-full bg-[#14B8A6] dark:bg-blue-400 animate-pulse"></span>
+      <div className="mb-4 p-3 rounded-lg bg-[#F0FDFA] dark:bg-[#0F766E]/15 border border-[#CCFBF1] dark:border-[#14B8A6]/25 flex items-center justify-between text-sm">
+        <div className="flex items-center gap-2 text-[#0F766E] dark:text-[#2DD4BF]">
+          <span className="w-2 h-2 rounded-full bg-[#14B8A6] dark:bg-[#2DD4BF] animate-pulse"></span>
           <span className="font-medium">{t('Latest uploaded file:', 'أحدث ملف مرفوع:')}</span>
           <span className="text-white print:text-black">{latestFileName}</span>
         </div>

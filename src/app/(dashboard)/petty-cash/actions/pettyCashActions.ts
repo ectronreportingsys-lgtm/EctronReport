@@ -4,16 +4,22 @@ import { createClient } from '@/lib/supabase-server';
 import { revalidatePath } from 'next/cache';
 
 import { getRecurringDescriptions } from './resourcesActions';
-import { assignInvoicesToBatch } from './batchesActions';
+import {
+  assignInvoicesToBatch,
+  getBatches,
+  removeInvoicesFromBatch,
+  transferInvoicesBetweenBatches,
+} from './batchesActions';
 
 export async function getFormData(expenseDate?: string) {
   const supabase = await createClient();
   
-  const [categoriesResp, profilesResp, projectsResp, recurring] = await Promise.all([
+  const [categoriesResp, profilesResp, projectsResp, recurring, batches] = await Promise.all([
     supabase.from('petty_cash_categories').select('id, name').eq('active', true).order('name'),
     supabase.from('profiles').select('id, full_name, username').eq('is_active', true).order('full_name'),
     supabase.from('projects').select('id, name').eq('active', true).order('name'),
-    getRecurringDescriptions()
+    getRecurringDescriptions(),
+    getBatches().catch(() => [])
   ]);
 
   let allowedProfiles = profilesResp.data || [];
@@ -39,6 +45,7 @@ export async function getFormData(expenseDate?: string) {
     profiles: allowedProfiles,
     projects: projectsResp.data || [],
     recurringDescriptions: recurring || [],
+    batches: batches || [],
     nextExpenseNo
   };
 }
@@ -273,6 +280,8 @@ export async function createExpense(formData: FormData) {
     }
   }
 
+  const batch_id = String(formData.get('batch_id') || '').trim();
+
   const { data, error } = await supabase
     .from('petty_cash_expenses')
     .insert([{
@@ -287,16 +296,48 @@ export async function createExpense(formData: FormData) {
       created_by: user?.id,
       updated_by: user?.id
     }])
-    .select();
+    .select(`
+      id,
+      expense_no,
+      expense_date,
+      request_description,
+      category_id,
+      employee_id,
+      project_id,
+      amount,
+      attachment_url,
+      petty_cash_categories (name),
+      profiles (full_name, username),
+      projects (name)
+    `);
 
   if (error) {
     console.error('Error saving expense:', error);
     return { error: error.message };
   }
 
+  let assignedBatchId: string | null = null;
+  let batchWarning: string | undefined;
+  const createdRow = data?.[0] || null;
+  if (batch_id && createdRow?.id) {
+    const assignRes = await assignInvoicesToBatch(batch_id, [createdRow.id]);
+    if (assignRes?.error) {
+      batchWarning = assignRes.error;
+    } else {
+      assignedBatchId = batch_id;
+    }
+  }
+
   revalidatePath('/petty-cash/dashboard');
   revalidatePath('/petty-cash/settlement');
-  return { success: true, data };
+  revalidatePath('/petty-cash/batches');
+  return {
+    success: true,
+    data,
+    expense: createdRow,
+    batchId: assignedBatchId,
+    batchWarning,
+  };
 }
 
 export async function updateExpense(id: string, formData: FormData) {
@@ -373,16 +414,50 @@ export async function updateExpense(id: string, formData: FormData) {
     .from('petty_cash_expenses')
     .update(updatePayload)
     .eq('id', id)
-    .select();
+    .select(`
+      id,
+      expense_no,
+      expense_date,
+      request_description,
+      category_id,
+      employee_id,
+      project_id,
+      amount,
+      attachment_url,
+      petty_cash_categories (name),
+      profiles (full_name, username),
+      projects (name)
+    `);
 
   if (error) {
     console.error('Error updating expense:', error);
     return { error: error.message };
   }
 
+  let updatedBatchId: string | null | undefined;
+  if (formData.has('batch_id')) {
+    const targetBatchId = String(formData.get('batch_id') || '').trim();
+    const allBatches = await getBatches().catch(() => []);
+    const currentBatch = allBatches.find((b) => b.invoiceIds.includes(id));
+
+    if (currentBatch && targetBatchId && currentBatch.id !== targetBatchId) {
+      await transferInvoicesBetweenBatches(currentBatch.id, targetBatchId, [id]);
+      updatedBatchId = targetBatchId;
+    } else if (currentBatch && !targetBatchId) {
+      await removeInvoicesFromBatch(currentBatch.id, [id]);
+      updatedBatchId = null;
+    } else if (!currentBatch && targetBatchId) {
+      await assignInvoicesToBatch(targetBatchId, [id]);
+      updatedBatchId = targetBatchId;
+    } else {
+      updatedBatchId = currentBatch?.id || null;
+    }
+  }
+
   revalidatePath('/petty-cash/dashboard');
   revalidatePath('/petty-cash/settlement');
-  return { success: true, data };
+  revalidatePath('/petty-cash/batches');
+  return { success: true, data, expense: data?.[0] || null, batchId: updatedBatchId };
 }
 
 export async function deleteExpenses(ids: string[]) {

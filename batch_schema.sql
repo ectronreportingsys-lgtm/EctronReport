@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS public.petty_cash_batches (
   name text NOT NULL,
   month integer NOT NULL,
   year integer NOT NULL,
-  status text NOT NULL DEFAULT 'In Progress' CHECK (status IN ('In Progress', 'Ready', 'Submitted')),
+  status text NOT NULL DEFAULT 'In Progress' CHECK (status IN ('Open', 'In Progress', 'Ready', 'Submitted')),
   invoice_ids jsonb DEFAULT '[]'::jsonb NOT NULL,
   pcv_no text DEFAULT '',
   advance_amount numeric DEFAULT 1000,

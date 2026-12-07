@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { 
   Paperclip, 
@@ -123,9 +124,9 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
   // Selection state
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-  // Pagination state (default: 100 rows per page as requested)
+  // Pagination state (default: 20 rows per page)
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(100);
+  const [pageSize, setPageSize] = useState<number>(20);
 
   // Attachment Direct Preview Modal state
   const [previewAttachment, setPreviewAttachment] = useState<{
@@ -660,9 +661,9 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
         {/* Left: Master Data Indicator & Reset */}
         <div className="flex items-center gap-2.5 flex-wrap">
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-sm">
-            <FolderArchive className="w-4 h-4 text-purple-400" />
+            <FolderArchive className="w-4 h-4 text-[#0F766E] dark:text-[#2DD4BF]" />
             <span className="font-semibold text-white">{t('Master Data (All Records)', 'البيانات الرئيسية (جميع السجلات)')}</span>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 font-bold">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-[#CCFBF1]/80 dark:bg-[#0F766E]/25 text-[#0F766E] dark:text-[#2DD4BF] font-bold">
               {dataList.length}
             </span>
           </div>
@@ -705,7 +706,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
 
           <button
             onClick={() => setIsImportModalOpen(true)}
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 text-xs font-medium transition-colors border border-blue-500/30 cursor-pointer shadow-xs"
+            className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#F0F6FA] hover:bg-[#E0EEF8] dark:bg-[#173B63]/25 dark:hover:bg-[#173B63]/40 text-[#173B63] dark:text-[#2DD4BF] text-xs font-medium transition-colors border border-[#BDCEE0] dark:border-[#14B8A6]/30 cursor-pointer shadow-xs"
           >
             <Upload className="w-4 h-4" />
             <span>{t('Upload Excel Sheet', 'رفع ملف إكسل')}</span>
@@ -714,10 +715,10 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
           <a
             href="/Ectron_Petty_Cash_User_Guide.docx"
             download="Ectron_Petty_Cash_User_Guide.docx"
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 text-xs font-medium transition-colors border border-purple-500/30 cursor-pointer shadow-xs"
+            className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#F0FDFA] hover:bg-[#CCFBF1]/70 dark:bg-[#0F766E]/20 dark:hover:bg-[#0F766E]/35 text-[#0F766E] dark:text-[#2DD4BF] text-xs font-medium transition-colors border border-[#14B8A6]/30 cursor-pointer shadow-xs"
             title={t('Download approved user guide in Word format', 'تحميل دليل المستخدم التنفيذي المعتمد بصيغة Word')}
           >
-            <FileText className="w-4 h-4 text-purple-400" />
+            <FileText className="w-4 h-4 text-[#0F766E] dark:text-[#2DD4BF]" />
             <span>{t('User Guide (Word)', 'دليل Word')}</span>
           </a>
         </div>
@@ -733,7 +734,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
             placeholder={t('Search...', 'بحث في الوصف، الرقم...')}
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500"
+            className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#14B8A6]"
           />
         </div>
 
@@ -745,7 +746,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
             setSelectedYear(val === 'all' ? 'all' : Number(val));
             setSelectedIds([]);
           }}
-          className="bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-blue-500 cursor-pointer"
+          className="bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-[#14B8A6] cursor-pointer"
         >
           <option value="all">{t('All Years', 'كل السنوات')}</option>
           {availableYears.map(y => (
@@ -761,7 +762,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
             setSelectedMonth(val === 'all' ? 'all' : Number(val));
             setSelectedIds([]);
           }}
-          className="bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-blue-500 cursor-pointer"
+          className="bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-[#14B8A6] cursor-pointer"
         >
           <option value="all">{t('All Months', 'كل الأشهر')}</option>
           {MONTH_NAMES.map(m => (
@@ -778,7 +779,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
             setBatchFilter(e.target.value);
             setSelectedIds([]);
           }}
-          className="bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-blue-500 cursor-pointer"
+          className="bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-[#14B8A6] cursor-pointer"
         >
           <option value="all">{t('All (Batches & Unassigned)', 'الكل (المعين وغير المعين)')}</option>
           <option value="unassigned">{t('Unassigned to Batch', 'غير مخصص لباتش (Unassigned)')}</option>
@@ -801,7 +802,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
             setCategoryFilter(e.target.value);
             setSelectedIds([]);
           }}
-          className="bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-blue-500 cursor-pointer"
+          className="bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-[#14B8A6] cursor-pointer"
         >
           <option value="all">{t('All Categories', 'كل التصنيفات')}</option>
           {options?.categories?.map(c => (
@@ -816,7 +817,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
             setEmployeeFilter(e.target.value);
             setSelectedIds([]);
           }}
-          className="bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-blue-500 cursor-pointer"
+          className="bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-[#14B8A6] cursor-pointer"
         >
           <option value="all">{t('All Employees', 'كل الموظفين')}</option>
           {options?.profiles?.map(p => (
@@ -827,15 +828,15 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
 
       {/* BULK ACTIONS TOOLBAR (Appears when records are selected) */}
       {selectedIds.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/40 shadow-lg animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F0F6FA] dark:bg-[#173B63]/40 border border-[#BDCEE0] dark:border-[#14B8A6]/40 shadow-lg animate-in fade-in slide-in-from-top-2 duration-150">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-bold">
+            <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#173B63] text-white text-xs font-bold">
               {selectedIds.length}
             </span>
             <span className="text-sm font-semibold text-white">
               {t(`Selected ${selectedIds.length} records from the list`, `تم تحديد ${selectedIds.length} سجل من القائمة`)}
             </span>
-            <span className="text-xs text-blue-300/80">
+            <span className="text-xs text-[#0F766E] dark:text-[#2DD4BF]/90">
               ({t('Total Selected:', 'إجمالي المبالغ المحددة:')} OMR {filteredData.filter(d => selectedIds.includes(d.id)).reduce((s, d) => s + Number(d.amount || 0), 0).toFixed(3)})
             </span>
           </div>
@@ -902,7 +903,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                   setIsBulkEditModalOpen(true);
                 }
               }}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors shadow-sm cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#173B63] hover:bg-[#0F766E] text-white text-xs font-medium transition-colors shadow-sm cursor-pointer"
               title={t('Update selected records', 'تعديل السجلات المحددة')}
             >
               <Edit className="w-3.5 h-3.5" />
@@ -920,7 +921,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                 setTransferCustomDate('');
                 setIsTransferModalOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium transition-colors shadow-sm cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#14B8A6] text-white text-xs font-medium transition-colors shadow-sm cursor-pointer"
               title={t('Transfer records to another month', 'نقل السجلات إلى ملف شهر آخر')}
             >
               <ArrowRightLeft className="w-3.5 h-3.5" />
@@ -961,7 +962,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                   type="checkbox"
                   checked={paginatedData.length > 0 && paginatedData.every(d => selectedIds.includes(d.id))}
                   onChange={handleToggleSelectAll}
-                  className="w-4 h-4 rounded bg-zinc-800 border-zinc-600 text-blue-600 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-blue-600"
+                  className="w-4 h-4 rounded bg-zinc-800 border-zinc-600 text-[#0F766E] focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#0F766E]"
                   title={t('Select all on this page', 'تحديد الكل في هذه الصفحة')}
                 />
               </th>
@@ -1148,7 +1149,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                     className={clsx(
                       "border-b border-zinc-800/50 transition-colors select-none cursor-pointer",
                       isSelected 
-                        ? "bg-blue-600/15 border-blue-500/40 hover:bg-blue-600/25" 
+                        ? "bg-[#F0FDFA] dark:bg-[#0F766E]/20 border-[#14B8A6]/40 hover:bg-[#CCFBF1]/70 dark:hover:bg-[#0F766E]/30" 
                         : "hover:bg-zinc-800/40"
                     )}
                     title={t('Double click to view details and edit record', 'انقر مرتين لعرض التفاصيل وتعديل السجل')}
@@ -1165,11 +1166,11 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => {}} // handled by td onClick
-                        className="w-4 h-4 rounded bg-zinc-800 border-zinc-600 text-blue-600 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-blue-600"
+                        className="w-4 h-4 rounded bg-zinc-800 border-zinc-600 text-[#0F766E] focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#0F766E]"
                       />
                     </td>
 
-                    <td className="px-4 py-3 font-semibold text-blue-400 whitespace-nowrap">
+                    <td className="px-4 py-3 font-semibold text-[#173B63] dark:text-[#2DD4BF] whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <span>{exp.expense_no}</span>
                         {invoiceBatchMap.has(exp.id) && (
@@ -1256,11 +1257,12 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                   setPageSize(Number(e.target.value));
                   setCurrentPage(1);
                 }}
-                className="bg-zinc-800 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs text-white font-semibold focus:outline-none focus:border-blue-500 cursor-pointer"
+                className="bg-zinc-800 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs text-white font-semibold focus:outline-none focus:border-[#14B8A6] cursor-pointer"
               >
+                <option value={20}>20 ({t('Default', 'الافتراضي')})</option>
                 <option value={25}>25</option>
                 <option value={50}>50</option>
-                <option value={100}>100 ({t('Default', 'الافتراضي')})</option>
+                <option value={100}>100</option>
                 <option value={200}>200</option>
                 <option value={filteredData.length}>{t(`Show All (${filteredData.length})`, `عرض الكل (${filteredData.length})`)}</option>
               </select>
@@ -1351,15 +1353,15 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
       {/* ========================================================================= */}
       {/* MODAL 1: TRANSFER TO ANOTHER MONTH                                        */}
       {/* ========================================================================= */}
-      {isTransferModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
+      {isTransferModalOpen && typeof document !== 'undefined' && createPortal(
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
           <div 
             className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-lg shadow-2xl p-6 flex flex-col gap-5"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#F0FDFA] dark:bg-[#0F766E]/15 text-[#0F766E] dark:text-[#2DD4BF] flex items-center justify-center">
                   <ArrowRightLeft className="w-5 h-5" />
                 </div>
                 <div>
@@ -1383,7 +1385,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                   <select
                     value={transferTargetMonth}
                     onChange={e => setTransferTargetMonth(Number(e.target.value))}
-                    className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500 font-medium"
+                    className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#14B8A6] font-medium"
                   >
                     {MONTH_NAMES.map(m => (
                       <option key={m.value} value={m.value}>
@@ -1398,7 +1400,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                   <select
                     value={transferTargetYear}
                     onChange={e => setTransferTargetYear(Number(e.target.value))}
-                    className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500 font-medium"
+                    className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#14B8A6] font-medium"
                   >
                     {availableYears.map(y => (
                       <option key={y} value={y}>{y}</option>
@@ -1440,7 +1442,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                     type="date"
                     value={transferCustomDate}
                     onChange={e => setTransferCustomDate(e.target.value)}
-                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500 mt-2"
+                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#14B8A6] mt-2"
                   />
                 )}
               </div>
@@ -1459,21 +1461,22 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                 type="button"
                 onClick={handleConfirmTransfer}
                 disabled={loading}
-                className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-medium bg-purple-600 hover:bg-purple-500 text-white transition-colors disabled:opacity-50 cursor-pointer"
+                className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-medium bg-[#0F766E] hover:bg-[#14B8A6] text-white transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRightLeft className="w-4 h-4" />}
                 <span>{t('Confirm Transfer', 'تأكيد النقل')}</span>
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ========================================================================= */}
       {/* MODAL 2: CONFIRM DELETE                                                   */}
       {/* ========================================================================= */}
-      {isDeleteModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
+      {isDeleteModalOpen && typeof document !== 'undefined' && createPortal(
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
           <div 
             className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md shadow-2xl p-6 flex flex-col gap-5"
             onClick={e => e.stopPropagation()}
@@ -1515,21 +1518,22 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ========================================================================= */}
       {/* MODAL 3: BULK UPDATE                                                      */}
       {/* ========================================================================= */}
-      {isBulkEditModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
+      {isBulkEditModalOpen && typeof document !== 'undefined' && createPortal(
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
           <div 
             className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-lg shadow-2xl p-6 flex flex-col gap-5"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#F0F6FA] dark:bg-[#173B63]/20 text-[#173B63] dark:text-[#2DD4BF] flex items-center justify-center">
                   <Edit className="w-5 h-5" />
                 </div>
                 <div>
@@ -1556,7 +1560,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                 <select
                   value={bulkCategoryId}
                   onChange={e => setBulkCategoryId(e.target.value)}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#14B8A6]"
                 >
                   <option value="">{t('-- No Change --', '-- بدون تغيير --')}</option>
                   {options?.categories?.map(c => (
@@ -1570,7 +1574,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                 <select
                   value={bulkEmployeeId}
                   onChange={e => setBulkEmployeeId(e.target.value)}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#14B8A6]"
                 >
                   <option value="">{t('-- No Change --', '-- بدون تغيير --')}</option>
                   {options?.profiles?.map(p => (
@@ -1584,7 +1588,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                 <select
                   value={bulkProjectId}
                   onChange={e => setBulkProjectId(e.target.value)}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#14B8A6]"
                 >
                   <option value="">{t('-- No Change --', '-- بدون تغيير --')}</option>
                   {options?.projects?.map(p => (
@@ -1599,7 +1603,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                   type="date"
                   value={bulkDate}
                   onChange={e => setBulkDate(e.target.value)}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#14B8A6]"
                 />
               </div>
             </div>
@@ -1617,20 +1621,21 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                 type="button"
                 onClick={handleConfirmBulkEdit}
                 disabled={loading}
-                className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-medium bg-blue-600 hover:bg-blue-500 text-white transition-colors disabled:opacity-50 cursor-pointer"
+                className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-medium bg-[#173B63] hover:bg-[#0F766E] text-white transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 <span>{t('Save Changes', 'حفظ التعديلات')}</span>
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ========================================================================= */}
       {/* MODAL 4: SINGLE EXPENSE DETAILS & EDIT                                    */}
       {/* ========================================================================= */}
-      {selectedExpense && (
+      {selectedExpense && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm overflow-y-auto" onClick={closeDetails}>
           <div 
             className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-xl shadow-2xl flex flex-col max-h-[82vh] my-auto"
@@ -1666,7 +1671,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                         required
                         value={date}
                         onChange={e => setDate(e.target.value)}
-                        className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500"
+                        className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#14B8A6]"
                       />
                     </div>
                     <div>
@@ -1679,7 +1684,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                         value={amount}
                         onChange={e => setAmount(e.target.value)}
                         placeholder="0.000 (e.g. 2.835)"
-                        className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500"
+                        className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#14B8A6]"
                       />
                     </div>
                   </div>
@@ -1696,7 +1701,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                             }
                           }}
                           defaultValue=""
-                          className="text-xs bg-zinc-900 hover:bg-zinc-800 text-blue-400 border border-blue-500/30 rounded-lg px-2.5 py-1 focus:outline-none cursor-pointer"
+                          className="text-xs bg-zinc-900 hover:bg-zinc-800 text-[#173B63] dark:text-[#2DD4BF] border border-[#BDCEE0] dark:border-[#14B8A6]/30 rounded-lg px-2.5 py-1 focus:outline-none cursor-pointer"
                         >
                           <option value="" disabled>{t('⚡ Select from recurring descriptions...', '⚡ اختيار من الأوصاف المتكررة...')}</option>
                           {options.recurringDescriptions.map((item: any) => (
@@ -1712,7 +1717,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                       value={description}
                       onChange={e => setDescription(e.target.value)}
                       placeholder={t('Write expense description here (or select from recurring above)...', 'اكتب وصف المصروف هنا (أو اختر من الأوصاف المتكررة أعلاه)...')}
-                      className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 min-h-[75px] resize-y text-sm"
+                      className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#14B8A6] min-h-[75px] resize-y text-sm"
                     />
                   </div>
 
@@ -1723,7 +1728,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                         required
                         value={categoryId}
                         onChange={e => setCategoryId(e.target.value)}
-                        className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500"
+                        className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#14B8A6]"
                       >
                         <option value="">{t('Select Category', 'اختر التصنيف')}</option>
                         {options?.categories?.map((cat) => (
@@ -1737,7 +1742,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                         required
                         value={employeeId}
                         onChange={e => setEmployeeId(e.target.value)}
-                        className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500"
+                        className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#14B8A6]"
                       >
                         <option value="">{t('Select Employee', 'اختر الموظف')}</option>
                         {options?.profiles?.map((prof) => (
@@ -1755,7 +1760,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                       onChange={e => setProjectText(e.target.value)}
                       placeholder={t('e.g. Ectron 80%, AAMU 20% or Head Office', 'e.g. Ectron 80%, AAMU 20% أو Head Office')}
                       list="project-edit-suggestions"
-                      className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 text-sm font-medium"
+                      className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#14B8A6] text-sm font-medium"
                     />
                     <datalist id="project-edit-suggestions">
                       {options?.projects?.map((proj: any) => (
@@ -1820,7 +1825,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                     {selectedExpense.attachment_url ? (
                       <div className="mt-2 p-3 bg-zinc-800/60 border border-zinc-700 rounded-xl flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0 border border-blue-500/20">
+                          <div className="w-10 h-10 rounded-lg bg-[#F0F6FA] dark:bg-[#173B63]/20 text-[#173B63] dark:text-[#2DD4BF] flex items-center justify-center shrink-0 border border-[#BDCEE0] dark:border-[#14B8A6]/30">
                             <Paperclip className="w-5 h-5" />
                           </div>
                           <div className="min-w-0">
@@ -1888,7 +1893,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                 <>
                   <button 
                     onClick={startEditing}
-                    className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-xl font-medium transition-colors"
+                    className="flex items-center gap-2 bg-[#173B63] hover:bg-[#0F766E] text-white px-6 py-2.5 rounded-xl font-medium transition-colors"
                   >
                     <Edit className="w-5 h-5" />
                     {t('Edit Record', 'تعديل السجل')}
@@ -1897,13 +1902,14 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ========================================================================= */}
       {/* DIRECT ATTACHMENT PREVIEW MODAL (LIGHTBOX IN FRONT OF USER)               */}
       {/* ========================================================================= */}
-      {previewAttachment && (
+      {previewAttachment && typeof document !== 'undefined' && createPortal(
         <div 
           className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
           onClick={() => setPreviewAttachment(null)}
@@ -2006,7 +2012,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                 // Fallback for docx or other formats
                 return (
                   <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center border border-blue-500/20">
+                    <div className="w-16 h-16 rounded-2xl bg-[#F0F6FA] dark:bg-[#173B63]/20 text-[#173B63] dark:text-[#2DD4BF] flex items-center justify-center border border-[#BDCEE0] dark:border-[#14B8A6]/30">
                       <FileText className="w-8 h-8" />
                     </div>
                     <div>
@@ -2022,7 +2028,7 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
                         href={previewAttachment.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors shadow-sm"
+                        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#173B63] hover:bg-[#0F766E] text-white text-xs font-bold transition-colors shadow-sm"
                       >
                         <ExternalLink className="w-4 h-4" />
                         <span>{t('Open File', 'فتح الملف مباشرة')}</span>
@@ -2041,7 +2047,8 @@ export default function ExpenseTable({ expensesData, batches = [], options }: Ex
               })()}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Excel / CSV Import Modal */}

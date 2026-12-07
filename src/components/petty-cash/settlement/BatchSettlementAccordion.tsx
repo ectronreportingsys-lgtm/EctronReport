@@ -147,7 +147,7 @@ export default function BatchSettlementAccordion({ batches, onRefresh }: BatchSe
                       {batch.batchId}
                     </span>
                     {batch.pcvNo && (
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#F0F6FA] dark:bg-[#173B63]/25 text-[#173B63] dark:text-[#2DD4BF] border border-[#BDCEE0] dark:border-[#14B8A6]/30">
                         {batch.pcvNo}
                       </span>
                     )}
@@ -180,10 +180,10 @@ export default function BatchSettlementAccordion({ batches, onRefresh }: BatchSe
                   <div className="h-7 w-px bg-border" />
 
                   <div className="flex flex-col">
-                    <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold uppercase">
+                    <span className="text-[10px] text-[#0F766E] dark:text-[#2DD4BF] font-semibold uppercase">
                       {t('Personal', 'شخصي')}
                     </span>
-                    <span className="text-sm font-bold text-blue-600 dark:text-blue-400">
+                    <span className="text-sm font-bold text-[#0F766E] dark:text-[#2DD4BF]">
                       OMR {formatOMR(batch.personalAmount)}
                     </span>
                   </div>
@@ -249,7 +249,7 @@ export default function BatchSettlementAccordion({ batches, onRefresh }: BatchSe
                           handleBulkClassifyBatch(batch.batchId, 'personal', unclassifiedIdsInBatch);
                         }}
                         disabled={actionLoadingId === `bulk-${batch.batchId}`}
-                        className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        className="px-3 py-1.5 rounded-xl bg-[#173B63] hover:bg-[#0F766E] text-white font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer disabled:opacity-50"
                       >
                         {actionLoadingId === `bulk-${batch.batchId}` && <Loader2 className="w-3 h-3 animate-spin" />}
                         <span>{t('Mark All Personal', 'تحديد الكل أموال شخصية')}</span>
@@ -293,7 +293,7 @@ export default function BatchSettlementAccordion({ batches, onRefresh }: BatchSe
                           <div className="flex items-center gap-3 text-xs">
                             <span className="font-semibold text-zinc-500 dark:text-zinc-400">
                               {t('Personal:', 'شخصي:')}{' '}
-                              <strong className="text-blue-600 dark:text-blue-400">
+                              <strong className="text-[#0F766E] dark:text-[#2DD4BF]">
                                 OMR {formatOMR(emp.personalAmount)}
                               </strong>
                             </span>
@@ -376,7 +376,7 @@ export default function BatchSettlementAccordion({ batches, onRefresh }: BatchSe
                                       {/* Funding Source Badge */}
                                       <td className="py-2.5 px-3.5">
                                         {isPersonal && (
-                                          <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/30">
+                                          <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F0F6FA] dark:bg-[#173B63]/25 text-[#173B63] dark:text-[#2DD4BF] border border-[#BDCEE0] dark:border-[#14B8A6]/30">
                                             {t('Personal Funds', 'أموال شخصية')}
                                           </span>
                                         )}
@@ -440,8 +440,8 @@ export default function BatchSettlementAccordion({ batches, onRefresh }: BatchSe
                                             className={clsx(
                                               'px-2 py-0.5 rounded text-[10px] font-semibold border transition-all cursor-pointer',
                                               isPersonal
-                                                ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
-                                                : 'border-border text-zinc-600 dark:text-zinc-400 hover:border-blue-500 hover:text-blue-600'
+                                                ? 'bg-[#173B63] text-white border-[#173B63] shadow-2xs'
+                                                : 'border-border text-zinc-600 dark:text-zinc-400 hover:border-[#14B8A6] hover:text-[#0F766E] dark:hover:text-[#2DD4BF]'
                                             )}
                                             title={t('Funded by employee out-of-pocket', 'مدفوعة من حساب الموظف الخاص')}
                                           >

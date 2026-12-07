@@ -728,7 +728,7 @@ function VisitorNewForm() {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs sm:text-sm font-bold border border-blue-200 dark:border-blue-800/50">
+                <span className="px-3 py-1.5 rounded-full bg-[#F0F6FA] dark:bg-[#173B63]/30 text-[#173B63] dark:text-[#2DD4BF] text-xs sm:text-sm font-bold border border-[#BDCEE0] dark:border-[#14B8A6]/30">
                   {t('Organizations:', 'المؤسسات:')} {organizations.length}
                 </span>
                 <span className="px-3 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/40 text-[#0F766E] dark:text-teal-400 text-xs sm:text-sm font-bold border border-teal-200 dark:border-teal-800/50">
@@ -876,7 +876,7 @@ function VisitorNewForm() {
               <button
                 type="button"
                 onClick={addOrganization}
-                className="w-full py-3.5 rounded-2xl border-2 border-dashed border-[#173B63] dark:border-teal-500 text-[#173B63] dark:text-teal-300 bg-blue-50/60 dark:bg-zinc-800/80 hover:bg-blue-100 text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full py-3.5 rounded-2xl border-2 border-dashed border-[#173B63] dark:border-[#14B8A6] text-[#173B63] dark:text-[#2DD4BF] bg-[#F0F6FA] dark:bg-zinc-800/80 hover:bg-[#E0EEF8] dark:hover:bg-zinc-800 text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <Plus className="w-5 h-5" />
                 <span>{t('+ Add Another Organization to Visit', '+ إضافة مؤسسة أخرى في نفس الزيارة')}</span>

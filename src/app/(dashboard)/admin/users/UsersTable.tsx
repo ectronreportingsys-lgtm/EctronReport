@@ -227,7 +227,7 @@ export default function UsersTable({ initialUsers, roles: initialRoles }: { init
           <div className="flex items-center gap-3">
             <button 
               onClick={exportToExcel}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 text-sm font-medium transition-colors cursor-pointer border border-blue-500/20"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F0F6FA] dark:bg-[#173B63]/25 hover:bg-[#E0EEF8] dark:hover:bg-[#173B63]/40 text-[#173B63] dark:text-[#2DD4BF] text-sm font-medium transition-colors cursor-pointer border border-[#BDCEE0] dark:border-[#14B8A6]/30"
             >
               <Download className="w-4 h-4" />
               {t('Export Excel', 'تصدير إكسل')}
@@ -247,7 +247,7 @@ export default function UsersTable({ initialUsers, roles: initialRoles }: { init
           </button>
           <button 
             onClick={() => { setEditingUser(null); setIsModalOpen(true); }}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg btn-primary-gradient bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg btn-primary-gradient bg-[#173B63] hover:bg-[#0F766E] text-white text-sm font-medium transition-colors"
           >
             <UserPlus className="w-4 h-4" />
             {t('Add User', 'إضافة مستخدم')}
@@ -264,7 +264,7 @@ export default function UsersTable({ initialUsers, roles: initialRoles }: { init
                     type="checkbox" 
                     checked={selectedUsers.length > 0 && selectedUsers.length === users.length}
                     onChange={toggleSelectAll}
-                    className="rounded border-zinc-700 bg-zinc-800 text-blue-500 focus:ring-blue-500/50"
+                    className="rounded border-zinc-700 bg-zinc-800 text-[#0F766E] focus:ring-[#14B8A6]/50"
                   />
                 </th>
                 <th className="py-3 px-4 text-sm font-semibold text-zinc-400">
@@ -297,7 +297,7 @@ export default function UsersTable({ initialUsers, roles: initialRoles }: { init
                       type="checkbox" 
                       checked={selectedUsers.includes(user.id)}
                       onChange={() => toggleSelect(user.id)}
-                      className="rounded border-zinc-700 bg-zinc-800 text-blue-500 focus:ring-blue-500/50"
+                      className="rounded border-zinc-700 bg-zinc-800 text-[#0F766E] focus:ring-[#14B8A6]/50"
                     />
                   </td>
                   <td className="py-3 px-4 text-sm text-zinc-200">{user.full_name}</td>
@@ -305,8 +305,8 @@ export default function UsersTable({ initialUsers, roles: initialRoles }: { init
                   <td className="py-3 px-4 text-sm">
                     <span className={clsx(
                       "px-2.5 py-1 rounded-full text-xs font-medium border whitespace-nowrap",
-                      user.roles?.name === 'Admin' ? "bg-purple-500/10 border-purple-500/20 text-purple-400" :
-                      user.roles?.name === 'Manager' ? "bg-blue-500/10 border-blue-500/20 text-blue-400" :
+                      user.roles?.name === 'Admin' ? "bg-[#173B63]/10 dark:bg-[#173B63]/30 border-[#173B63]/25 dark:border-[#14B8A6]/30 text-[#173B63] dark:text-[#2DD4BF]" :
+                      user.roles?.name === 'Manager' ? "bg-[#0F766E]/10 dark:bg-[#0F766E]/25 border-[#0F766E]/25 dark:border-[#14B8A6]/30 text-[#0F766E] dark:text-[#5EEAD4]" :
                       user.roles?.name === 'Supervisor' || user.roles?.name === 'سوبر فايزر' ? "bg-amber-500/10 border-amber-500/20 text-amber-400" :
                       user.roles?.name === 'Employee' || user.roles?.name === 'موظف' || user.roles?.name === 'الموظف' ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400" :
                       "bg-zinc-800 border-zinc-700 text-zinc-400"
@@ -341,7 +341,7 @@ export default function UsersTable({ initialUsers, roles: initialRoles }: { init
                   <td className="py-3 px-4 flex items-center justify-end gap-2">
                     <button 
                       onClick={() => { setEditingUser(user); setIsModalOpen(true); }}
-                      className="p-1.5 text-zinc-400 hover:text-blue-400 hover:bg-blue-400/10 rounded-lg transition-colors"
+                      className="p-1.5 text-zinc-400 hover:text-[#0F766E] dark:hover:text-[#2DD4BF] hover:bg-[#14B8A6]/10 rounded-lg transition-colors"
                     >
                       <Edit2 className="w-4 h-4" />
                     </button>
@@ -508,7 +508,7 @@ export default function UsersTable({ initialUsers, roles: initialRoles }: { init
                 <div className="flex flex-col items-center justify-center pt-5 pb-6">
                   <Upload className="w-8 h-8 text-zinc-400 mb-2" />
                   <p className="mb-2 text-sm text-zinc-400">
-                    <span className="font-semibold text-blue-400">{t('Click to select', 'اضغط للاختيار')}</span> {t('or drag file here', 'أو اسحب الملف هنا')}
+                    <span className="font-semibold text-[#0F766E] dark:text-[#2DD4BF]">{t('Click to select', 'اضغط للاختيار')}</span> {t('or drag file here', 'أو اسحب الملف هنا')}
                   </p>
                   {selectedFile && (
                     <p className="text-emerald-400 text-sm font-medium mt-2">
@@ -530,7 +530,7 @@ export default function UsersTable({ initialUsers, roles: initialRoles }: { init
               <button 
                 onClick={processSelectedFile}
                 disabled={!selectedFile}
-                className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+                className="px-4 py-2 rounded-lg btn-primary-gradient bg-[#173B63] hover:bg-[#0F766E] disabled:opacity-50 text-white text-sm font-medium transition-colors"
               >
                 {t('Process File', 'معالجة الملف')}
               </button>
@@ -545,7 +545,7 @@ export default function UsersTable({ initialUsers, roles: initialRoles }: { init
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 max-w-md w-full shadow-2xl">
             {isImporting ? (
               <div className="flex flex-col items-center justify-center py-8">
-                <Loader2 className="w-16 h-16 text-blue-500 animate-spin mb-4" />
+                <Loader2 className="w-16 h-16 text-[#0F766E] dark:text-[#2DD4BF] animate-spin mb-4" />
                 <p className="text-zinc-300 text-lg font-medium">{t('Importing data...', 'جاري استيراد البيانات...')}</p>
                 <p className="text-zinc-500 text-sm mt-2">{t('Please wait until the process is completed', 'الرجاء الانتظار حتى تكتمل العملية')}</p>
               </div>

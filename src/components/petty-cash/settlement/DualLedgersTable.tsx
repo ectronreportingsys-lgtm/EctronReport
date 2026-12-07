@@ -93,8 +93,8 @@ export default function DualLedgersTable({
               className={clsx(
                 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer',
                 activeLedgerTab === 'personal'
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'text-zinc-500 hover:text-blue-600'
+                  ? 'bg-[#173B63] text-white shadow-xs'
+                  : 'text-zinc-500 hover:text-[#0F766E] dark:hover:text-[#2DD4BF]'
               )}
             >
               {t('Personal Reimbursements', 'المصروفات الشخصية')}
@@ -135,9 +135,9 @@ export default function DualLedgersTable({
         {(activeLedgerTab === 'both' || activeLedgerTab === 'personal') && (
           <div className="rounded-3xl border border-[#BDCEE0] dark:border-zinc-800 bg-card shadow-xs overflow-hidden flex flex-col">
             {/* Header */}
-            <div className="p-4 bg-gradient-to-r from-blue-900/10 to-blue-500/10 border-b border-border flex items-center justify-between">
+            <div className="p-4 bg-gradient-to-r from-[#173B63]/10 to-[#0F766E]/10 border-b border-border flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-blue-600/15 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-[#F0F6FA] dark:bg-[#173B63]/30 text-[#173B63] dark:text-[#2DD4BF] flex items-center justify-center">
                   <Wallet className="w-4 h-4" />
                 </div>
                 <div>
@@ -192,7 +192,7 @@ export default function DualLedgersTable({
                             {netPeerTrf === 0 ? (
                               <span className="text-zinc-400">-</span>
                             ) : netPeerTrf > 0 ? (
-                              <span className="text-blue-600 dark:text-blue-400 font-semibold">
+                              <span className="text-[#0F766E] dark:text-[#2DD4BF] font-semibold">
                                 +OMR {formatOMR(netPeerTrf)}
                               </span>
                             ) : (

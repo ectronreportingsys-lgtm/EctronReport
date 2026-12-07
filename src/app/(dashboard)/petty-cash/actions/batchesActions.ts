@@ -11,13 +11,15 @@ function revalidateBatchPaths() {
   revalidatePath('/petty-cash/settlement');
 }
 
+export type PettyCashBatchStatus = 'Open' | 'In Progress' | 'Ready' | 'Submitted';
+
 export interface PettyCashBatch {
   id: string;
   name: string;
   month: number; // 1 - 12
   year: number;
   createdAt: string;
-  status: 'In Progress' | 'Ready' | 'Submitted';
+  status: PettyCashBatchStatus;
   invoiceIds: string[]; // Ordered list of expense IDs
   pcvNo?: string;
   advanceAmount?: number;
@@ -151,7 +153,7 @@ export async function createBatch(payload: {
   name: string;
   month: number;
   year: number;
-  status?: 'In Progress' | 'Ready' | 'Submitted';
+  status?: PettyCashBatchStatus;
   pcvNo?: string;
   advanceAmount?: number;
   initialInvoiceIds?: string[];
@@ -225,7 +227,7 @@ export async function updateBatchMeta(
   batchId: string,
   updates: {
     name?: string;
-    status?: 'In Progress' | 'Ready' | 'Submitted';
+    status?: PettyCashBatchStatus;
     month?: number;
     year?: number;
     pcvNo?: string;
@@ -262,10 +264,19 @@ export async function updateBatchMeta(
     if (updates.pcvNo !== undefined) updatePayload.pcv_no = target.pcvNo;
     if (updates.advanceAmount !== undefined) updatePayload.advance_amount = target.advanceAmount;
 
-    await supabase
+    const { error: updateErr } = await supabase
       .from('petty_cash_batches')
       .update(updatePayload)
       .eq('id', batchId);
+    if (updateErr) {
+      if (updateErr.code === '23514' || updateErr.message?.includes('check constraint')) {
+        return {
+          error:
+            'Supabase check constraint on petty_cash_batches.status does not allow this status yet. Please update the constraint in Supabase SQL Editor.',
+        };
+      }
+      console.warn('Supabase updateBatchMeta error:', updateErr);
+    }
   } catch (sbErr) {
     console.warn('Supabase updateBatchMeta error:', sbErr);
   }

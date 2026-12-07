@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/components/layout/LanguageProvider';
+import { EDCS_PERMISSION_DEFINITIONS } from '@/lib/edcsPermissions';
 
 interface UserFormModalProps {
   user?: any;
@@ -62,12 +63,11 @@ export const PERMISSION_MODULES = [
   {
     moduleEn: 'Library & Document Control (EDCS)',
     moduleAr: 'المكتبة ونظام مراقبة الوثائق (EDCS)',
-    permissions: [
-      { key: 'library_dashboard', labelEn: 'Library Dashboard', labelAr: 'لوحة تحكم المكتبة والوثائق' },
-      { key: 'library_registry', labelEn: 'Document Registry', labelAr: 'سجل واستعراض الوثائق' },
-      { key: 'library_create', labelEn: 'Add / Renew Documents', labelAr: 'إضافة وتجديد الوثائق' },
-      { key: 'library_admin', labelEn: 'Document Administration', labelAr: 'إدارة وحذف وثائق المصنع' },
-    ]
+    permissions: EDCS_PERMISSION_DEFINITIONS.map(p => ({
+      key: p.key,
+      labelEn: p.labelEn,
+      labelAr: p.labelAr
+    }))
   },
   {
     moduleEn: 'Admin Panel & Security',
@@ -153,7 +153,7 @@ export default function UserFormModal({ user, roles, onClose, onSuccess }: UserF
           'electricity-ecs1100_dashboard', 'electricity-ecs1100_reports',
           'petty_cash_dashboard',
           'visitor_dashboard', 'visitor_list',
-          'library_dashboard', 'library_registry'
+          'library_dashboard', 'library_registry', 'library_archive_view'
         ]);
       } else if (roleName.includes('supervisor')) {
         setSelectedPermissions([
@@ -161,7 +161,7 @@ export default function UserFormModal({ user, roles, onClose, onSuccess }: UserF
           'water_dashboard', 'water_reports', 'water_daily_entry',
           'electricity-ecs1100_dashboard', 'electricity-ecs1100_reports', 'electricity-ecs1100_daily_entry',
           'visitor_dashboard', 'visitor_register', 'visitor_list',
-          'library_dashboard', 'library_registry'
+          'library_dashboard', 'library_registry', 'library_archive_view'
         ]);
       } else if (roleName.includes('employee')) {
         // Default for Employee: Electricity & Water pre-checked, but fully removable
@@ -293,7 +293,7 @@ export default function UserFormModal({ user, roles, onClose, onSuccess }: UserF
                     type="checkbox"
                     checked={formData.is_active}
                     onChange={e => setFormData({ ...formData, is_active: e.target.checked })}
-                    className="w-5 h-5 rounded border-zinc-700 bg-zinc-800 text-blue-500 focus:ring-blue-500/50"
+                    className="w-5 h-5 rounded border-zinc-700 bg-zinc-800 text-[#0F766E] focus:ring-[#14B8A6]/50"
                   />
                   <span className="text-sm font-medium text-zinc-300">{t('Active User', 'مستخدم نشط')}</span>
                 </label>
@@ -335,7 +335,7 @@ export default function UserFormModal({ user, roles, onClose, onSuccess }: UserF
                     ]);
                     setManuallyChanged(true);
                   }}
-                  className="px-2.5 py-1 text-xs rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 border border-blue-500/20 transition-colors"
+                  className="px-2.5 py-1 text-xs rounded-lg bg-[#F0F6FA] dark:bg-[#173B63]/20 hover:bg-[#E0EEF8] dark:hover:bg-[#173B63]/35 text-[#173B63] dark:text-[#2DD4BF] border border-[#BDCEE0] dark:border-[#14B8A6]/30 transition-colors"
                 >
                   {t('Electricity & Water (Default)', 'كهرباء ومياه فقط (الافتراضي)')}
                 </button>
@@ -420,7 +420,7 @@ export default function UserFormModal({ user, roles, onClose, onSuccess }: UserF
             type="submit" 
             form="user-form"
             disabled={isLoading}
-            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-colors flex items-center gap-2"
+            className="px-4 py-2 rounded-lg btn-primary-gradient bg-[#173B63] hover:bg-[#0F766E] text-white text-sm font-medium transition-colors flex items-center gap-2"
           >
             {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
             {t('Save User', 'حفظ المستخدم')}

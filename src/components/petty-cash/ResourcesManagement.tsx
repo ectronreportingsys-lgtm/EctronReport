@@ -379,7 +379,7 @@ export default function ResourcesManagement({
           className={clsx(
             "flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-sm font-medium transition-all",
             activeTab === 'employees' 
-              ? "bg-blue-600 text-white shadow-md" 
+              ? "bg-[#173B63] text-white shadow-md" 
               : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40"
           )}
         >
@@ -387,7 +387,7 @@ export default function ResourcesManagement({
           <span>{t("Employees", "الموظفون")}</span>
           <span className={clsx(
             "text-xs px-2 py-0.5 rounded-full font-bold",
-            activeTab === 'employees' ? "bg-white/20 text-white" : "bg-zinc-800 text-blue-400"
+            activeTab === 'employees' ? "bg-white/20 text-white" : "bg-zinc-800 text-[#2DD4BF]"
           )}>
             {activeEmployeeCount}
           </span>
@@ -398,7 +398,7 @@ export default function ResourcesManagement({
           className={clsx(
             "flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-sm font-medium transition-all",
             activeTab === 'projects' 
-              ? "bg-purple-600 text-white shadow-md" 
+              ? "bg-[#0F766E] text-white shadow-md" 
               : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40"
           )}
         >
@@ -406,7 +406,7 @@ export default function ResourcesManagement({
           <span>{t("Projects", "المشاريع")}</span>
           <span className={clsx(
             "text-xs px-2 py-0.5 rounded-full font-bold",
-            activeTab === 'projects' ? "bg-white/20 text-white" : "bg-zinc-800 text-purple-400"
+            activeTab === 'projects' ? "bg-white/20 text-white" : "bg-zinc-800 text-[#2DD4BF]"
           )}>
             {projects.length}
           </span>
@@ -459,14 +459,14 @@ export default function ResourcesManagement({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
             <div>
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Users className="w-5 h-5 text-blue-400" />
+                <Users className="w-5 h-5 text-[#0F766E] dark:text-[#2DD4BF]" />
                 {t("Eligible Employees for Petty Cash", "الموظفون المصرح لهم في العهدة")}
               </h2>
               <p className="text-zinc-400 text-xs mt-1">
                 {t("Active employees here will appear in the employee selection dropdown when recording expenses.", "الموظفون المفعّلون هنا سيظهرون في قائمة اختيار الموظف عند تسجيل أي فاتورة أو مصروف جديد.")}
               </p>
             </div>
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-blue-400 font-medium">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F0F6FA] dark:bg-[#173B63]/20 border border-[#BDCEE0] dark:border-[#14B8A6]/30 text-xs text-[#173B63] dark:text-[#2DD4BF] font-medium">
               <span>{t("Currently Active:", "المفعّلون حالياً:")}</span>
               <span className="font-bold text-white">{t(`${activeEmployeeCount} employees`, `${activeEmployeeCount} موظف`)}</span>
             </div>
@@ -481,7 +481,7 @@ export default function ResourcesManagement({
                 placeholder={t("Search employee by name or staff ID...", "بحث عن موظف بالاسم أو الرقم الوظيفي...")}
                 value={empSearch}
                 onChange={e => setEmpSearch(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500"
+                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#14B8A6]"
               />
             </div>
             <div className="flex gap-2">
@@ -501,7 +501,7 @@ export default function ResourcesManagement({
                 className={clsx(
                   "flex-1 py-2 rounded-xl text-xs font-medium border transition-colors",
                   empFilter === 'active' 
-                    ? "bg-blue-600/20 text-blue-400 border-blue-500/30" 
+                    ? "bg-[#F0F6FA] dark:bg-[#173B63]/25 text-[#173B63] dark:text-[#2DD4BF] border-[#BDCEE0] dark:border-[#14B8A6]/30" 
                     : "text-zinc-400 border-zinc-800 hover:bg-zinc-800/40"
                 )}
               >
@@ -538,7 +538,7 @@ export default function ResourcesManagement({
                         key={emp.id}
                         className={clsx(
                           "border-b border-zinc-800/50 transition-colors",
-                          isAllowed ? "bg-blue-500/5 hover:bg-blue-500/10" : "hover:bg-zinc-800/30 opacity-70"
+                          isAllowed ? "bg-[#F0FDFA]/60 dark:bg-[#0F766E]/10 hover:bg-[#CCFBF1]/40 dark:hover:bg-[#0F766E]/20" : "hover:bg-zinc-800/30 opacity-70"
                         )}
                       >
                         {/* Toggle Checkbox */}
@@ -548,7 +548,7 @@ export default function ResourcesManagement({
                             checked={isAllowed}
                             onChange={() => handleToggleEmployee(emp.id)}
                             disabled={loading}
-                            className="w-4 h-4 rounded bg-zinc-800 border-zinc-600 text-blue-600 focus:ring-0 cursor-pointer accent-blue-600"
+                            className="w-4 h-4 rounded bg-zinc-800 border-zinc-600 text-[#0F766E] focus:ring-0 cursor-pointer accent-[#0F766E]"
                             title={isAllowed ? t("Disable for petty cash", "إلغاء التفعيل للعهدة") : t("Enable for petty cash", "تفعيل للعهدة")}
                           />
                         </td>
@@ -561,7 +561,7 @@ export default function ResourcesManagement({
                                 type="text"
                                 value={editingEmployeeName}
                                 onChange={e => setEditingEmployeeName(e.target.value)}
-                                className="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-1 text-sm text-white focus:outline-none focus:border-blue-500 flex-1"
+                                className="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-1 text-sm text-white focus:outline-none focus:border-[#14B8A6] flex-1"
                                 autoFocus
                               />
                               <button
@@ -584,7 +584,7 @@ export default function ResourcesManagement({
                             <div className="flex items-center gap-2">
                               <span>{emp.displayName}</span>
                               {isAllowed && (
-                                <span className="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full font-semibold">
+                                <span className="text-[10px] bg-[#F0F6FA] dark:bg-[#173B63]/30 text-[#173B63] dark:text-[#2DD4BF] px-2 py-0.5 rounded-full font-semibold">
                                   {t("Active for PC", "متاح للعهدة")}
                                 </span>
                               )}
@@ -617,7 +617,7 @@ export default function ResourcesManagement({
                                 "px-2.5 py-1 rounded-lg text-xs font-medium transition-colors",
                                 isAllowed
                                   ? "bg-danger/10 text-danger hover:bg-danger/20"
-                                  : "bg-blue-600/20 text-blue-400 hover:bg-blue-600/30"
+                                  : "bg-[#F0F6FA] dark:bg-[#173B63]/25 text-[#173B63] dark:text-[#2DD4BF] hover:bg-[#E0EEF8] dark:hover:bg-[#173B63]/40"
                               )}
                             >
                               {isAllowed ? t('Disable', 'تعطيل') : t('Enable', 'تفعيل')}
@@ -642,14 +642,14 @@ export default function ResourcesManagement({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
             <div>
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Briefcase className="w-5 h-5 text-purple-400" />
+                <Briefcase className="w-5 h-5 text-[#0F766E] dark:text-[#2DD4BF]" />
                 {t("Projects Management", "إدارة المشاريع")}
               </h2>
               <p className="text-zinc-400 text-xs mt-1">
                 {t("Add new projects, edit names, or delete them to appear in expense options.", "إضافة مشاريع جديدة أو تعديل أسمائها أو حذفها لتظهر في خيارات تسجيل المصروفات.")}
               </p>
             </div>
-            <div className="text-xs px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 font-bold">
+            <div className="text-xs px-3 py-1.5 rounded-xl bg-[#F0FDFA] dark:bg-[#0F766E]/20 border border-[#14B8A6]/30 text-[#0F766E] dark:text-[#2DD4BF] font-bold">
               {t("Total Projects:", "إجمالي المشاريع:")} {projects.length}
             </div>
           </div>
@@ -662,12 +662,12 @@ export default function ResourcesManagement({
               placeholder={t("New project name (e.g. ECT Project)...", "اسم المشروع الجديد (e.g. ECT Project)...")}
               value={newProjectName}
               onChange={e => setNewProjectName(e.target.value)}
-              className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-purple-500"
+              className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#14B8A6]"
             />
             <button
               type="submit"
               disabled={loading || !newProjectName.trim()}
-              className="flex items-center gap-2 bg-purple-600 hover:bg-purple-500 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 bg-[#0F766E] hover:bg-[#14B8A6] text-white px-5 py-2.5 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
               <span>{t("Add Project", "إضافة مشروع")}</span>
@@ -682,7 +682,7 @@ export default function ResourcesManagement({
               placeholder={t("Search projects...", "بحث في المشاريع...")}
               value={projSearch}
               onChange={e => setProjSearch(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-purple-500"
+              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#14B8A6]"
             />
           </div>
 
@@ -717,7 +717,7 @@ export default function ResourcesManagement({
                                 type="text"
                                 value={editingProjectName}
                                 onChange={e => setEditingProjectName(e.target.value)}
-                                className="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-1 text-sm text-white focus:outline-none focus:border-purple-500 flex-1"
+                                className="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-1 text-sm text-white focus:outline-none focus:border-[#14B8A6] flex-1"
                                 autoFocus
                               />
                               <button
@@ -933,7 +933,7 @@ export default function ResourcesManagement({
                 {t("Recurring descriptions appear in quick select during expense entry for faster recording.", "نصوص الوصف المتكررة تظهر في القائمة السريعة عند تسجيل أي فاتورة لتسريع الإدخال كخيار اختياري.")}
               </p>
             </div>
-            <div className="text-xs px-3 py-1.5 rounded-xl bg-amber-500/10 border border-purple-500/20 text-amber-400 font-bold">
+            <div className="text-xs px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-500 dark:text-amber-400 font-bold">
               {t("Total Descriptions:", "إجمالي الأوصاف:")} {descriptions.length}
             </div>
           </div>

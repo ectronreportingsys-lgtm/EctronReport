@@ -80,7 +80,7 @@ export default function ExpenseMasterSection({
                 isCollapsed && 'cursor-pointer select-none'
               )}
             >
-              <Layers className="w-5 h-5 text-blue-500 shrink-0" />
+              <Layers className="w-5 h-5 text-[#0F766E] dark:text-[#2DD4BF] shrink-0" />
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <span>Expense Master List</span>
               </h2>

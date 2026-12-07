@@ -104,6 +104,231 @@
     ]
   },
   {
+    "id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+    "visit_number": "VIS-2026-0008",
+    "visit_date": "2026-11-11",
+    "time_in": "09:00",
+    "time_out": "12:00",
+    "organization_en": "Ectron / Tadoom",
+    "organization_ar": "اكترون / تدوم / وزارة الطاقة والمعادن",
+    "country": "Oman",
+    "visit_reason": "Factory Tour",
+    "notes": "",
+    "registration_source": "internal",
+    "created_by": "9fc034d3-881f-4ef6-a1a5-fdbb337a3126",
+    "created_at": "2026-11-23T09:07:57.237698+00:00",
+    "updated_at": "2026-12-01T06:57:00.213+00:00",
+    "visit_visitors": [
+      {
+        "id": "dc315fde-e43f-44f8-8882-743741291396",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": " سلطان الجهوري",
+        "full_name_en": "Sultan Al Jahwari",
+        "phone_number": null
+      },
+      {
+        "id": "04629012-ea84-41c3-bb83-ee28cdf7b443",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "عمار السليماني",
+        "full_name_en": "Ammar Al Sulaimani",
+        "phone_number": "94465999"
+      },
+      {
+        "id": "514d3a9c-26a8-41df-b515-fa11d9abd726",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "سلمان الكندي",
+        "full_name_en": "Salman Al Kindi",
+        "phone_number": null
+      },
+      {
+        "id": "9678d5c4-d730-404e-b2ca-619cbbb9db50",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "اللواتي",
+        "full_name_en": "",
+        "phone_number": null
+      },
+      {
+        "id": "3e85c164-6047-4b4c-8761-aa48d4285b2a",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "اسماء المقبالي",
+        "full_name_en": "Asma Al Maqbali",
+        "phone_number": null
+      },
+      {
+        "id": "2353d1ea-6d52-4639-9893-e83c51eb8c9e",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "هشام العمراني",
+        "full_name_en": "Hisham Al Omrani",
+        "phone_number": null
+      },
+      {
+        "id": "d751ef44-1982-43cf-b4e5-8806231acd0e",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "ريان الفارسي",
+        "full_name_en": "Rayan Al Farsi",
+        "phone_number": null
+      },
+      {
+        "id": "4f283b75-70a5-499f-9f01-277f4caa6392",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "الحواري الخروضي",
+        "full_name_en": "Al Hawari Al Kharousi",
+        "phone_number": null
+      }
+    ],
+    "coordination_by": "Ectron",
+    "visitors": [
+      {
+        "id": "dc315fde-e43f-44f8-8882-743741291396",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": " سلطان الجهوري",
+        "full_name_en": "Sultan Al Jahwari",
+        "phone_number": null,
+        "organization_ar": "اكترون",
+        "organization_en": "Ectron"
+      },
+      {
+        "id": "04629012-ea84-41c3-bb83-ee28cdf7b443",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "عمار السليماني",
+        "full_name_en": "Ammar Al Sulaimani",
+        "phone_number": "94465999",
+        "organization_ar": "تدوم",
+        "organization_en": "Tadoom"
+      },
+      {
+        "id": "514d3a9c-26a8-41df-b515-fa11d9abd726",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "سلمان الكندي",
+        "full_name_en": "Salman Al Kindi",
+        "phone_number": null,
+        "organization_ar": "تدوم",
+        "organization_en": "Tadoom"
+      },
+      {
+        "id": "9678d5c4-d730-404e-b2ca-619cbbb9db50",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "اللواتي",
+        "full_name_en": "",
+        "phone_number": null,
+        "organization_ar": "تدوم",
+        "organization_en": "Tadoom"
+      },
+      {
+        "id": "3e85c164-6047-4b4c-8761-aa48d4285b2a",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "اسماء المقبالي",
+        "full_name_en": "Asma Al Maqbali",
+        "phone_number": null,
+        "organization_ar": "وزارة الطاقة والمعادن",
+        "organization_en": ""
+      },
+      {
+        "id": "2353d1ea-6d52-4639-9893-e83c51eb8c9e",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "هشام العمراني",
+        "full_name_en": "Hisham Al Omrani",
+        "phone_number": null,
+        "organization_ar": "وزارة الطاقة والمعادن",
+        "organization_en": ""
+      },
+      {
+        "id": "d751ef44-1982-43cf-b4e5-8806231acd0e",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "ريان الفارسي",
+        "full_name_en": "Rayan Al Farsi",
+        "phone_number": null,
+        "organization_ar": "وزارة الطاقة والمعادن",
+        "organization_en": ""
+      },
+      {
+        "id": "4f283b75-70a5-499f-9f01-277f4caa6392",
+        "visit_id": "4ae7a0f2-f7c1-489e-b8e2-e9e0271bb010",
+        "created_at": "2026-12-01T06:57:04.035096+00:00",
+        "full_name_ar": "الحواري الخروضي",
+        "full_name_en": "Al Hawari Al Kharousi",
+        "phone_number": null,
+        "organization_ar": "وزارة الطاقة والمعادن",
+        "organization_en": ""
+      }
+    ],
+    "organizations": [
+      {
+        "organization_en": "Ectron",
+        "organization_ar": "اكترون",
+        "visitors": [
+          {
+            "full_name_en": "Sultan Al Jahwari",
+            "full_name_ar": " سلطان الجهوري",
+            "phone_number": ""
+          }
+        ]
+      },
+      {
+        "organization_en": "Tadoom",
+        "organization_ar": "تدوم",
+        "visitors": [
+          {
+            "full_name_en": "Ammar Al Sulaimani",
+            "full_name_ar": "عمار السليماني",
+            "phone_number": "94465999"
+          },
+          {
+            "full_name_en": "Salman Al Kindi",
+            "full_name_ar": "سلمان الكندي",
+            "phone_number": ""
+          },
+          {
+            "full_name_en": "",
+            "full_name_ar": "اللواتي",
+            "phone_number": ""
+          }
+        ]
+      },
+      {
+        "organization_en": "",
+        "organization_ar": "وزارة الطاقة والمعادن",
+        "visitors": [
+          {
+            "full_name_en": "Asma Al Maqbali",
+            "full_name_ar": "اسماء المقبالي",
+            "phone_number": ""
+          },
+          {
+            "full_name_en": "Hisham Al Omrani",
+            "full_name_ar": "هشام العمراني",
+            "phone_number": ""
+          },
+          {
+            "full_name_en": "Rayan Al Farsi",
+            "full_name_ar": "ريان الفارسي",
+            "phone_number": ""
+          },
+          {
+            "full_name_en": "Al Hawari Al Kharousi",
+            "full_name_ar": "الحواري الخروضي",
+            "phone_number": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2627ab0a-81e3-4e50-9645-b0b559e61d1d",
     "visit_number": "VIS-2026-0002",
     "visit_date": "2026-10-27",

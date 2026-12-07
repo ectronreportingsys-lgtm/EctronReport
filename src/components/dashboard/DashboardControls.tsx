@@ -28,12 +28,12 @@ export default function DashboardControls({ currentMode, currentDate, currentYea
   return (
     <div className="flex flex-col sm:flex-row items-center gap-3">
       {/* Mode Toggle */}
-      <div className="flex p-1 bg-zinc-900/80 rounded-xl border border-zinc-800">
+      <div className="flex p-1 bg-white dark:bg-zinc-900/80 rounded-xl border border-[#D4E8E7] dark:border-zinc-800 shadow-2xs">
         <Link
           href={createUrl('daily')}
           className={clsx(
             "px-4 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2 transition-all",
-            currentMode === 'daily' ? "btn-primary-gradient dark:bg-none dark:bg-blue-600 text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"
+            currentMode === 'daily' ? "visitor-year-active bg-[#07565B] dark:bg-gradient-to-r dark:from-[#173B63] dark:to-[#0F766E] text-white shadow-sm" : "text-[#426068] dark:text-zinc-400 hover:text-[#14323A] dark:hover:text-zinc-200"
           )}
         >
           <Clock className="w-4 h-4" />
@@ -43,10 +43,10 @@ export default function DashboardControls({ currentMode, currentDate, currentYea
           href={createUrl('yearly')}
           className={clsx(
             "px-4 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2 transition-all",
-            currentMode === 'yearly' ? "btn-primary-gradient dark:bg-none dark:bg-emerald-600 text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"
+            currentMode === 'yearly' ? "visitor-year-active bg-[#07565B] dark:bg-none dark:bg-emerald-600 text-white shadow-sm" : "text-[#426068] dark:text-zinc-400 hover:text-[#14323A] dark:hover:text-zinc-200"
           )}
         >
-          <CalendarIcon className="w-4 h-4 text-white" />
+          <CalendarIcon className="w-4 h-4" />
           {t('Yearly', 'سنوي')}
         </Link>
       </div>

@@ -118,7 +118,7 @@ export default function RolesManagementModal({ initialRoles, onClose, onRolesUpd
                   {t('Cancel', 'إلغاء')}
                 </button>
               )}
-              <button disabled={isLoading} type="submit" className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-500 flex items-center gap-2">
+              <button disabled={isLoading} type="submit" className="px-4 py-2 rounded-lg btn-primary-gradient bg-[#173B63] hover:bg-[#0F766E] text-white text-sm flex items-center gap-2 transition-colors">
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : (editingRole ? t('Update', 'تحديث') : t('Add', 'إضافة'))}
               </button>
             </div>
@@ -140,7 +140,7 @@ export default function RolesManagementModal({ initialRoles, onClose, onRolesUpd
                     <td className="py-2 px-4 text-white font-medium">{role.name}</td>
                     <td className="py-2 px-4 text-zinc-400">{role.description}</td>
                     <td className="py-2 px-4 flex justify-end gap-2">
-                      <button onClick={() => { setEditingRole(role); setFormData({ name: role.name, description: role.description || '' }); }} className="p-1.5 text-zinc-400 hover:text-blue-400 rounded-md">
+                      <button onClick={() => { setEditingRole(role); setFormData({ name: role.name, description: role.description || '' }); }} className="p-1.5 text-zinc-400 hover:text-[#14B8A6] dark:hover:text-[#2DD4BF] rounded-md transition-colors">
                         <Edit2 className="w-4 h-4" />
                       </button>
                       <button onClick={() => handleDelete(role.id)} className="p-1.5 text-zinc-400 hover:text-red-400 rounded-md">

@@ -533,52 +533,46 @@ export default function PettyCashAnalyticsDashboard({
       {/* 3. Four Core Responsive KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* CARD 1: Total Expenses */}
-        <div className="relative p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#F0FDF4]/30 dark:bg-none border border-[#BDCEE0] border-l-4 border-l-[#14B8A6] dark:border-l-[#14B8A6] dark:border-zinc-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+        <div data-tone="Mint" className="visitor-kpi-card relative p-5 rounded-2xl bg-[#D3EFE4] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-zinc-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#14323A] dark:text-zinc-400">
                 Total Expenses
               </span>
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#14B8A6]/10 text-[#0F766E] dark:text-[#14B8A6] border border-[#14B8A6]/20">
+              <div className="visitor-kpi-icon w-10 h-10 rounded-xl flex items-center justify-center bg-[#08776E] text-white dark:bg-[#14B8A6]/10 dark:text-[#14B8A6] dark:border dark:border-[#14B8A6]/20">
                 <Wallet className="w-5 h-5" />
               </div>
             </div>
 
             <div className="flex items-baseline gap-1 mt-1">
-              <span className="text-xs font-extrabold text-[#0F766E] dark:text-[#14B8A6]">OMR</span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#173B63] dark:text-white tracking-tight">
+              <span className="text-xs font-extrabold text-[#07565B] dark:text-[#14B8A6]">OMR</span>
+              <h3 className="visitor-kpi-value text-2xl sm:text-3xl font-extrabold text-[#07565B] dark:text-white tracking-tight">
                 {formatOMR(metrics.totalExpenses)}
               </h3>
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="mt-4 pt-3 border-t border-[#14323A]/10 dark:border-border/50 flex items-center justify-between text-xs text-[#426068] dark:text-zinc-400">
             <span>Period records:</span>
-            <span className="font-semibold text-[#173B63] dark:text-zinc-300">
+            <span className="font-semibold text-[#07565B] dark:text-zinc-300">
               {metrics.totalTransactions} transactions
             </span>
           </div>
         </div>
 
         {/* CARD 2: Budget Remaining */}
-        <div className={`relative p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#F0FDF4]/30 dark:bg-none border border-[#BDCEE0] border-l-4 ${
-          metrics.isOverBudget 
-            ? 'border-l-red-500 dark:border-l-red-500' 
-            : metrics.approvedBudget === null 
-            ? 'border-l-amber-500 dark:border-l-amber-500'
-            : 'border-l-[#0F766E] dark:border-l-[#0F766E]'
-        } dark:border-zinc-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between`}>
+        <div data-tone="Aqua" className={`visitor-kpi-card relative p-5 rounded-2xl bg-[#C4E9EC] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between`}>
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-zinc-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#14323A] dark:text-zinc-400">
                 Budget Remaining
               </span>
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
+              <div className={`visitor-kpi-icon w-10 h-10 rounded-xl flex items-center justify-center ${
                 metrics.isOverBudget
-                  ? 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
+                  ? 'bg-red-600 text-white dark:bg-red-500/10 dark:text-red-400 dark:border dark:border-red-500/20'
                   : metrics.approvedBudget === null
-                  ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
-                  : 'bg-[#0F766E]/10 text-[#0F766E] dark:text-[#14B8A6] border-[#0F766E]/20'
+                  ? 'bg-amber-600 text-white dark:bg-amber-500/10 dark:text-amber-400 dark:border dark:border-amber-500/20'
+                  : 'bg-[#007A80] text-white dark:bg-[#0F766E]/10 dark:text-[#14B8A6] dark:border dark:border-[#0F766E]/20'
               }`}>
                 <PiggyBank className="w-5 h-5" />
               </div>
@@ -586,47 +580,47 @@ export default function PettyCashAnalyticsDashboard({
 
             {metrics.approvedBudget === null ? (
               <div className="flex flex-col mt-1">
-                <h3 className="text-2xl font-extrabold text-amber-600 dark:text-amber-400 tracking-tight">
+                <h3 className="text-2xl font-extrabold text-amber-800 dark:text-amber-400 tracking-tight">
                   Not Set
                 </h3>
-                <p className="text-[11px] text-zinc-400 mt-0.5">
+                <p className="text-[11px] text-[#426068] dark:text-zinc-400 mt-0.5">
                   No approved budget configured
                 </p>
               </div>
             ) : metrics.isOverBudget ? (
               <div className="flex flex-col mt-1">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-xs font-extrabold text-red-600 dark:text-red-400">-OMR</span>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-red-600 dark:text-red-400 tracking-tight">
+                  <span className="text-xs font-extrabold text-red-700 dark:text-red-400">-OMR</span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-red-700 dark:text-red-400 tracking-tight">
                     {formatOMR(Math.abs(metrics.budgetRemaining!))}
                   </h3>
                 </div>
-                <span className="text-[11px] font-semibold text-red-500 mt-0.5">
+                <span className="text-[11px] font-semibold text-red-700 dark:text-red-500 mt-0.5">
                   Over budget by OMR {formatOMR(Math.abs(metrics.budgetRemaining!))}
                 </span>
               </div>
             ) : (
               <div className="flex flex-col mt-1">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-xs font-extrabold text-[#0F766E] dark:text-[#14B8A6]">OMR</span>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#173B63] dark:text-white tracking-tight">
+                  <span className="text-xs font-extrabold text-[#07565B] dark:text-[#14B8A6]">OMR</span>
+                  <h3 className="visitor-kpi-value text-2xl sm:text-3xl font-extrabold text-[#07565B] dark:text-white tracking-tight">
                     {formatOMR(metrics.budgetRemaining!)}
                   </h3>
                 </div>
-                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
+                <span className="text-[11px] font-semibold text-[#07565B] dark:text-emerald-400 mt-0.5">
                   Within approved limit
                 </span>
               </div>
             )}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between text-xs">
-            <span className="text-zinc-500 dark:text-zinc-400">
+          <div className="mt-4 pt-3 border-t border-[#14323A]/10 dark:border-border/50 flex items-center justify-between text-xs">
+            <span className="text-[#426068] dark:text-zinc-400">
               {metrics.approvedBudget !== null ? `Budget: OMR ${formatOMR(metrics.approvedBudget)}` : 'Approval status:'}
             </span>
             <button
               onClick={handleOpenBudgetModal}
-              className="text-xs font-semibold text-[#0F766E] hover:text-[#0D9488] dark:text-[#14B8A6] underline cursor-pointer"
+              className="text-xs font-semibold text-[#07565B] hover:text-[#087C82] dark:text-[#14B8A6] underline cursor-pointer"
             >
               {metrics.approvedBudget !== null ? 'Adjust Budget' : 'Configure Budget'}
             </button>
@@ -634,21 +628,21 @@ export default function PettyCashAnalyticsDashboard({
         </div>
 
         {/* CARD 3: Monthly Change */}
-        <div className="relative p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#F0FDF4]/30 dark:bg-none border border-[#BDCEE0] border-l-4 border-l-[#173B63] dark:border-l-[#3B82F6] dark:border-zinc-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+        <div data-tone="Powder" className="visitor-kpi-card relative p-5 rounded-2xl bg-[#DCECEF] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-zinc-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#14323A] dark:text-zinc-400">
                 Monthly Change
               </span>
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
+              <div className={`visitor-kpi-icon w-10 h-10 rounded-xl flex items-center justify-center ${
                 metrics.monthlyChangePercent === null
-                  ? 'bg-zinc-500/10 text-zinc-500 border-zinc-500/20'
+                  ? 'bg-[#006B73] text-white dark:bg-zinc-500/10 dark:text-zinc-500 dark:border dark:border-zinc-500/20'
                   : metrics.monthlyChangePercent > 0
-                  ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
-                  : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+                  ? 'bg-rose-600 text-white dark:bg-rose-500/10 dark:text-rose-400 dark:border dark:border-rose-500/20'
+                  : 'bg-[#006B73] text-white dark:bg-emerald-500/10 dark:text-emerald-400 dark:border dark:border-emerald-500/20'
               }`}>
                 {metrics.monthlyChangePercent === null ? (
-                  <TrendingUp className="w-5 h-5 text-zinc-400" />
+                  <TrendingUp className="w-5 h-5" />
                 ) : metrics.monthlyChangePercent > 0 ? (
                   <TrendingUp className="w-5 h-5" />
                 ) : (
@@ -659,10 +653,10 @@ export default function PettyCashAnalyticsDashboard({
 
             {metrics.monthlyChangePercent === null ? (
               <div className="flex flex-col mt-1">
-                <h3 className="text-2xl font-extrabold text-zinc-400 dark:text-zinc-500 tracking-tight">
+                <h3 className="visitor-kpi-value text-2xl font-extrabold text-[#07565B] dark:text-zinc-500 tracking-tight">
                   N/A
                 </h3>
-                <p className="text-[11px] text-zinc-400 mt-0.5">
+                <p className="text-[11px] text-[#426068] dark:text-zinc-400 mt-0.5">
                   No previous period comparison data
                 </p>
               </div>
@@ -670,55 +664,55 @@ export default function PettyCashAnalyticsDashboard({
               <div className="flex flex-col mt-1">
                 <div className="flex items-center gap-1.5">
                   {metrics.monthlyChangePercent > 0 ? (
-                    <ArrowUpRight className="w-6 h-6 text-rose-600 dark:text-rose-400 shrink-0" />
+                    <ArrowUpRight className="w-6 h-6 text-rose-700 dark:text-rose-400 shrink-0" />
                   ) : (
-                    <ArrowDownRight className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <ArrowDownRight className="w-6 h-6 text-[#07565B] dark:text-emerald-400 shrink-0" />
                   )}
                   <h3 className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
-                    metrics.monthlyChangePercent > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'
+                    metrics.monthlyChangePercent > 0 ? 'text-rose-700 dark:text-rose-400' : 'text-[#07565B] dark:text-emerald-400'
                   }`}>
                     {metrics.monthlyChangePercent > 0 ? '+' : ''}
                     {metrics.monthlyChangePercent.toFixed(1)}%
                   </h3>
                 </div>
-                <span className="text-[11px] font-medium text-zinc-500 mt-0.5">
+                <span className="text-[11px] font-medium text-[#426068] dark:text-zinc-400 mt-0.5">
                   {metrics.monthlyChangePercent > 0 ? 'Increase vs prior period' : 'Reduction vs prior period'}
                 </span>
               </div>
             )}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="mt-4 pt-3 border-t border-[#14323A]/10 dark:border-border/50 flex items-center justify-between text-xs text-[#426068] dark:text-zinc-400">
             <span>Prior baseline:</span>
-            <span className="font-semibold text-[#173B63] dark:text-zinc-300">
+            <span className="font-semibold text-[#07565B] dark:text-zinc-300">
               {metrics.hasPreviousPeriodRecords ? `OMR ${formatOMR(metrics.previousPeriodExpensesSum)}` : 'None'}
             </span>
           </div>
         </div>
 
         {/* CARD 4: Total Transactions */}
-        <div className="relative p-5 rounded-2xl glass bg-gradient-to-br from-white to-[#F0FDF4]/30 dark:bg-none border border-[#BDCEE0] border-l-4 border-l-[#0D9488] dark:border-l-[#00a99d] dark:border-zinc-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+        <div data-tone="Pastel Teal" className="visitor-kpi-card relative p-5 rounded-2xl bg-[#E7F5F1] dark:bg-[#18181b]/70 border border-[#D4E8E7] dark:border-zinc-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2B4C6F] dark:text-zinc-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#14323A] dark:text-zinc-400">
                 Total Transactions
               </span>
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#0D9488]/10 text-[#0D9488] dark:text-[#00a99d] border border-[#0D9488]/20">
+              <div className="visitor-kpi-icon w-10 h-10 rounded-xl flex items-center justify-center bg-[#087C82] text-white dark:bg-[#0D9488]/10 dark:text-[#00a99d] dark:border dark:border-[#0D9488]/20">
                 <Receipt className="w-5 h-5" />
               </div>
             </div>
 
             <div className="flex items-baseline gap-1.5 mt-1">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#173B63] dark:text-white tracking-tight">
+              <h3 className="visitor-kpi-value text-2xl sm:text-3xl font-extrabold text-[#07565B] dark:text-white tracking-tight">
                 {metrics.totalTransactions}
               </h3>
-              <span className="text-xs font-semibold text-zinc-400">unique entries</span>
+              <span className="text-xs font-semibold text-[#426068] dark:text-zinc-400">unique entries</span>
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="mt-4 pt-3 border-t border-[#14323A]/10 dark:border-border/50 flex items-center justify-between text-xs text-[#426068] dark:text-zinc-400">
             <span>Duplicates omitted:</span>
-            <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="font-semibold text-[#07565B] dark:text-emerald-400">
               Verified 0 duplicates
             </span>
           </div>
