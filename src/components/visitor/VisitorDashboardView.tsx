@@ -692,8 +692,6 @@ export default function VisitorDashboardView({
     title: string;
     value: number | string;
     unit: string;
-    footerLeft: string;
-    footerRight: string;
     icon: React.ComponentType<{ className?: string }>;
   }> = [
     {
@@ -701,8 +699,6 @@ export default function VisitorDashboardView({
       title: t('Total Visits', 'إجمالي الزيارات'),
       value: stats.totalVisits,
       unit: t('Recorded Visits', 'زيارة مسجلة'),
-      footerLeft: selectedYear > 0 ? t(`For Year ${selectedYear}`, `لعام ${selectedYear}`) : t('All Recorded Years', 'لكل السنوات المسجلة'),
-      footerRight: t('100% Documented', '100% موثقة'),
       icon: Calendar,
     },
     {
@@ -710,8 +706,6 @@ export default function VisitorDashboardView({
       title: t('Total Visitors', 'إجمالي الزوار'),
       value: stats.totalVisitors,
       unit: t('Persons / Visitors', 'شخص / زائر'),
-      footerLeft: t('Delegations & Individuals', 'شامل الوفود والأفراد'),
-      footerRight: t('+ Multiple Delegations', '+ وفود متعددة'),
       icon: Users,
     },
     {
@@ -719,8 +713,6 @@ export default function VisitorDashboardView({
       title: t('Organizations & Companies', 'المؤسسات والشركات'),
       value: stats.totalOrganizations,
       unit: t('Organizations', 'مؤسسة مستقلة'),
-      footerLeft: t('Government & Private', 'جهات حكومية وخاصة'),
-      footerRight: t('Diverse Partners', 'تنوع الشركاء'),
       icon: Building2,
     },
     {
@@ -728,8 +720,6 @@ export default function VisitorDashboardView({
       title: t('Avg Visitors / Visit', 'متوسط الزوار لكل زيارة'),
       value: stats.averageVisitors,
       unit: t('Visitors / Visit', 'زائر / زيارة'),
-      footerLeft: t('Average Delegation Size', 'معدل حجم الوفود'),
-      footerRight: t('Key Metric', 'مؤشر دقيق'),
       icon: Users,
     },
   ];
@@ -919,10 +909,6 @@ export default function VisitorDashboardView({
                   {card.value}
                 </span>
                 <span className="text-sm text-[#426068] dark:text-zinc-400 font-bold">{card.unit}</span>
-              </div>
-              <div className="mt-4 text-xs text-[#426068] dark:text-zinc-400 border-t border-[#14323A]/10 dark:border-zinc-700/60 pt-2.5 flex items-center justify-between gap-2 font-medium">
-                <span>{card.footerLeft}</span>
-                <span className="text-[#07565B] dark:text-teal-400 font-bold shrink-0">{card.footerRight}</span>
               </div>
             </div>
           );
