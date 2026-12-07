@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { Zap, Droplet, PlusCircle, Banknote, MapPin, ShieldAlert, FolderArchive } from 'lucide-react';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 import { useAuth } from '@/components/layout/ClientLayoutShell';
+import UpcomingVisitTicker from '@/components/visitor/UpcomingVisitTicker';
 
 export default function HomePage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const isAr = lang === 'ar';
   const { hasPermission, roleName } = useAuth();
 
   const divisions = [
@@ -122,10 +124,13 @@ export default function HomePage() {
   });
 
   const canAddDivision = roleName === 'Admin' || hasPermission('admin_panel');
+  const canViewUpcomingVisits =
+    roleName === 'Admin' ||
+    ['visitor_dashboard', 'visitor_register', 'visitor_list', 'visitor_admin'].some(p => hasPermission(p));
 
   return (
-    <div className="max-w-6xl mx-auto py-12 px-6">
-      <div className="mb-12 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-6">
+    <div dir={isAr ? 'rtl' : 'ltr'} className="max-w-6xl mx-auto py-12 px-6">
+      <div className={`${canViewUpcomingVisits ? 'mb-6' : 'mb-12'} text-center sm:text-start flex flex-col sm:flex-row justify-between items-center gap-6`}>
         <div>
           <h1 className="text-3xl font-bold text-[#14323A] dark:text-white mb-2">
             {t('Welcome to the Main System', 'مرحباً بك في النظام الرئيسي')}
@@ -135,6 +140,10 @@ export default function HomePage() {
           </p>
         </div>
       </div>
+
+      {canViewUpcomingVisits && (
+        <UpcomingVisitTicker className="mb-10" />
+      )}
 
       {visibleDivisions.length === 0 ? (
         <div className="p-12 rounded-3xl glass border border-zinc-800 text-center max-w-lg mx-auto flex flex-col items-center">

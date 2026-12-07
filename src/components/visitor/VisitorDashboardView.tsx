@@ -48,6 +48,7 @@ import {
 import { exportVisitsListToExcel, exportDetailedVisitorsToExcel, printVisitsReport } from '@/lib/visitorExporter';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 import { TimePicker12 } from './TimePicker12';
+import UpcomingVisitTicker from './UpcomingVisitTicker';
 
 interface VisitorDashboardViewProps {
   initialVisits: VisitRecord[];
@@ -831,6 +832,15 @@ export default function VisitorDashboardView({
           )}
         </div>
       </div>
+
+      {/* 1.5 Upcoming Visit Marquee / Ticker Banner (Shared Component) */}
+      {!isManageMode && (
+        <UpcomingVisitTicker
+          visits={visits}
+          onSelectVisit={(visit) => handleOpenVisitModal(visit, false)}
+          onScheduleVisit={() => setIsAddChoiceModalOpen(true)}
+        />
+      )}
 
       {/* 2. Year & Month Period Selector */}
       <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 rounded-2xl border border-[#D4E8E7] dark:border-border shadow-sm glass">

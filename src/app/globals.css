@@ -309,6 +309,17 @@ html.light .visitor-banner-icon * {
   color: #FFFFFF !important;
 }
 
+html.light .visitor-banner-pill {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+html.light .visitor-banner-badge {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+}
+
 html.light .visitor-btn-primary {
   background: #FFFFFF !important;
   color: #07343C !important;
@@ -405,4 +416,58 @@ html.light .visitor-nav-active * {
 
 html.light tbody tr.visitor-row-selected {
   background-color: rgba(211, 239, 228, 0.55);
+}
+
+/* =========================================================================
+   Upcoming Visit Marquee / Ticker Widget Animations (Single Wrapping Strip)
+   ========================================================================= */
+@keyframes visitor-marquee-rtl {
+  0% {
+    transform: translate3d(100cqw, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes visitor-marquee-ltr {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100cqw, 0, 0);
+  }
+}
+
+.visitor-ticker-viewport {
+  overflow: hidden;
+  container-type: inline-size;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.visitor-ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.visitor-ticker-track--rtl {
+  animation: visitor-marquee-rtl 24s linear -6s infinite;
+}
+
+.visitor-ticker-track--ltr {
+  animation: visitor-marquee-ltr 24s linear -6s infinite;
+}
+
+.visitor-ticker-viewport:hover .visitor-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visitor-ticker-track--rtl,
+  .visitor-ticker-track--ltr {
+    animation: none;
+    transform: none;
+  }
 }
